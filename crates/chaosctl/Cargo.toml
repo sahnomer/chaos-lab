@@ -1,0 +1,30 @@
+[package]
+name = "chaosctl"
+description = "Inject, reset and snapshot chaos-lab scenarios; lint the scenario catalog"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+chaos-catalog.workspace = true
+clap.workspace = true
+form_urlencoded = "1"
+http = "1"
+humantime.workspace = true
+jiff.workspace = true
+k8s-openapi.workspace = true
+kube.workspace = true
+reqwest = { workspace = true, features = ["rustls"] }
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml_ng.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
