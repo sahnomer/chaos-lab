@@ -1,0 +1,27 @@
+# Scrapes every chaos-lab workload (faulty-app and friends) in any namespace.
+# Pods opt in with the label app.kubernetes.io/part-of=chaos-lab and a
+# container port named "http" serving /metrics.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: chaos-lab-workloads
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/part-of: chaos-lab
+spec:
+  namespaceSelector:
+    any: true
+  selector:
+    matchLabels:
+      app.kubernetes.io/part-of: chaos-lab
+  podMetricsEndpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_label_chaos_lab_dev_scenario]
+          targetLabel: scenario
+        - sourceLabels: [__meta_kubernetes_pod_label_chaos_lab_dev_variant]
+          targetLabel: variant
+        - sourceLabels: [__meta_kubernetes_pod_container_name]
+          targetLabel: container

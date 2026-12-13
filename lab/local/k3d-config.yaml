@@ -1,0 +1,32 @@
+# k3d cluster for chaos-lab. Created by lab-up.sh:
+#   k3d cluster create --config lab/local/k3d-config.yaml
+# Docs: https://k3d.io/stable/usage/configfile/
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: chaos-lab
+servers: 1
+agents: 1
+image: rancher/k3s:v1.36.7-k3s1
+ports:
+  # Host port -> NodePort on the server node. Services are created as NodePort
+  # with these fixed ports by the helm values in values/.
+  - port: 3000:30300 # Grafana       http://localhost:3000  (admin / chaos-lab)
+    nodeFilters: [server:0]
+  - port: 9090:30090 # Prometheus    http://localhost:9090  (chaosctl snapshot --prometheus-url)
+    nodeFilters: [server:0]
+  - port: 18080:30080 # faulty-app   http://localhost:18080  (when exposed as NodePort 30080)
+    nodeFilters: [server:0]
+options:
+  k3d:
+    wait: true
+    timeout: 120s
+  k3s:
+    extraArgs:
+      # Traefik is not needed: everything is reached through NodePorts above.
+      - arg: --disable=traefik
+        nodeFilters: [server:*]
+      # metrics-server stays enabled (k3s default) so `kubectl top` and HPAs work.
+  kubeconfig:
+    updateDefaultKubeconfig: true
+    switchCurrentContext: true # context name: k3d-chaos-lab

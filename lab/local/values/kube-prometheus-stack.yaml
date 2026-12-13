@@ -1,0 +1,100 @@
+# kube-prometheus-stack, trimmed for a laptop lab (single replica, short retention,
+# small requests). Chart version is pinned in lab-up.sh.
+fullnameOverride: kps
+
+crds:
+  enabled: true
+
+defaultRules:
+  create: true
+  rules:
+    # k3s runs these components inside the k3s binary; their rules only produce noise.
+    etcd: false
+    kubeControllerManager: false
+    kubeSchedulerAlerting: false
+    kubeSchedulerRecording: false
+    kubeProxy: false
+
+alertmanager:
+  # Alerts are not routed anywhere in the lab; skip the StatefulSet.
+  enabled: false
+
+# k3s embeds the control plane; these endpoints are not scrapeable as separate pods.
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+grafana:
+  enabled: true
+  adminUser: admin
+  adminPassword: chaos-lab # local lab only
+  service:
+    type: NodePort
+    nodePort: 30300
+  # Grafana 13 needs ~300-400Mi during startup (plugin + alerting init); 256Mi OOMKilled it in the
+  # first live run of this lab (2026-12-11). Found by running a Kubernetes diagnosis tool against the lab itself.
+  resources:
+    requests: { cpu: 50m, memory: 256Mi }
+    limits: { memory: 512Mi }
+  persistence:
+    enabled: false
+  sidecar:
+    datasources:
+      alertmanager:
+        enabled: false # alertmanager is disabled above
+    resources:
+      requests: { cpu: 10m, memory: 64Mi }
+      limits: { memory: 192Mi }
+  additionalDataSources:
+    - name: Loki
+      uid: loki
+      type: loki
+      access: proxy
+      url: http://loki.monitoring.svc.cluster.local:3100
+      jsonData:
+        maxLines: 1000
+
+kube-state-metrics:
+  resources:
+    requests: { cpu: 10m, memory: 32Mi }
+    limits: { memory: 96Mi }
+
+prometheus-node-exporter:
+  resources:
+    requests: { cpu: 10m, memory: 24Mi }
+    limits: { memory: 64Mi }
+
+prometheusOperator:
+  resources:
+    requests: { cpu: 20m, memory: 64Mi }
+    limits: { memory: 128Mi }
+  admissionWebhooks:
+    patch:
+      resources:
+        requests: { cpu: 10m, memory: 32Mi }
+
+prometheus:
+  service:
+    type: NodePort
+    nodePort: 30090
+  prometheusSpec:
+    retention: 6h
+    retentionSize: 2GB
+    scrapeInterval: 15s
+    evaluationInterval: 30s
+    # Pick up PodMonitors/ServiceMonitors/rules from every namespace, not only
+    # those labelled with the helm release (lets chaos-lab manifests self-register).
+    podMonitorSelectorNilUsesHelmValues: false
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    probeSelectorNilUsesHelmValues: false
+    resources:
+      requests: { cpu: 100m, memory: 384Mi }
+      limits: { memory: 1Gi }
+    # emptyDir storage: the lab is disposable.
+    storageSpec: {}
