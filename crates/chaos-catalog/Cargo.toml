@@ -1,0 +1,21 @@
+[package]
+name = "chaos-catalog"
+description = "Typed model, loader and linter for the devops-ultimate scenario catalog"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml_ng.workspace = true
+thiserror.workspace = true
+regex.workspace = true
+humantime.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

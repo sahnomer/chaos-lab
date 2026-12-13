@@ -1,0 +1,9 @@
+/target
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+/snapshots/
+/live-regression/
+.DS_Store
+__pycache__/
