@@ -1,6 +1,6 @@
 [package]
 name = "chaos-catalog"
-description = "Typed model, loader and linter for the devops-ultimate scenario catalog"
+description = "Typed model, loader and linter for the chaos-lab scenario catalog"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

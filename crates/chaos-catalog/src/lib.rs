@@ -1,6 +1,6 @@
 //! # chaos-catalog
 //!
-//! Typed access to the devops-ultimate **scenario catalog** (`scenarios/`): one symptom,
+//! Typed access to the **scenario catalog** (`scenarios/`): one symptom,
 //! many root causes. Provides
 //!
 //! * [`model`]: `scenario.yaml` and `expected.json` types,
