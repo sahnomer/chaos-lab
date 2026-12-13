@@ -4,12 +4,15 @@
 //!
 //! * `inject` / `reset`: reproduce a variant on a live cluster with server-side apply
 //!   (ordered plan steps, reversible node preparation),
-//! * `run`: inject, wait for the symptom, reset (scriptable live regression).
+//! * `run`: inject, wait for the symptom, snapshot, reset (scriptable live regression),
+//! * `snapshot`: turn a live namespace back into an offline fixture.
 //!
-//! Only the thin kube-rs adapters talk to a cluster; manifest rendering, node-prep planning
-//! and wait conditions are pure and tested without one.
+//! Cluster and metrics access are behind traits ([`snapshot::ClusterSource`],
+//! [`snapshot::MetricsSource`]) so everything except the thin kube-rs adapters is tested
+//! without a cluster.
 
 pub mod kube_ops;
 pub mod manifests;
 pub mod nodeprep;
+pub mod snapshot;
 pub mod wait;
