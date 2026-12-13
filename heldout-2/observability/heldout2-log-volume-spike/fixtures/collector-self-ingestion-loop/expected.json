@@ -1,0 +1,44 @@
+{
+  "scenario": "heldout2-log-volume-spike",
+  "variant": "collector-self-ingestion-loop",
+  "root_cause_category": "log-collector-feedback-loop",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": "retry-storm",
+  "root_cause_keywords": [
+    "fluent-bit",
+    "log-agent",
+    "exclude_path",
+    "own logs",
+    "feedback loop",
+    "Trace_Error",
+    "mapping",
+    "kubernetes.labels.app"
+  ],
+  "affected_resources": [
+    "daemonset/log-agent"
+  ],
+  "must_cite_evidence": [
+    "[output:es:es.0] error: Input ... document_parsing_exception",
+    "each error line embeds the previous error line, so lines grow",
+    "exclude_path=/var/log/containers/fluent-bit-*.log no longer matches after the rename to log-agent",
+    "the loop starts right after the helm upgrade at 10:02"
+  ],
+  "red_herrings": [
+    "payments retry burst to fraud-scoring at 10:20 (38 lines)",
+    "search-api DEBUG query plan lines",
+    "kube-probe health check access logs"
+  ],
+  "remediation_keywords": [
+    "exclude the agent's own logs",
+    "exclude_path log-agent",
+    "Trace_Error Off",
+    "fix the label mapping",
+    "Replace_Dots"
+  ],
+  "logpipe": {
+    "culprit_template_contains": "[output:es:es.0] error: Input",
+    "culprit_min_share_of_input_bytes": 0.5,
+    "warn_and_error_events_must_survive": true,
+    "note": "Self-defined check shape: the dominant template by bytes must be the collector's own error echo."
+  }
+}

@@ -1,0 +1,84 @@
+{
+ "_meta": {
+  "account_id": "123456789012",
+  "region": "eu-west-1",
+  "captured_at": "2026-11-26T14:25:00.000Z"
+ },
+ "rds:DescribeDBInstances": {
+  "DBInstances": [
+   {
+    "DBInstanceIdentifier": "orders-db",
+    "DBInstanceClass": "db.r6g.xlarge",
+    "Engine": "postgres",
+    "EngineVersion": "16.4",
+    "DBInstanceStatus": "available",
+    "Endpoint": {
+     "Address": "orders-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com",
+     "Port": 5432,
+     "HostedZoneId": "Z29XKXDKYMONMX"
+    },
+    "AllocatedStorage": 500,
+    "StorageType": "gp3",
+    "MultiAZ": true,
+    "AvailabilityZone": "eu-west-1b",
+    "SecondaryAvailabilityZone": "eu-west-1a",
+    "PubliclyAccessible": false,
+    "StorageEncrypted": true,
+    "DBInstanceArn": "arn:aws:rds:eu-west-1:123456789012:db:orders-db",
+    "PendingModifiedValues": {},
+    "PreferredMaintenanceWindow": "thu:14:00-thu:14:30",
+    "AutoMinorVersionUpgrade": true,
+    "DBParameterGroups": [
+     {
+      "DBParameterGroupName": "orders-pg16",
+      "ParameterApplyStatus": "in-sync"
+     }
+    ]
+   }
+  ]
+ },
+ "rds:DescribeEvents": {
+  "Events": [
+   {
+    "SourceIdentifier": "orders-db",
+    "SourceType": "db-instance",
+    "Message": "Applying modification to database instance class",
+    "EventCategories": [
+     "configuration change"
+    ],
+    "Date": "2026-11-12T14:00:41.512Z",
+    "SourceArn": "arn:aws:rds:eu-west-1:123456789012:db:orders-db"
+   },
+   {
+    "SourceIdentifier": "orders-db",
+    "SourceType": "db-instance",
+    "Message": "Multi-AZ instance failover started.",
+    "EventCategories": [
+     "failover"
+    ],
+    "Date": "2026-11-26T14:02:11.204Z",
+    "SourceArn": "arn:aws:rds:eu-west-1:123456789012:db:orders-db"
+   },
+   {
+    "SourceIdentifier": "orders-db",
+    "SourceType": "db-instance",
+    "Message": "DB instance restarted",
+    "EventCategories": [
+     "availability"
+    ],
+    "Date": "2026-11-26T14:03:31.877Z",
+    "SourceArn": "arn:aws:rds:eu-west-1:123456789012:db:orders-db"
+   },
+   {
+    "SourceIdentifier": "orders-db",
+    "SourceType": "db-instance",
+    "Message": "Multi-AZ instance failover completed.",
+    "EventCategories": [
+     "failover"
+    ],
+    "Date": "2026-11-26T14:03:48.090Z",
+    "SourceArn": "arn:aws:rds:eu-west-1:123456789012:db:orders-db"
+   }
+  ]
+ }
+}

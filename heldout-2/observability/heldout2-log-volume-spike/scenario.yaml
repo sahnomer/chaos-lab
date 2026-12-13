@@ -1,0 +1,40 @@
+id: heldout2-log-volume-spike
+title: "Held-out 2: log volume and ingestion bill jump"
+category: observability
+severity: medium
+symptoms:
+  - Log ingestion bytes per hour jump well above baseline
+  - No obvious traffic increase
+tags: [logging, volume, cost, heldout-2]
+consumers: [logpipe]
+variants:
+  - id: collector-self-ingestion-loop
+    summary: After a rename, the log agent tails its own error output; each rejected record is echoed inside the next error, which is rejected again
+    root_cause: The fluent-bit DaemonSet was renamed to log-agent; Exclude_Path still names fluent-bit-*.log, so the agent ingests its own Trace_Error output, which Elasticsearch rejects on a kubernetes.labels.app mapping conflict
+    distinguishing_evidence:
+      - Error lines from log-agent embed the previous error line with one more level of escaping
+      - The loop starts right after the helm upgrade that renamed the DaemonSet
+    remediation:
+      - Exclude the agent's own container logs, turn off Trace_Error, fix the label mapping (Replace_Dots)
+    source:
+      - url: https://issues.redhat.com/browse/LOG-1774
+        note: a log collector collected its own logs after a rename, creating a feedback loop with memory and message-size issues
+      - url: https://docs.fluentbit.io/manual/pipeline/inputs/tail
+        note: Exclude_Path
+      - url: https://docs.fluentbit.io/manual/pipeline/outputs/elasticsearch
+        note: Trace_Error and Replace_Dots options
+    fidelity: inspired by
+  - id: library-warning-per-request
+    summary: A TLS-verification hotfix makes urllib3 emit an InsecureRequestWarning, captured as a warning-level log line, on every outbound request
+    root_cause: report-exporter 3.2.1 set VERIFY_TLS=false after an internal CA rotation; with PYTHONWARNINGS=always and logging.captureWarnings the warning is logged per call
+    distinguishing_evidence:
+      - One InsecureRequestWarning per request since 13:41, all warning level
+      - CERTIFICATE_VERIFY_FAILED tracebacks stop exactly when the warnings start
+    remediation:
+      - Ship the new CA bundle and re-enable verification; drop PYTHONWARNINGS=always; filter py.warnings at the edge only as a stopgap
+    source:
+      - url: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+        note: InsecureRequestWarning text and behaviour
+      - url: https://community.splunk.com/t5/All-Apps-and-Add-ons/InsecureRequestWarning-in-splunkd-log/m-p/389803
+        note: logs flooded with InsecureRequestWarning
+    fidelity: inspired by

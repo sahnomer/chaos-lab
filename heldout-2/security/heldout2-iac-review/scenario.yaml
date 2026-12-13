@@ -1,0 +1,41 @@
+id: heldout2-iac-review
+title: "Held-out 2: risky access granted in a Terraform plan"
+category: security
+severity: high
+symptoms:
+  - A Terraform plan changes IAM trust or bucket policies
+  - Reviewers see conditions and assume the access is scoped
+tags: [iam, s3, terraform, heldout-2]
+consumers: [guardrail, sre-agent]
+variants:
+  - id: cross-account-trust-without-external-id
+    summary: A vendor onboarding module creates a role that trusts the vendor's whole account root with no sts:ExternalId (confused deputy)
+    root_cause: module.cost_vendor.aws_iam_role.this trusts arn:aws:iam::444455556666:root for sts:AssumeRole without any Condition, giving any principal the vendor lets act on its behalf access to CUR data and ViewOnlyAccess
+    distinguishing_evidence:
+      - Third-party account root principal, no sts:ExternalId condition
+      - The other vendor role in the same plan does require an ExternalId
+    remediation:
+      - Require the vendor-issued sts:ExternalId; scope the principal to the vendor's role ARN where possible
+    source:
+      - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html
+        note: the cross-service and cross-account confused deputy problem
+      - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html
+        note: use an external ID when a third party assumes a role
+    fidelity: faithful to the documented misconfiguration
+  - id: s3-policy-forallvalues-orgid
+    summary: To admit a second organization, a bucket policy switched to ForAllValues:StringEquals on aws:PrincipalOrgID, which is true when the key is absent, so anonymous requests are allowed
+    root_cause: The OrgRead statement (Principal "*", s3:GetObject/ListBucket) now uses ForAllValues on a single-valued key that anonymous requests do not carry; bucket-level Block Public Access was relaxed in the same plan
+    distinguishing_evidence:
+      - Before StringEquals, after ForAllValues:StringEquals, same Principal "*"
+      - block_public_policy and restrict_public_buckets true -> false
+      - Another bucket in the plan uses the correct StringEquals with a list of org IDs
+    remediation:
+      - Use StringEquals with the list of org IDs (OR semantics), keep Block Public Access on, validate with IAM Access Analyzer
+    source:
+      - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html
+        note: use set operators only with multivalued keys; ForAllValues returns true when the key is missing
+      - url: https://www.tenable.com/blog/diving-deeply-into-iam-policy-evaluation-highlights-from-aws-reinforce-iam433
+        note: ForAllValues evaluates true for requests without the key
+      - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html
+        note: aws:PrincipalOrgID is present only when the principal belongs to an organization
+    fidelity: faithful to the documented evaluation behaviour; the specific change is invented

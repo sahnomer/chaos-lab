@@ -1,0 +1,9 @@
+{
+  "Type": "Notification",
+  "MessageId": "ea7d7220-5996-407a-8a7e-d5101587f999",
+  "TopicArn": "arn:aws:sns:us-east-1:123456789012:orders-oncall",
+  "Subject": "ALARM: \"orders-api-target-5xx\" in US East (N. Virginia)",
+  "Message": "{\"AlarmName\": \"orders-api-target-5xx\", \"AlarmDescription\": \"orders-api returns 5xx (target generated)\", \"AWSAccountId\": \"123456789012\", \"NewStateValue\": \"ALARM\", \"NewStateReason\": \"Threshold Crossed: 3 datapoints [212.0 (08/12/26 03:17:00), 164.0 (08/12/26 03:16:00), 121.0 (08/12/26 03:15:00)] were greater than the threshold (50.0) (minimum 3 datapoints for OK -> ALARM transition).\", \"StateChangeTime\": \"2026-12-08T03:18:12.442+0000\", \"Region\": \"US East (N. Virginia)\", \"OldStateValue\": \"OK\", \"Trigger\": {\"MetricName\": \"HTTPCode_Target_5XX_Count\", \"Namespace\": \"AWS/ApplicationELB\", \"StatisticType\": \"Statistic\", \"Statistic\": \"SUM\", \"Unit\": null, \"Dimensions\": [{\"value\": \"app/k8s-orders-orders-1f2e3d4c5b/0a9b8c7d6e5f4a3b\", \"name\": \"LoadBalancer\"}, {\"value\": \"targetgroup/k8s-orders-ordersap-6a7b8c9d0e/1a2b3c4d5e6f7a8b\", \"name\": \"TargetGroup\"}], \"Period\": 60, \"EvaluationPeriods\": 3, \"ComparisonOperator\": \"GreaterThanThreshold\", \"Threshold\": 50.0}}",
+  "Timestamp": "2026-12-08T03:18:12.512Z",
+  "SignatureVersion": "1"
+}

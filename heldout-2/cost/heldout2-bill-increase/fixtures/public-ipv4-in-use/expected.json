@@ -1,0 +1,46 @@
+{
+  "scenario": "heldout2-bill-increase",
+  "variant": "public-ipv4-in-use",
+  "root_cause_category": "public-ipv4-in-use-charges",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": "unassociated-elastic-ip",
+  "root_cause_keywords": [
+    "PublicIPv4:InUseAddress",
+    "public subnets",
+    "MapPublicIpOnLaunch",
+    "karpenter.sh/discovery",
+    "Karpenter nodes",
+    "public IPv4 charge"
+  ],
+  "affected_resources": [
+    "subnet prod-euc1-public-a/b/c",
+    "ec2nodeclass default (subnet selector)"
+  ],
+  "must_cite_evidence": [
+    "EUC1-PublicIPv4:InUseAddress grew from $40.15 (8,030 h) to $783.00 (156,600 h)",
+    "CreateTags added karpenter.sh/discovery=prod-euc1 to the three public subnets on 2026-10-30",
+    "public subnets have MapPublicIpOnLaunch true",
+    "Karpenter launched nodes into public subnets; IPAM shows ec2-public-ip addresses on Karpenter instances"
+  ],
+  "red_herrings": [
+    "unassociated Elastic IP legacy-sftp (EUC1-PublicIPv4:IdleAddress, $3.60/month, unchanged since before October)",
+    "EUC1-BoxUsage:m6i.xlarge growth (+$478, organic node growth)",
+    "NAT gateway bytes went down, not up"
+  ],
+  "remediation_keywords": [
+    "remove karpenter.sh/discovery from public subnets",
+    "subnetSelectorTerms tier=private",
+    "MapPublicIpOnLaunch false",
+    "replace nodes",
+    "release the idle EIP"
+  ],
+  "cloudsweep": {
+    "top_spike_usage_type": "EUC1-PublicIPv4:InUseAddress",
+    "top_spike_delta_usd": 742.85,
+    "linked_detector_in_vocabulary": null,
+    "must_not_attribute": {
+      "EUC1-PublicIPv4:InUseAddress": "unassociated-elastic-ip"
+    },
+    "note": "Self-defined check shape. The only correct in-vocabulary waste finding is the idle EIP, and it must not be credited with the spike."
+  }
+}

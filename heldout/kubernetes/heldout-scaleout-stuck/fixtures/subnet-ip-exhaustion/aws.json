@@ -1,0 +1,134 @@
+{
+ "_meta": {
+  "account_id": "123456789012",
+  "region": "eu-west-1",
+  "captured_at": "2026-11-27T19:21:00.000Z"
+ },
+ "ec2:DescribeSubnets": {
+  "Subnets": [
+   {
+    "AvailabilityZone": "eu-west-1a",
+    "AvailabilityZoneId": "euw1-az1",
+    "AvailableIpAddressCount": 3127,
+    "CidrBlock": "10.0.16.0/20",
+    "DefaultForAz": false,
+    "MapPublicIpOnLaunch": false,
+    "State": "available",
+    "SubnetId": "subnet-0a1f2e3d4c5b6a701",
+    "VpcId": "vpc-0a1b2c3d4e5f60789",
+    "OwnerId": "123456789012",
+    "AssignIpv6AddressOnCreation": false,
+    "Ipv6CidrBlockAssociationSet": [],
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "prod-eu-private-eu-west-1a"
+     },
+     {
+      "Key": "karpenter.sh/discovery",
+      "Value": "prod-eu"
+     },
+     {
+      "Key": "kubernetes.io/role/internal-elb",
+      "Value": "1"
+     }
+    ],
+    "SubnetArn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0a1f2e3d4c5b6a701",
+    "EnableDns64": false,
+    "Ipv6Native": false,
+    "PrivateDnsNameOptionsOnLaunch": {
+     "HostnameType": "ip-name",
+     "EnableResourceNameDnsARecord": false,
+     "EnableResourceNameDnsAAAARecord": false
+    }
+   },
+   {
+    "AvailabilityZone": "eu-west-1b",
+    "AvailabilityZoneId": "euw1-az2",
+    "AvailableIpAddressCount": 0,
+    "CidrBlock": "10.0.48.0/24",
+    "DefaultForAz": false,
+    "MapPublicIpOnLaunch": false,
+    "State": "available",
+    "SubnetId": "subnet-0b2e3d4c5b6a7f802",
+    "VpcId": "vpc-0a1b2c3d4e5f60789",
+    "OwnerId": "123456789012",
+    "AssignIpv6AddressOnCreation": false,
+    "Ipv6CidrBlockAssociationSet": [],
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "prod-eu-private-eu-west-1b"
+     },
+     {
+      "Key": "karpenter.sh/discovery",
+      "Value": "prod-eu"
+     },
+     {
+      "Key": "kubernetes.io/role/internal-elb",
+      "Value": "1"
+     }
+    ],
+    "SubnetArn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0b2e3d4c5b6a7f802",
+    "EnableDns64": false,
+    "Ipv6Native": false,
+    "PrivateDnsNameOptionsOnLaunch": {
+     "HostnameType": "ip-name",
+     "EnableResourceNameDnsARecord": false,
+     "EnableResourceNameDnsAAAARecord": false
+    }
+   },
+   {
+    "AvailabilityZone": "eu-west-1c",
+    "AvailabilityZoneId": "euw1-az3",
+    "AvailableIpAddressCount": 2954,
+    "CidrBlock": "10.0.80.0/20",
+    "DefaultForAz": false,
+    "MapPublicIpOnLaunch": false,
+    "State": "available",
+    "SubnetId": "subnet-0c3d4c5b6a7f8e903",
+    "VpcId": "vpc-0a1b2c3d4e5f60789",
+    "OwnerId": "123456789012",
+    "AssignIpv6AddressOnCreation": false,
+    "Ipv6CidrBlockAssociationSet": [],
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "prod-eu-private-eu-west-1c"
+     },
+     {
+      "Key": "karpenter.sh/discovery",
+      "Value": "prod-eu"
+     },
+     {
+      "Key": "kubernetes.io/role/internal-elb",
+      "Value": "1"
+     }
+    ],
+    "SubnetArn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0c3d4c5b6a7f8e903",
+    "EnableDns64": false,
+    "Ipv6Native": false,
+    "PrivateDnsNameOptionsOnLaunch": {
+     "HostnameType": "ip-name",
+     "EnableResourceNameDnsARecord": false,
+     "EnableResourceNameDnsAAAARecord": false
+    }
+   }
+  ]
+ },
+ "eks:DescribeAddon": {
+  "addon": {
+   "addonName": "vpc-cni",
+   "clusterName": "prod-eu",
+   "status": "ACTIVE",
+   "addonVersion": "v1.19.2-eksbuild.1",
+   "health": {
+    "issues": []
+   },
+   "addonArn": "arn:aws:eks:eu-west-1:123456789012:addon/prod-eu/vpc-cni/7ac9a1b2-0000-1111-2222-333344445555",
+   "createdAt": "2025-03-02T10:05:00.000Z",
+   "modifiedAt": "2026-10-04T09:12:00.000Z",
+   "configurationValues": ""
+  }
+ }
+}

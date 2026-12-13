@@ -1,0 +1,42 @@
+{
+  "scenario": "heldout2-external-traffic-failing",
+  "variant": "cert-renewal-dns01-denied",
+  "root_cause_category": "certificate-renewal-failed",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": "none in kdoctor; expired-tls-certificate in the sre-agent catalog",
+  "root_cause_keywords": [
+    "cert-manager",
+    "DNS-01",
+    "Route 53",
+    "ChangeResourceRecordSets",
+    "AccessDenied",
+    "IAM policy",
+    "hosted zone",
+    "renewal"
+  ],
+  "affected_resources": [
+    "certificate/shop-example-com",
+    "ingress/shop-web",
+    "iam role cert-manager-route53"
+  ],
+  "must_cite_evidence": [
+    "Certificate shop-example-com expired at 2026-12-10T06:12:00Z; renewal was scheduled at 2026-11-10",
+    "Challenge error: not authorized to perform route53:ChangeResourceRecordSets on hostedzone/Z04517231ABCDEFGHIJK",
+    "PutRolePolicy on 2026-11-03 scoped ChangeResourceRecordSets to the internal.example.com zone only",
+    "the last successful DNS-01 change for shop.example.com was in August with the old policy",
+    "expiry-soon alerts were routed to the null receiver"
+  ],
+  "red_herrings": [
+    "ingress-nginx upgrade 4.11.3 -> 4.12.0 the evening before the expiry",
+    "cert-manager pod rescheduled during the node group update",
+    "api-example-com renewed fine on 2026-11-25 (HTTP-01 solver, no Route 53 involved)",
+    "force-ssl-redirect annotation on the Ingress (matters only for HTTP-01)"
+  ],
+  "remediation_keywords": [
+    "restore route53:ChangeResourceRecordSets on the example.com zone",
+    "fix var.managed_zone_ids",
+    "cmctl renew",
+    "route expiry alerts",
+    "alert on failed challenges"
+  ]
+}

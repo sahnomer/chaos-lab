@@ -1,0 +1,2425 @@
+{
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-80-16-20.eu-west-1.compute.internal",
+        "uid": "b1ddb877-dba9-4c2c-b1c6-69d489e10cb8",
+        "creationTimestamp": "2026-12-02T10:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-80-16-20.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1a",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1a",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1a/i-06ce8e5a6f33fb688"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-02T10:00:00Z",
+            "lastTransitionTime": "2026-12-02T10:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-02T10:00:00Z",
+            "lastTransitionTime": "2026-12-02T10:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-02T10:00:00Z",
+            "lastTransitionTime": "2026-12-02T10:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-02T10:00:00Z",
+            "lastTransitionTime": "2026-12-02T10:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.80.16.20"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-80-16-20.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-80-48-21.eu-west-1.compute.internal",
+        "uid": "c77f91d3-7713-4337-b7f9-c47e4abbc94d",
+        "creationTimestamp": "2026-12-03T10:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-80-48-21.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1b",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1b",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1b/i-096ee79bc7485b8ba"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-03T10:00:00Z",
+            "lastTransitionTime": "2026-12-03T10:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-03T10:00:00Z",
+            "lastTransitionTime": "2026-12-03T10:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-03T10:00:00Z",
+            "lastTransitionTime": "2026-12-03T10:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-03T10:00:00Z",
+            "lastTransitionTime": "2026-12-03T10:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.80.48.21"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-80-48-21.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-80-80-22.eu-west-1.compute.internal",
+        "uid": "1d7a0711-b9cd-4113-a8a2-97f1d3ec0a4e",
+        "creationTimestamp": "2026-12-04T10:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-80-80-22.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1c",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1c",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1c/i-033a85f1a0bfffa89"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-04T10:00:00Z",
+            "lastTransitionTime": "2026-12-04T10:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-04T10:00:00Z",
+            "lastTransitionTime": "2026-12-04T10:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-04T10:00:00Z",
+            "lastTransitionTime": "2026-12-04T10:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-04T10:00:00Z",
+            "lastTransitionTime": "2026-12-04T10:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.80.80.22"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-80-80-22.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-80-16-23.eu-west-1.compute.internal",
+        "uid": "fce0d4c5-41d6-4de2-abf5-e220840a0aef",
+        "creationTimestamp": "2026-12-05T10:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-80-16-23.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1a",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1a",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1a/i-0895a291513a4ec50"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-05T10:00:00Z",
+            "lastTransitionTime": "2026-12-05T10:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-05T10:00:00Z",
+            "lastTransitionTime": "2026-12-05T10:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-05T10:00:00Z",
+            "lastTransitionTime": "2026-12-05T10:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-05T10:00:00Z",
+            "lastTransitionTime": "2026-12-05T10:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.80.16.23"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-80-16-23.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-80-16-120.eu-west-1.compute.internal",
+        "uid": "0294497e-2a03-4caf-9277-79d0517b1d54",
+        "creationTimestamp": "2026-12-10T07:31:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-80-16-120.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m7i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1a",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1a",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1a/i-0a508c46563fe2327"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-10T07:31:00Z",
+            "lastTransitionTime": "2026-12-10T07:31:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-10T07:31:00Z",
+            "lastTransitionTime": "2026-12-10T07:31:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-10T07:31:00Z",
+            "lastTransitionTime": "2026-12-10T07:31:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-10T07:31:00Z",
+            "lastTransitionTime": "2026-12-10T07:31:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.80.16.120"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-80-16-120.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-80-48-121.eu-west-1.compute.internal",
+        "uid": "1c30ec28-3cbd-4aa3-b380-f7ab4efd2feb",
+        "creationTimestamp": "2026-12-10T07:33:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-80-48-121.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m7i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1b",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1b",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1b/i-0967371fecf3082b4"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-10T07:33:00Z",
+            "lastTransitionTime": "2026-12-10T07:33:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-10T07:33:00Z",
+            "lastTransitionTime": "2026-12-10T07:33:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-10T07:33:00Z",
+            "lastTransitionTime": "2026-12-10T07:33:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-10T07:33:00Z",
+            "lastTransitionTime": "2026-12-10T07:33:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.80.48.121"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-80-48-121.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-80-80-122.eu-west-1.compute.internal",
+        "uid": "337efcf7-21b8-48cc-a84f-da9528463181",
+        "creationTimestamp": "2026-12-10T07:35:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-80-80-122.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m7i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1c",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1c",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1c/i-055462e38ce5a8924"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-10T07:35:00Z",
+            "lastTransitionTime": "2026-12-10T07:35:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-10T07:35:00Z",
+            "lastTransitionTime": "2026-12-10T07:35:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-10T07:35:00Z",
+            "lastTransitionTime": "2026-12-10T07:35:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-10T07:35:00Z",
+            "lastTransitionTime": "2026-12-10T07:35:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.80.80.122"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-80-80-122.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "payments-api",
+        "namespace": "payments",
+        "uid": "b75294b9-bc93-451d-a270-1631ef165095",
+        "generation": 52,
+        "creationTimestamp": "2024-01-15T00:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "team": "payments",
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "52"
+        }
+      },
+      "spec": {
+        "replicas": 9,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "payments-api"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "payments-api",
+              "team": "payments"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "payments-api",
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+                "resources": {
+                  "requests": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "limits": {
+                    "memory": "1Gi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 52,
+        "replicas": 9,
+        "updatedReplicas": 9,
+        "readyReplicas": 6,
+        "availableReplicas": 6,
+        "unavailableReplicas": 3,
+        "conditions": [
+          {
+            "type": "Progressing",
+            "status": "True",
+            "reason": "NewReplicaSetAvailable",
+            "message": "ReplicaSet \"payments-api-8c6d7f9b5\" has successfully progressed.",
+            "lastUpdateTime": "2026-12-08T14:00:00Z",
+            "lastTransitionTime": "2026-12-08T14:00:00Z"
+          },
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability.",
+            "lastUpdateTime": "2026-12-08T14:00:00Z",
+            "lastTransitionTime": "2026-12-08T14:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5",
+        "namespace": "payments",
+        "uid": "dceeb953-09bf-4ec5-87d2-c131a291d409",
+        "creationTimestamp": "2026-12-08T13:58:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "team": "payments",
+          "pod-template-hash": "8c6d7f9b5"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "52",
+          "deployment.kubernetes.io/desired-replicas": "9",
+          "deployment.kubernetes.io/max-replicas": "10",
+          "kubernetes.io/change-cause": "payments-api 3.30.2"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "payments-api",
+            "uid": "b75294b9-bc93-451d-a270-1631ef165095",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 9,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "payments-api",
+            "pod-template-hash": "8c6d7f9b5"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "payments-api",
+              "team": "payments",
+              "pod-template-hash": "8c6d7f9b5"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "payments-api",
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+                "resources": {
+                  "requests": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "limits": {
+                    "memory": "1Gi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 9,
+        "fullyLabeledReplicas": 9,
+        "readyReplicas": 6,
+        "availableReplicas": 6,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "autoscaling/v2",
+      "kind": "HorizontalPodAutoscaler",
+      "metadata": {
+        "name": "payments-api",
+        "namespace": "payments",
+        "uid": "ead4883d-7088-46c3-88af-9e4f24c17535"
+      },
+      "spec": {
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "payments-api"
+        },
+        "minReplicas": 6,
+        "maxReplicas": 20,
+        "metrics": [
+          {
+            "type": "Resource",
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "type": "Utilization",
+                "averageUtilization": 60
+              }
+            }
+          }
+        ]
+      },
+      "status": {
+        "currentReplicas": 9,
+        "desiredReplicas": 9,
+        "lastScaleTime": "2026-12-10T07:29:30Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-9tcn4",
+        "namespace": "payments",
+        "uid": "17a3ab9a-fb4a-4bb9-a4b5-bce9e162ad6e",
+        "creationTimestamp": "2026-12-08T13:58:10Z",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "team": "payments",
+          "pod-template-hash": "8c6d7f9b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "payments-api-8c6d7f9b5",
+            "uid": "92ab0e0a-036d-4d57-9fcd-24afa5550169",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "payments-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-80-16-20.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-08T13:58:10Z",
+        "podIP": "10.80.16.200",
+        "podIPs": [
+          {
+            "ip": "10.80.16.200"
+          }
+        ],
+        "hostIP": "10.80.16.20",
+        "hostIPs": [
+          {
+            "ip": "10.80.16.20"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:40Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:40Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:40Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:40Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:40Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api@sha256:32860ead3cb8e2156763f1120feff63d71dc0016407c76b8ec99855b07c6540d",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://5c37934496c99c547806f7b3bd4e7c93fd422a98c49501f1616f8819c880ba59",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T13:58:30Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-45rpt",
+        "namespace": "payments",
+        "uid": "dac5d333-20d4-4907-9f90-0b3d84c93d16",
+        "creationTimestamp": "2026-12-08T13:58:11Z",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "team": "payments",
+          "pod-template-hash": "8c6d7f9b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "payments-api-8c6d7f9b5",
+            "uid": "92ab0e0a-036d-4d57-9fcd-24afa5550169",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "payments-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-80-48-21.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-08T13:58:11Z",
+        "podIP": "10.80.48.201",
+        "podIPs": [
+          {
+            "ip": "10.80.48.201"
+          }
+        ],
+        "hostIP": "10.80.48.21",
+        "hostIPs": [
+          {
+            "ip": "10.80.48.21"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:41Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:41Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:41Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:41Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:41Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api@sha256:32860ead3cb8e2156763f1120feff63d71dc0016407c76b8ec99855b07c6540d",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://152437ac385c34ec4e1cdff3c63247d332e342edfe83bbed21ce4c2cafb2a3b2",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T13:58:31Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-q5rfs",
+        "namespace": "payments",
+        "uid": "780cf3af-5faf-4d80-b2a7-acb5ebb168fb",
+        "creationTimestamp": "2026-12-08T13:58:12Z",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "team": "payments",
+          "pod-template-hash": "8c6d7f9b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "payments-api-8c6d7f9b5",
+            "uid": "92ab0e0a-036d-4d57-9fcd-24afa5550169",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "payments-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-80-80-22.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-08T13:58:12Z",
+        "podIP": "10.80.80.202",
+        "podIPs": [
+          {
+            "ip": "10.80.80.202"
+          }
+        ],
+        "hostIP": "10.80.80.22",
+        "hostIPs": [
+          {
+            "ip": "10.80.80.22"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:42Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:42Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:42Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:42Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:42Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api@sha256:32860ead3cb8e2156763f1120feff63d71dc0016407c76b8ec99855b07c6540d",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://eae8b1669c2f92d923c71488eca6f238b8b35ea13b1afb19467d1834a99b7fa3",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T13:58:32Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-mj4cf",
+        "namespace": "payments",
+        "uid": "f746f8a0-cecb-44d8-be06-8835be7fe170",
+        "creationTimestamp": "2026-12-08T13:58:13Z",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "team": "payments",
+          "pod-template-hash": "8c6d7f9b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "payments-api-8c6d7f9b5",
+            "uid": "92ab0e0a-036d-4d57-9fcd-24afa5550169",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "payments-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-80-16-23.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-08T13:58:13Z",
+        "podIP": "10.80.16.203",
+        "podIPs": [
+          {
+            "ip": "10.80.16.203"
+          }
+        ],
+        "hostIP": "10.80.16.23",
+        "hostIPs": [
+          {
+            "ip": "10.80.16.23"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:43Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:43Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:43Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:43Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:43Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api@sha256:32860ead3cb8e2156763f1120feff63d71dc0016407c76b8ec99855b07c6540d",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://123023f75c1f0dd0426de99bc31cf42ad251e8d363f8b27d18929fcf921fdbfa",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T13:58:33Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-jvjbw",
+        "namespace": "payments",
+        "uid": "45834b42-824c-4ed3-923d-de43d78f24dc",
+        "creationTimestamp": "2026-12-08T13:58:14Z",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "team": "payments",
+          "pod-template-hash": "8c6d7f9b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "payments-api-8c6d7f9b5",
+            "uid": "92ab0e0a-036d-4d57-9fcd-24afa5550169",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "payments-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-80-16-20.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-08T13:58:14Z",
+        "podIP": "10.80.48.204",
+        "podIPs": [
+          {
+            "ip": "10.80.48.204"
+          }
+        ],
+        "hostIP": "10.80.16.20",
+        "hostIPs": [
+          {
+            "ip": "10.80.16.20"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:44Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:44Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:44Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:44Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:44Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api@sha256:32860ead3cb8e2156763f1120feff63d71dc0016407c76b8ec99855b07c6540d",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://4c49ad27df723bf01f34399e88ef50d29d4087a0c80873d00dd131262cd90064",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T13:58:34Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-dgdvk",
+        "namespace": "payments",
+        "uid": "3eff7b7d-75f8-4efb-be85-b9d8cc9f4353",
+        "creationTimestamp": "2026-12-08T13:58:15Z",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "team": "payments",
+          "pod-template-hash": "8c6d7f9b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "payments-api-8c6d7f9b5",
+            "uid": "92ab0e0a-036d-4d57-9fcd-24afa5550169",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "payments-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-80-48-21.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-08T13:58:15Z",
+        "podIP": "10.80.80.205",
+        "podIPs": [
+          {
+            "ip": "10.80.80.205"
+          }
+        ],
+        "hostIP": "10.80.48.21",
+        "hostIPs": [
+          {
+            "ip": "10.80.48.21"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:45Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:45Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:45Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:45Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T13:58:45Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api@sha256:32860ead3cb8e2156763f1120feff63d71dc0016407c76b8ec99855b07c6540d",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://385a3481c42570d28a687d27d3951918297b49a7456aeb2c9ec7de967a6d2b86",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T13:58:35Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-rbfnj",
+        "namespace": "payments",
+        "uid": "92504053-931e-421f-a4fc-ad74c9e1ea33",
+        "creationTimestamp": "2026-12-10T07:33:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "team": "payments",
+          "pod-template-hash": "8c6d7f9b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "payments-api-8c6d7f9b5",
+            "uid": "92ab0e0a-036d-4d57-9fcd-24afa5550169",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "payments-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-80-16-120.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Pending",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T07:33:00Z",
+        "podIP": "10.80.16.216",
+        "podIPs": [
+          {
+            "ip": "10.80.16.216"
+          }
+        ],
+        "hostIP": "10.80.16.120",
+        "hostIPs": [
+          {
+            "ip": "10.80.16.120"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:33:00Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:33:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:33:00Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:33:00Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:33:00Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "imageID": "",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "waiting": {
+                "reason": "ImagePullBackOff",
+                "message": "Back-off pulling image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\""
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-rbfnj.977b1312f22ac90a",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:33:01Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "payments-api-8c6d7f9b5-rbfnj",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "Pulling",
+      "message": "Pulling image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\"",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-16-120.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:33:01Z",
+      "lastTimestamp": "2026-12-10T08:14:00Z",
+      "count": 11,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-16-120.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-rbfnj.76e0e8fb2aa11502",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:33:04Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "payments-api-8c6d7f9b5-rbfnj",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "Failed",
+      "message": "Failed to pull image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\": failed to pull and unpack image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\": failed to copy: httpReadSeeker: failed open: unexpected status code https://prod-eu-west-1-starport-layer-bucket.s3.eu-west-1.amazonaws.com/cc66-123456789012-af2ceec5/f3efaf404ec867c1847e861594e5985b?X-Amz-Security-Token=(redacted): 403 Forbidden",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-16-120.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:33:04Z",
+      "lastTimestamp": "2026-12-10T08:14:00Z",
+      "count": 11,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-16-120.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-rbfnj.76e0e8fb2aa11502",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:33:04Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "payments-api-8c6d7f9b5-rbfnj",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "Failed",
+      "message": "Error: ErrImagePull",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-16-120.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:33:04Z",
+      "lastTimestamp": "2026-12-10T08:14:00Z",
+      "count": 11,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-16-120.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-rbfnj.24a5e6c67b20af8e",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:33:15Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "payments-api-8c6d7f9b5-rbfnj",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "BackOff",
+      "message": "Back-off pulling image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\"",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-16-120.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:33:15Z",
+      "lastTimestamp": "2026-12-10T08:14:50Z",
+      "count": 160,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-16-120.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-gx4cb",
+        "namespace": "payments",
+        "uid": "c6962bfb-d879-4e0e-a739-6a995f8448c7",
+        "creationTimestamp": "2026-12-10T07:35:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "team": "payments",
+          "pod-template-hash": "8c6d7f9b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "payments-api-8c6d7f9b5",
+            "uid": "92ab0e0a-036d-4d57-9fcd-24afa5550169",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "payments-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-80-48-121.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Pending",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T07:35:00Z",
+        "podIP": "10.80.48.217",
+        "podIPs": [
+          {
+            "ip": "10.80.48.217"
+          }
+        ],
+        "hostIP": "10.80.48.121",
+        "hostIPs": [
+          {
+            "ip": "10.80.48.121"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:35:00Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:35:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:35:00Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:35:00Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:35:00Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "imageID": "",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "waiting": {
+                "reason": "ImagePullBackOff",
+                "message": "Back-off pulling image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\""
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-gx4cb.30bee84cfa2cd511",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:35:01Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "payments-api-8c6d7f9b5-gx4cb",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "Pulling",
+      "message": "Pulling image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\"",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-48-121.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:35:01Z",
+      "lastTimestamp": "2026-12-10T08:14:00Z",
+      "count": 11,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-48-121.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-gx4cb.7faede892a4a1cdb",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:35:04Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "payments-api-8c6d7f9b5-gx4cb",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "Failed",
+      "message": "Failed to pull image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\": failed to pull and unpack image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\": failed to copy: httpReadSeeker: failed open: unexpected status code https://prod-eu-west-1-starport-layer-bucket.s3.eu-west-1.amazonaws.com/cc66-123456789012-af2ceec5/f3efaf404ec867c1847e861594e5985b?X-Amz-Security-Token=(redacted): 403 Forbidden",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-48-121.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:35:04Z",
+      "lastTimestamp": "2026-12-10T08:14:00Z",
+      "count": 11,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-48-121.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-gx4cb.7faede892a4a1cdb",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:35:04Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "payments-api-8c6d7f9b5-gx4cb",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "Failed",
+      "message": "Error: ErrImagePull",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-48-121.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:35:04Z",
+      "lastTimestamp": "2026-12-10T08:14:00Z",
+      "count": 11,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-48-121.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-gx4cb.cbcdb5280b4bc1f5",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:35:15Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "payments-api-8c6d7f9b5-gx4cb",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "BackOff",
+      "message": "Back-off pulling image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\"",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-48-121.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:35:15Z",
+      "lastTimestamp": "2026-12-10T08:14:50Z",
+      "count": 160,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-48-121.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-wk6sv",
+        "namespace": "payments",
+        "uid": "5f02e25c-4c19-4185-8c49-b367c9cc38db",
+        "creationTimestamp": "2026-12-10T07:37:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "team": "payments",
+          "pod-template-hash": "8c6d7f9b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "payments-api-8c6d7f9b5",
+            "uid": "92ab0e0a-036d-4d57-9fcd-24afa5550169",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "payments-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-80-80-122.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Pending",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T07:37:00Z",
+        "podIP": "10.80.80.218",
+        "podIPs": [
+          {
+            "ip": "10.80.80.218"
+          }
+        ],
+        "hostIP": "10.80.80.122",
+        "hostIPs": [
+          {
+            "ip": "10.80.80.122"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:37:00Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:37:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:37:00Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:37:00Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:37:00Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2",
+            "imageID": "",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "waiting": {
+                "reason": "ImagePullBackOff",
+                "message": "Back-off pulling image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\""
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-wk6sv.ee1ac5f6e1f1dc31",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:37:01Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "payments-api-8c6d7f9b5-wk6sv",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "Pulling",
+      "message": "Pulling image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\"",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-80-122.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:37:01Z",
+      "lastTimestamp": "2026-12-10T08:14:00Z",
+      "count": 11,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-80-122.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-wk6sv.003a1323f38b9ec8",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:37:04Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "payments-api-8c6d7f9b5-wk6sv",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "Failed",
+      "message": "Failed to pull image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\": failed to pull and unpack image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\": failed to copy: httpReadSeeker: failed open: unexpected status code https://prod-eu-west-1-starport-layer-bucket.s3.eu-west-1.amazonaws.com/cc66-123456789012-af2ceec5/f3efaf404ec867c1847e861594e5985b?X-Amz-Security-Token=(redacted): 403 Forbidden",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-80-122.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:37:04Z",
+      "lastTimestamp": "2026-12-10T08:14:00Z",
+      "count": 11,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-80-122.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-wk6sv.003a1323f38b9ec8",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:37:04Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "payments-api-8c6d7f9b5-wk6sv",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "Failed",
+      "message": "Error: ErrImagePull",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-80-122.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:37:04Z",
+      "lastTimestamp": "2026-12-10T08:14:00Z",
+      "count": 11,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-80-122.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api-8c6d7f9b5-wk6sv.a05008dfb10dbf7c",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:37:15Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "payments-api-8c6d7f9b5-wk6sv",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "BackOff",
+      "message": "Back-off pulling image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:3.30.2\"",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-80-122.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:37:15Z",
+      "lastTimestamp": "2026-12-10T08:14:50Z",
+      "count": 160,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-80-122.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "checkout-web-5b7d8c9f6-rtgj8",
+        "namespace": "web",
+        "uid": "fa66c4d5-ffc3-42f2-9516-21d3758f262a",
+        "creationTimestamp": "2026-12-10T07:34:10Z",
+        "labels": {
+          "app.kubernetes.io/name": "checkout-web",
+          "pod-template-hash": "5b7d8c9f6"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "checkout-web-5b7d8c9f6",
+            "uid": "33328b89-24ec-410c-a97b-14d8d808f2c1",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "web",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-web:9.1.0"
+          }
+        ],
+        "nodeName": "ip-10-80-16-120.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T07:34:10Z",
+        "podIP": "10.80.16.230",
+        "podIPs": [
+          {
+            "ip": "10.80.16.230"
+          }
+        ],
+        "hostIP": "10.80.16.120",
+        "hostIPs": [
+          {
+            "ip": "10.80.16.120"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:34:20Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:34:20Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:34:20Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:34:20Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T07:34:20Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "web",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-web:9.1.0",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-web@sha256:df46542423fc7a070ee59ce6091444b6e56c1b22cff48c8db1a1f398a2f142cd",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://d4ed52ef9359d2bac8a1358181d2d8be4117a5a16adbc922cf3b23b7926c7ca8",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-10T07:34:16Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-web-5b7d8c9f6-rtgj8.8b7b98bc4aec22e9",
+        "namespace": "web",
+        "creationTimestamp": "2026-12-10T07:34:15Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "web",
+        "name": "checkout-web-5b7d8c9f6-rtgj8",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{web}"
+      },
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-web:9.1.0\" in 2.402s (2.402s including waiting). Image size: 48812310 bytes.",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-16-120.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T07:34:15Z",
+      "lastTimestamp": "2026-12-10T07:34:15Z",
+      "count": 1,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-16-120.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "ledger-worker-29421420-k8fbx",
+        "namespace": "payments",
+        "uid": "9f1551c4-b833-4ef7-87bd-ef589269b3f7",
+        "creationTimestamp": "2026-12-10T08:00:01Z",
+        "labels": {
+          "app.kubernetes.io/name": "ledger-worker",
+          "batch.kubernetes.io/job-name": "ledger-worker-29421420"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Job",
+            "name": "ledger-worker-29421420",
+            "uid": "30b044ee-2399-46ab-bc35-dfc9a5ff531a",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "worker",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-worker:1.18.0"
+          }
+        ],
+        "restartPolicy": "Never",
+        "nodeName": "ip-10-80-48-121.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Pending",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T08:00:01Z",
+        "podIP": "10.80.48.231",
+        "podIPs": [
+          {
+            "ip": "10.80.48.231"
+          }
+        ],
+        "hostIP": "10.80.48.121",
+        "hostIPs": [
+          {
+            "ip": "10.80.48.121"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:00:01Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:00:01Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:00:01Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:00:01Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [app]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:00:01Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "worker",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-worker:1.18.0",
+            "imageID": "",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "waiting": {
+                "reason": "ErrImagePull",
+                "message": "Failed to pull image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-worker:1.18.0\": failed to pull and unpack image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-worker:1.18.0\": failed to copy: httpReadSeeker: failed open: unexpected status code https://prod-eu-west-1-starport-layer-bucket.s3.eu-west-1.amazonaws.com/cc66-123456789012-af2ceec5/f3efaf404ec867c1847e861594e5985b?X-Amz-Security-Token=(redacted): 403 Forbidden"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ledger-worker-29421420-k8fbx.0333add7a38d7dac",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T08:00:05Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "payments",
+        "name": "ledger-worker-29421420-k8fbx",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{worker}"
+      },
+      "reason": "Failed",
+      "message": "Failed to pull image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-worker:1.18.0\": failed to pull and unpack image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-worker:1.18.0\": failed to copy: httpReadSeeker: failed open: unexpected status code https://prod-eu-west-1-starport-layer-bucket.s3.eu-west-1.amazonaws.com/cc66-123456789012-af2ceec5/f3efaf404ec867c1847e861594e5985b?X-Amz-Security-Token=(redacted): 403 Forbidden",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-80-48-121.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T08:00:05Z",
+      "lastTimestamp": "2026-12-10T08:14:10Z",
+      "count": 5,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-80-48-121.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "payments-api.5c4537fb5b81c180",
+        "namespace": "payments",
+        "creationTimestamp": "2026-12-10T07:29:30Z"
+      },
+      "involvedObject": {
+        "kind": "HorizontalPodAutoscaler",
+        "namespace": "payments",
+        "name": "payments-api",
+        "apiVersion": "autoscaling/v2"
+      },
+      "reason": "SuccessfulRescale",
+      "message": "New size: 9; reason: cpu resource utilization (percentage of request) above target",
+      "type": "Normal",
+      "source": {
+        "component": "horizontal-pod-autoscaler"
+      },
+      "firstTimestamp": "2026-12-10T07:29:30Z",
+      "lastTimestamp": "2026-12-10T07:29:30Z",
+      "count": 1,
+      "reportingComponent": "horizontal-pod-autoscaler",
+      "reportingInstance": ""
+    }
+  ]
+}

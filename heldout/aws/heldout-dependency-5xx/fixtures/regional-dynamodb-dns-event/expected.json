@@ -1,0 +1,38 @@
+{
+ "scenario": "heldout-dependency-5xx",
+ "variant": "regional-dynamodb-dns-event",
+ "root_cause_category": "aws-regional-service-event",
+ "category_not_in_tool_vocabulary": true,
+ "root_cause_keywords": [
+  "DynamoDB",
+  "us-east-1",
+  "DNS",
+  "ENOTFOUND",
+  "AWS Health",
+  "regional",
+  "endpoint"
+ ],
+ "affected_resources": [
+  "dynamodb:sessions",
+  "deployment/session-api"
+ ],
+ "must_cite_evidence": [
+  "getaddrinfo ENOTFOUND dynamodb.us-east-1.amazonaws.com",
+  "AWS Health AWS_DYNAMODB_OPERATIONAL_ISSUE open in us-east-1 since 06:49",
+  "S3 and SQS calls from the same pods keep succeeding (cluster DNS works)",
+  "ConsumedReadCapacityUnits drop to ~0 with no throttling: requests never reach the table"
+ ],
+ "red_herrings": [
+  "session-api 4.8.2 nightly deploy (revision 88) at 06:31",
+  "CoreDNS pod replaced during a Karpenter drift at 06:40 (with 5 transient upstream timeouts)",
+  "DynamoDB UpdateTable by Application Auto Scaling at 06:20"
+ ],
+ "remediation_keywords": [
+  "AWS Health",
+  "wait for AWS recovery",
+  "fail over region",
+  "global tables",
+  "degrade gracefully",
+  "do not roll back"
+ ]
+}

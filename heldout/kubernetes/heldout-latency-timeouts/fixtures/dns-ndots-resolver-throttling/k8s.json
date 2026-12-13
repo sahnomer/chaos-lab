@@ -1,0 +1,2901 @@
+{
+ "items": [
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-33-12.eu-west-1.compute.internal",
+    "uid": "e5fc7f5c-7115-46cc-9349-e3889bfc3c9e",
+    "creationTimestamp": "2026-12-02T09:11:48Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-0-33-12.eu-west-1.compute.internal",
+     "node.kubernetes.io/instance-type": "m7i.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1a",
+     "failure-domain.beta.kubernetes.io/zone": "eu-west-1a",
+     "karpenter.sh/nodepool": "general",
+     "karpenter.sh/capacity-type": "on-demand"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.0.33.12",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1a/i-04b55c9d15ce74215"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-12-02T09:11:48Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-12-02T09:11:48Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-12-02T09:11:48Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-12-02T09:11:48Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.33.12"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-0-33-12.eu-west-1.compute.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-33-12.eu-west-1.compute.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "74fdf272ac6ddc45b6279d4e8afe6c76",
+     "systemUUID": "ec25b1c3f592c8d56ae657d44f7027c8",
+     "bootID": "c6b331e5-1e6d-4d08-9da1-fb652673750a"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-52-140.eu-west-1.compute.internal",
+    "uid": "cb1e7a31-d469-4587-8832-9644ce8290a9",
+    "creationTimestamp": "2026-11-28T14:02:10Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-0-52-140.eu-west-1.compute.internal",
+     "node.kubernetes.io/instance-type": "m7i.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1b",
+     "failure-domain.beta.kubernetes.io/zone": "eu-west-1b",
+     "karpenter.sh/nodepool": "general",
+     "karpenter.sh/capacity-type": "on-demand"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.0.52.140",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1b/i-040d8a8ed7d6960e6"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-28T14:02:10Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-28T14:02:10Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-28T14:02:10Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-28T14:02:10Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.52.140"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-0-52-140.eu-west-1.compute.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-52-140.eu-west-1.compute.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "e67825cf4088d75d7523f358551644ec",
+     "systemUUID": "ec2f2a4ee740884f6226e08f5f883582",
+     "bootID": "1ad97260-b214-4897-b1ab-9b3fca7901fb"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-71-9.eu-west-1.compute.internal",
+    "uid": "34845e88-abe8-4ebc-bbcd-53d43542e181",
+    "creationTimestamp": "2026-11-28T14:03:55Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-0-71-9.eu-west-1.compute.internal",
+     "node.kubernetes.io/instance-type": "m7i.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1c",
+     "failure-domain.beta.kubernetes.io/zone": "eu-west-1c",
+     "karpenter.sh/nodepool": "general",
+     "karpenter.sh/capacity-type": "on-demand"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.0.71.9",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1c/i-036425c7d4af8b8e7"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-28T14:03:55Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-28T14:03:55Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-28T14:03:55Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-28T14:03:55Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.71.9"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-0-71-9.eu-west-1.compute.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-71-9.eu-west-1.compute.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "c31abf21e60e03901fc1e6ec78a58636",
+     "systemUUID": "ec2923896620577806ec75cf00d927ad",
+     "bootID": "ebc5c519-66c4-4a6b-884c-d1a018edd2db"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-36-221.eu-west-1.compute.internal",
+    "uid": "f44f8b41-3d6e-497c-a27f-b13434afd0f4",
+    "creationTimestamp": "2026-11-30T08:20:31Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-0-36-221.eu-west-1.compute.internal",
+     "node.kubernetes.io/instance-type": "c7i.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1a",
+     "failure-domain.beta.kubernetes.io/zone": "eu-west-1a",
+     "karpenter.sh/nodepool": "general",
+     "karpenter.sh/capacity-type": "spot"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.0.36.221",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1a/i-02d2ff7b0390af156"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-30T08:20:31Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-30T08:20:31Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-30T08:20:31Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-30T08:20:31Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.36.221"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-0-36-221.eu-west-1.compute.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-36-221.eu-west-1.compute.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "ca40291fcbd10fbb89378b65b4c2cb57",
+     "systemUUID": "ec2db59bcea40ab513670de4534fbf05",
+     "bootID": "2b35a065-abd5-4294-9224-bf7e35095fb1"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "coredns-6b9575c64c-9r5j6",
+    "namespace": "kube-system",
+    "uid": "c58cba23-12ac-4254-bef0-156054829ce8",
+    "creationTimestamp": "2026-12-02T09:12:31Z",
+    "labels": {
+     "k8s-app": "kube-dns",
+     "eks.amazonaws.com/component": "coredns",
+     "pod-template-hash": "6b9575c64c"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "coredns-6b9575c64c",
+      "uid": "11fb4417-624f-4d83-8b01-26407343e4a6",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "coredns",
+      "image": "602401143452.dkr.ecr.eu-west-1.amazonaws.com/eks/coredns:v1.11.4-eksbuild.14",
+      "args": [
+       "-conf",
+       "/etc/coredns/Corefile"
+      ],
+      "ports": [
+       {
+        "name": "dns",
+        "containerPort": 53,
+        "protocol": "UDP"
+       },
+       {
+        "name": "dns-tcp",
+        "containerPort": 53,
+        "protocol": "TCP"
+       },
+       {
+        "name": "metrics",
+        "containerPort": 9153,
+        "protocol": "TCP"
+       }
+      ],
+      "resources": {
+       "limits": {
+        "memory": "170Mi"
+       },
+       "requests": {
+        "cpu": "100m",
+        "memory": "70Mi"
+       }
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 60,
+       "timeoutSeconds": 5,
+       "periodSeconds": 10,
+       "successThreshold": 1,
+       "failureThreshold": 5
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/ready",
+        "port": 8181,
+        "scheme": "HTTP"
+       },
+       "timeoutSeconds": 1,
+       "periodSeconds": 10,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "volumeMounts": [
+       {
+        "name": "config-volume",
+        "mountPath": "/etc/coredns",
+        "readOnly": true
+       }
+      ]
+     }
+    ],
+    "serviceAccountName": "coredns",
+    "serviceAccount": "coredns",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "Default",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 2000000000,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-33-12.eu-west-1.compute.internal",
+    "priorityClassName": "system-cluster-critical",
+    "affinity": {
+     "podAntiAffinity": {
+      "preferredDuringSchedulingIgnoredDuringExecution": [
+       {
+        "weight": 100,
+        "podAffinityTerm": {
+         "labelSelector": {
+          "matchExpressions": [
+           {
+            "key": "k8s-app",
+            "operator": "In",
+            "values": [
+             "kube-dns"
+            ]
+           }
+          ]
+         },
+         "topologyKey": "kubernetes.io/hostname"
+        }
+       }
+      ]
+     },
+     "nodeAffinity": {
+      "requiredDuringSchedulingIgnoredDuringExecution": {
+       "nodeSelectorTerms": [
+        {
+         "matchExpressions": [
+          {
+           "key": "kubernetes.io/os",
+           "operator": "In",
+           "values": [
+            "linux"
+           ]
+          },
+          {
+           "key": "kubernetes.io/arch",
+           "operator": "In",
+           "values": [
+            "amd64",
+            "arm64"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "volumes": [
+     {
+      "name": "config-volume",
+      "configMap": {
+       "name": "coredns",
+       "items": [
+        {
+         "key": "Corefile",
+         "path": "Corefile"
+        }
+       ],
+       "defaultMode": 420
+      }
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T09:12:31Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T09:12:31Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T09:12:31Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T09:12:31Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T09:12:31Z"
+     }
+    ],
+    "hostIP": "10.0.33.12",
+    "startTime": "2026-12-02T09:12:31Z",
+    "containerStatuses": [
+     {
+      "name": "coredns",
+      "image": "602401143452.dkr.ecr.eu-west-1.amazonaws.com/eks/coredns:v1.11.4-eksbuild.14",
+      "imageID": "602401143452.dkr.ecr.eu-west-1.amazonaws.com/eks/coredns@sha256:ab2af45231ac93a57a97efa4692ccba98f7d1c30daf03675e5b3fee318d363ed",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://ab2af45231ac93a57a97efa4692ccba98f7d1c30daf03675e5b3fee318d363ed",
+      "state": {
+       "running": {
+        "startedAt": "2026-12-02T09:12:31Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.33.12"
+     }
+    ],
+    "podIP": "10.0.52.125",
+    "podIPs": [
+     {
+      "ip": "10.0.52.125"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "coredns-6b9575c64c-j55hs",
+    "namespace": "kube-system",
+    "uid": "b2e72760-303d-4b71-b0de-18d5225edb27",
+    "creationTimestamp": "2026-12-02T09:12:33Z",
+    "labels": {
+     "k8s-app": "kube-dns",
+     "eks.amazonaws.com/component": "coredns",
+     "pod-template-hash": "6b9575c64c"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "coredns-6b9575c64c",
+      "uid": "93872eb4-bbe6-4184-ba04-495fa27e52a9",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "coredns",
+      "image": "602401143452.dkr.ecr.eu-west-1.amazonaws.com/eks/coredns:v1.11.4-eksbuild.14",
+      "args": [
+       "-conf",
+       "/etc/coredns/Corefile"
+      ],
+      "ports": [
+       {
+        "name": "dns",
+        "containerPort": 53,
+        "protocol": "UDP"
+       },
+       {
+        "name": "dns-tcp",
+        "containerPort": 53,
+        "protocol": "TCP"
+       },
+       {
+        "name": "metrics",
+        "containerPort": 9153,
+        "protocol": "TCP"
+       }
+      ],
+      "resources": {
+       "limits": {
+        "memory": "170Mi"
+       },
+       "requests": {
+        "cpu": "100m",
+        "memory": "70Mi"
+       }
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 60,
+       "timeoutSeconds": 5,
+       "periodSeconds": 10,
+       "successThreshold": 1,
+       "failureThreshold": 5
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/ready",
+        "port": 8181,
+        "scheme": "HTTP"
+       },
+       "timeoutSeconds": 1,
+       "periodSeconds": 10,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "volumeMounts": [
+       {
+        "name": "config-volume",
+        "mountPath": "/etc/coredns",
+        "readOnly": true
+       }
+      ]
+     }
+    ],
+    "serviceAccountName": "coredns",
+    "serviceAccount": "coredns",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "Default",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 2000000000,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-33-12.eu-west-1.compute.internal",
+    "priorityClassName": "system-cluster-critical",
+    "affinity": {
+     "podAntiAffinity": {
+      "preferredDuringSchedulingIgnoredDuringExecution": [
+       {
+        "weight": 100,
+        "podAffinityTerm": {
+         "labelSelector": {
+          "matchExpressions": [
+           {
+            "key": "k8s-app",
+            "operator": "In",
+            "values": [
+             "kube-dns"
+            ]
+           }
+          ]
+         },
+         "topologyKey": "kubernetes.io/hostname"
+        }
+       }
+      ]
+     },
+     "nodeAffinity": {
+      "requiredDuringSchedulingIgnoredDuringExecution": {
+       "nodeSelectorTerms": [
+        {
+         "matchExpressions": [
+          {
+           "key": "kubernetes.io/os",
+           "operator": "In",
+           "values": [
+            "linux"
+           ]
+          },
+          {
+           "key": "kubernetes.io/arch",
+           "operator": "In",
+           "values": [
+            "amd64",
+            "arm64"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "volumes": [
+     {
+      "name": "config-volume",
+      "configMap": {
+       "name": "coredns",
+       "items": [
+        {
+         "key": "Corefile",
+         "path": "Corefile"
+        }
+       ],
+       "defaultMode": 420
+      }
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T09:12:33Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T09:12:33Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T09:12:33Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T09:12:33Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T09:12:33Z"
+     }
+    ],
+    "hostIP": "10.0.33.12",
+    "startTime": "2026-12-02T09:12:33Z",
+    "containerStatuses": [
+     {
+      "name": "coredns",
+      "image": "602401143452.dkr.ecr.eu-west-1.amazonaws.com/eks/coredns:v1.11.4-eksbuild.14",
+      "imageID": "602401143452.dkr.ecr.eu-west-1.amazonaws.com/eks/coredns@sha256:66f4c3f79f0c577681f24076a5dc8f927570c603cf52d57c7183a406c57d3172",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://66f4c3f79f0c577681f24076a5dc8f927570c603cf52d57c7183a406c57d3172",
+      "state": {
+       "running": {
+        "startedAt": "2026-12-02T09:12:33Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.33.12"
+     }
+    ],
+    "podIP": "10.0.49.84",
+    "podIPs": [
+     {
+      "ip": "10.0.49.84"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "ConfigMap",
+   "metadata": {
+    "name": "coredns",
+    "namespace": "kube-system",
+    "uid": "b63099c0-c864-4587-b2e0-9d77f524186d",
+    "creationTimestamp": "2025-03-02T10:00:00Z",
+    "labels": {
+     "eks.amazonaws.com/component": "coredns",
+     "k8s-app": "kube-dns"
+    }
+   },
+   "data": {
+    "Corefile": ".:53 {\n    errors\n    health {\n        lameduck 5s\n      }\n    ready\n    kubernetes cluster.local in-addr.arpa ip6.arpa {\n      pods insecure\n      fallthrough in-addr.arpa ip6.arpa\n    }\n    prometheus :9153\n    forward . /etc/resolv.conf\n    cache 30\n    loop\n    reload\n    loadbalance\n}\n"
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "coredns",
+    "namespace": "kube-system",
+    "uid": "df53601b-dbc8-4c0f-afd9-ee44cfb04d5f",
+    "creationTimestamp": "2025-03-02T10:00:00Z",
+    "labels": {
+     "eks.amazonaws.com/component": "coredns",
+     "k8s-app": "kube-dns"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/revision": "4"
+    },
+    "generation": 6
+   },
+   "spec": {
+    "replicas": 2,
+    "selector": {
+     "matchLabels": {
+      "k8s-app": "kube-dns",
+      "eks.amazonaws.com/component": "coredns"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "k8s-app": "kube-dns",
+       "eks.amazonaws.com/component": "coredns"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "coredns",
+        "image": "602401143452.dkr.ecr.eu-west-1.amazonaws.com/eks/coredns:v1.11.4-eksbuild.14",
+        "args": [
+         "-conf",
+         "/etc/coredns/Corefile"
+        ],
+        "ports": [
+         {
+          "name": "dns",
+          "containerPort": 53,
+          "protocol": "UDP"
+         },
+         {
+          "name": "dns-tcp",
+          "containerPort": 53,
+          "protocol": "TCP"
+         },
+         {
+          "name": "metrics",
+          "containerPort": 9153,
+          "protocol": "TCP"
+         }
+        ],
+        "resources": {
+         "limits": {
+          "memory": "170Mi"
+         },
+         "requests": {
+          "cpu": "100m",
+          "memory": "70Mi"
+         }
+        },
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/health",
+          "port": 8080,
+          "scheme": "HTTP"
+         },
+         "initialDelaySeconds": 60,
+         "timeoutSeconds": 5,
+         "periodSeconds": 10,
+         "successThreshold": 1,
+         "failureThreshold": 5
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/ready",
+          "port": 8181,
+          "scheme": "HTTP"
+         },
+         "timeoutSeconds": 1,
+         "periodSeconds": 10,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        },
+        "volumeMounts": [
+         {
+          "name": "config-volume",
+          "mountPath": "/etc/coredns",
+          "readOnly": true
+         }
+        ]
+       }
+      ],
+      "serviceAccountName": "coredns",
+      "serviceAccount": "coredns",
+      "restartPolicy": "Always",
+      "terminationGracePeriodSeconds": 30,
+      "dnsPolicy": "Default",
+      "schedulerName": "default-scheduler",
+      "securityContext": {},
+      "enableServiceLinks": true,
+      "preemptionPolicy": "PreemptLowerPriority",
+      "priority": 2000000000,
+      "tolerations": [
+       {
+        "key": "node.kubernetes.io/not-ready",
+        "operator": "Exists",
+        "effect": "NoExecute",
+        "tolerationSeconds": 300
+       },
+       {
+        "key": "node.kubernetes.io/unreachable",
+        "operator": "Exists",
+        "effect": "NoExecute",
+        "tolerationSeconds": 300
+       }
+      ],
+      "nodeName": "ip-10-0-33-12.eu-west-1.compute.internal",
+      "priorityClassName": "system-cluster-critical",
+      "affinity": {
+       "podAntiAffinity": {
+        "preferredDuringSchedulingIgnoredDuringExecution": [
+         {
+          "weight": 100,
+          "podAffinityTerm": {
+           "labelSelector": {
+            "matchExpressions": [
+             {
+              "key": "k8s-app",
+              "operator": "In",
+              "values": [
+               "kube-dns"
+              ]
+             }
+            ]
+           },
+           "topologyKey": "kubernetes.io/hostname"
+          }
+         }
+        ]
+       },
+       "nodeAffinity": {
+        "requiredDuringSchedulingIgnoredDuringExecution": {
+         "nodeSelectorTerms": [
+          {
+           "matchExpressions": [
+            {
+             "key": "kubernetes.io/os",
+             "operator": "In",
+             "values": [
+              "linux"
+             ]
+            },
+            {
+             "key": "kubernetes.io/arch",
+             "operator": "In",
+             "values": [
+              "amd64",
+              "arm64"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       }
+      },
+      "volumes": [
+       {
+        "name": "config-volume",
+        "configMap": {
+         "name": "coredns",
+         "items": [
+          {
+           "key": "Corefile",
+           "path": "Corefile"
+          }
+         ],
+         "defaultMode": 420
+        }
+       }
+      ]
+     }
+    },
+    "strategy": {
+     "type": "RollingUpdate",
+     "rollingUpdate": {
+      "maxSurge": "25%",
+      "maxUnavailable": 1
+     }
+    }
+   },
+   "status": {
+    "replicas": 2,
+    "readyReplicas": 2,
+    "availableReplicas": 2,
+    "updatedReplicas": 2,
+    "observedGeneration": 6
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Service",
+   "metadata": {
+    "name": "kube-dns",
+    "namespace": "kube-system",
+    "uid": "c63dd20e-5807-40b1-9d34-359042648a81",
+    "creationTimestamp": "2025-03-02T10:00:00Z",
+    "labels": {
+     "k8s-app": "kube-dns",
+     "kubernetes.io/name": "CoreDNS"
+    }
+   },
+   "spec": {
+    "type": "ClusterIP",
+    "clusterIP": "172.20.0.10",
+    "clusterIPs": [
+     "172.20.0.10"
+    ],
+    "selector": {
+     "k8s-app": "kube-dns"
+    },
+    "ports": [
+     {
+      "name": "dns",
+      "port": 53,
+      "protocol": "UDP",
+      "targetPort": 53
+     },
+     {
+      "name": "dns-tcp",
+      "port": 53,
+      "protocol": "TCP",
+      "targetPort": 53
+     },
+     {
+      "name": "metrics",
+      "port": 9153,
+      "protocol": "TCP",
+      "targetPort": 9153
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "checkout-api",
+    "namespace": "shop",
+    "uid": "62d2c901-51e1-42e6-b87c-6d4d43b6bccd",
+    "creationTimestamp": "2024-09-03T08:00:00Z",
+    "labels": {
+     "app": "checkout-api"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/revision": "31",
+     "kubernetes.io/change-cause": "argocd: sync to 2.14.2 (fix rounding of gift-card balance display)"
+    },
+    "generation": 57
+   },
+   "spec": {
+    "replicas": 6,
+    "selector": {
+     "matchLabels": {
+      "app": "checkout-api"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "checkout-api"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "checkout-api",
+        "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+        "ports": [
+         {
+          "name": "http",
+          "containerPort": 8080,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "AWS_REGION",
+          "value": "eu-west-1"
+         },
+         {
+          "name": "ORDER_EVENTS_QUEUE_URL",
+          "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/order-events"
+         },
+         {
+          "name": "PAYMENTS_BASE_URL",
+          "value": "https://api.payments.example.com/v2"
+         },
+         {
+          "name": "INVENTORY_URL",
+          "value": "http://inventory.shop.svc.cluster.local"
+         },
+         {
+          "name": "SESSION_TABLE",
+          "value": "checkout-sessions"
+         }
+        ],
+        "resources": {
+         "requests": {
+          "cpu": "500m",
+          "memory": "512Mi"
+         },
+         "limits": {
+          "memory": "512Mi"
+         }
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/ready",
+          "port": 8080
+         },
+         "periodSeconds": 5,
+         "timeoutSeconds": 2,
+         "failureThreshold": 3
+        },
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/live",
+          "port": 8080
+         },
+         "periodSeconds": 10,
+         "timeoutSeconds": 2,
+         "failureThreshold": 3
+        }
+       }
+      ],
+      "serviceAccountName": "checkout-api"
+     }
+    }
+   },
+   "status": {
+    "replicas": 6,
+    "readyReplicas": 6,
+    "availableReplicas": 6,
+    "updatedReplicas": 6,
+    "observedGeneration": 57
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "ReplicaSet",
+   "metadata": {
+    "name": "checkout-api-84c7f9d5b6",
+    "namespace": "shop",
+    "uid": "bc2de890-9f48-4632-be34-e7a231cc8db7",
+    "creationTimestamp": "2026-11-19T07:02:00Z",
+    "labels": {
+     "app": "checkout-api",
+     "pod-template-hash": "84c7f9d5b6"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/revision": "30"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "checkout-api",
+      "uid": "62d2c901-51e1-42e6-b87c-6d4d43b6bccd",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 0,
+    "selector": {
+     "matchLabels": {
+      "app": "checkout-api",
+      "pod-template-hash": "84c7f9d5b6"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "checkout-api",
+       "pod-template-hash": "84c7f9d5b6"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "checkout-api",
+        "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.1",
+        "ports": [
+         {
+          "name": "http",
+          "containerPort": 8080,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "AWS_REGION",
+          "value": "eu-west-1"
+         },
+         {
+          "name": "ORDER_EVENTS_QUEUE_URL",
+          "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/order-events"
+         },
+         {
+          "name": "PAYMENTS_BASE_URL",
+          "value": "https://api.payments.example.com/v2"
+         },
+         {
+          "name": "INVENTORY_URL",
+          "value": "http://inventory.shop.svc.cluster.local"
+         },
+         {
+          "name": "SESSION_TABLE",
+          "value": "checkout-sessions"
+         }
+        ],
+        "resources": {
+         "requests": {
+          "cpu": "500m",
+          "memory": "512Mi"
+         },
+         "limits": {
+          "memory": "512Mi"
+         }
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/ready",
+          "port": 8080
+         },
+         "periodSeconds": 5,
+         "timeoutSeconds": 2,
+         "failureThreshold": 3
+        },
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/live",
+          "port": 8080
+         },
+         "periodSeconds": 10,
+         "timeoutSeconds": 2,
+         "failureThreshold": 3
+        }
+       }
+      ],
+      "serviceAccountName": "checkout-api"
+     }
+    }
+   },
+   "status": {
+    "replicas": 0,
+    "readyReplicas": 0,
+    "availableReplicas": 0
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "ReplicaSet",
+   "metadata": {
+    "name": "checkout-api-5f6d8c7b49",
+    "namespace": "shop",
+    "uid": "8b301d00-55ee-47d5-a698-3b64d4b1637e",
+    "creationTimestamp": "2026-12-02T06:40:12Z",
+    "labels": {
+     "app": "checkout-api",
+     "pod-template-hash": "5f6d8c7b49"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/revision": "31"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "checkout-api",
+      "uid": "62d2c901-51e1-42e6-b87c-6d4d43b6bccd",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 6,
+    "selector": {
+     "matchLabels": {
+      "app": "checkout-api",
+      "pod-template-hash": "5f6d8c7b49"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "checkout-api",
+       "pod-template-hash": "5f6d8c7b49"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "checkout-api",
+        "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+        "ports": [
+         {
+          "name": "http",
+          "containerPort": 8080,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "AWS_REGION",
+          "value": "eu-west-1"
+         },
+         {
+          "name": "ORDER_EVENTS_QUEUE_URL",
+          "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/order-events"
+         },
+         {
+          "name": "PAYMENTS_BASE_URL",
+          "value": "https://api.payments.example.com/v2"
+         },
+         {
+          "name": "INVENTORY_URL",
+          "value": "http://inventory.shop.svc.cluster.local"
+         },
+         {
+          "name": "SESSION_TABLE",
+          "value": "checkout-sessions"
+         }
+        ],
+        "resources": {
+         "requests": {
+          "cpu": "500m",
+          "memory": "512Mi"
+         },
+         "limits": {
+          "memory": "512Mi"
+         }
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/ready",
+          "port": 8080
+         },
+         "periodSeconds": 5,
+         "timeoutSeconds": 2,
+         "failureThreshold": 3
+        },
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/live",
+          "port": 8080
+         },
+         "periodSeconds": 10,
+         "timeoutSeconds": 2,
+         "failureThreshold": 3
+        }
+       }
+      ],
+      "serviceAccountName": "checkout-api"
+     }
+    }
+   },
+   "status": {
+    "replicas": 6,
+    "readyReplicas": 6,
+    "availableReplicas": 6
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "checkout-api-5f6d8c7b49-5r75b",
+    "namespace": "shop",
+    "uid": "ef9907bb-41e9-4bc2-9a60-05f9e3c31979",
+    "creationTimestamp": "2026-12-02T06:40:56Z",
+    "labels": {
+     "app": "checkout-api",
+     "pod-template-hash": "5f6d8c7b49"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "checkout-api-5f6d8c7b49",
+      "uid": "942aa8ba-73f6-462e-a2b5-c5b185bc3413",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "checkout-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "AWS_REGION",
+        "value": "eu-west-1"
+       },
+       {
+        "name": "ORDER_EVENTS_QUEUE_URL",
+        "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/order-events"
+       },
+       {
+        "name": "PAYMENTS_BASE_URL",
+        "value": "https://api.payments.example.com/v2"
+       },
+       {
+        "name": "INVENTORY_URL",
+        "value": "http://inventory.shop.svc.cluster.local"
+       },
+       {
+        "name": "SESSION_TABLE",
+        "value": "checkout-sessions"
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "memory": "512Mi"
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/ready",
+        "port": 8080
+       },
+       "periodSeconds": 5,
+       "timeoutSeconds": 2,
+       "failureThreshold": 3
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/live",
+        "port": 8080
+       },
+       "periodSeconds": 10,
+       "timeoutSeconds": 2,
+       "failureThreshold": 3
+      }
+     }
+    ],
+    "serviceAccountName": "checkout-api",
+    "serviceAccount": "checkout-api",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-52-140.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:56Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:56Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:56Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:56Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:56Z"
+     }
+    ],
+    "hostIP": "10.0.52.140",
+    "startTime": "2026-12-02T06:40:56Z",
+    "containerStatuses": [
+     {
+      "name": "checkout-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api@sha256:6379c3fd769eed6d6e7b2a8808c5482a997baeec1b03d7f953cc3fce3bcca7cf",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://6379c3fd769eed6d6e7b2a8808c5482a997baeec1b03d7f953cc3fce3bcca7cf",
+      "state": {
+       "running": {
+        "startedAt": "2026-12-02T06:41:30Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.52.140"
+     }
+    ],
+    "podIP": "10.0.69.219",
+    "podIPs": [
+     {
+      "ip": "10.0.69.219"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "checkout-api-5f6d8c7b49-nzjt6",
+    "namespace": "shop",
+    "uid": "02abf419-c228-435e-b1c3-1898d7c312f2",
+    "creationTimestamp": "2026-12-02T06:40:40Z",
+    "labels": {
+     "app": "checkout-api",
+     "pod-template-hash": "5f6d8c7b49"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "checkout-api-5f6d8c7b49",
+      "uid": "cff88957-0c1b-4dca-97eb-ba60305b2f47",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "checkout-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "AWS_REGION",
+        "value": "eu-west-1"
+       },
+       {
+        "name": "ORDER_EVENTS_QUEUE_URL",
+        "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/order-events"
+       },
+       {
+        "name": "PAYMENTS_BASE_URL",
+        "value": "https://api.payments.example.com/v2"
+       },
+       {
+        "name": "INVENTORY_URL",
+        "value": "http://inventory.shop.svc.cluster.local"
+       },
+       {
+        "name": "SESSION_TABLE",
+        "value": "checkout-sessions"
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "memory": "512Mi"
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/ready",
+        "port": 8080
+       },
+       "periodSeconds": 5,
+       "timeoutSeconds": 2,
+       "failureThreshold": 3
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/live",
+        "port": 8080
+       },
+       "periodSeconds": 10,
+       "timeoutSeconds": 2,
+       "failureThreshold": 3
+      }
+     }
+    ],
+    "serviceAccountName": "checkout-api",
+    "serviceAccount": "checkout-api",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-71-9.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:40Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:40Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:40Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:40Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:40Z"
+     }
+    ],
+    "hostIP": "10.0.71.9",
+    "startTime": "2026-12-02T06:40:40Z",
+    "containerStatuses": [
+     {
+      "name": "checkout-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api@sha256:b9be4d47c5082bb12bc00b309953b5877e80e404b179005e40f5cc034f6d2bd6",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://b9be4d47c5082bb12bc00b309953b5877e80e404b179005e40f5cc034f6d2bd6",
+      "state": {
+       "running": {
+        "startedAt": "2026-12-02T06:41:30Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.71.9"
+     }
+    ],
+    "podIP": "10.0.41.95",
+    "podIPs": [
+     {
+      "ip": "10.0.41.95"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "checkout-api-5f6d8c7b49-94mmm",
+    "namespace": "shop",
+    "uid": "0a69b1ac-8df4-409c-9697-7d009492fb4f",
+    "creationTimestamp": "2026-12-02T06:40:47Z",
+    "labels": {
+     "app": "checkout-api",
+     "pod-template-hash": "5f6d8c7b49"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "checkout-api-5f6d8c7b49",
+      "uid": "be52b927-922f-4955-adf8-d0c390a5558d",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "checkout-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "AWS_REGION",
+        "value": "eu-west-1"
+       },
+       {
+        "name": "ORDER_EVENTS_QUEUE_URL",
+        "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/order-events"
+       },
+       {
+        "name": "PAYMENTS_BASE_URL",
+        "value": "https://api.payments.example.com/v2"
+       },
+       {
+        "name": "INVENTORY_URL",
+        "value": "http://inventory.shop.svc.cluster.local"
+       },
+       {
+        "name": "SESSION_TABLE",
+        "value": "checkout-sessions"
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "memory": "512Mi"
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/ready",
+        "port": 8080
+       },
+       "periodSeconds": 5,
+       "timeoutSeconds": 2,
+       "failureThreshold": 3
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/live",
+        "port": 8080
+       },
+       "periodSeconds": 10,
+       "timeoutSeconds": 2,
+       "failureThreshold": 3
+      }
+     }
+    ],
+    "serviceAccountName": "checkout-api",
+    "serviceAccount": "checkout-api",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-36-221.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:47Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:47Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:47Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:47Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:40:47Z"
+     }
+    ],
+    "hostIP": "10.0.36.221",
+    "startTime": "2026-12-02T06:40:47Z",
+    "containerStatuses": [
+     {
+      "name": "checkout-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api@sha256:856483cb79c34fd9a21f181c9a9112f51ce70129242e118ecccd193ed432573e",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://856483cb79c34fd9a21f181c9a9112f51ce70129242e118ecccd193ed432573e",
+      "state": {
+       "running": {
+        "startedAt": "2026-12-02T06:41:30Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.36.221"
+     }
+    ],
+    "podIP": "10.0.95.36",
+    "podIPs": [
+     {
+      "ip": "10.0.95.36"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "checkout-api-5f6d8c7b49-tbsgt",
+    "namespace": "shop",
+    "uid": "9d16aace-1dc4-4b4a-a0dc-0e87a3fdd148",
+    "creationTimestamp": "2026-12-02T06:41:21Z",
+    "labels": {
+     "app": "checkout-api",
+     "pod-template-hash": "5f6d8c7b49"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "checkout-api-5f6d8c7b49",
+      "uid": "06168b45-1044-4509-af75-cd7c8a093081",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "checkout-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "AWS_REGION",
+        "value": "eu-west-1"
+       },
+       {
+        "name": "ORDER_EVENTS_QUEUE_URL",
+        "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/order-events"
+       },
+       {
+        "name": "PAYMENTS_BASE_URL",
+        "value": "https://api.payments.example.com/v2"
+       },
+       {
+        "name": "INVENTORY_URL",
+        "value": "http://inventory.shop.svc.cluster.local"
+       },
+       {
+        "name": "SESSION_TABLE",
+        "value": "checkout-sessions"
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "memory": "512Mi"
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/ready",
+        "port": 8080
+       },
+       "periodSeconds": 5,
+       "timeoutSeconds": 2,
+       "failureThreshold": 3
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/live",
+        "port": 8080
+       },
+       "periodSeconds": 10,
+       "timeoutSeconds": 2,
+       "failureThreshold": 3
+      }
+     }
+    ],
+    "serviceAccountName": "checkout-api",
+    "serviceAccount": "checkout-api",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-52-140.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:21Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:21Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:21Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:21Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:21Z"
+     }
+    ],
+    "hostIP": "10.0.52.140",
+    "startTime": "2026-12-02T06:41:21Z",
+    "containerStatuses": [
+     {
+      "name": "checkout-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api@sha256:f3cc15a4da9862d54e37145ac27a8c95dcf817faf3fd9a55ab90f38d8bb8fbfe",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://f3cc15a4da9862d54e37145ac27a8c95dcf817faf3fd9a55ab90f38d8bb8fbfe",
+      "state": {
+       "running": {
+        "startedAt": "2026-12-02T06:42:30Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.52.140"
+     }
+    ],
+    "podIP": "10.0.30.130",
+    "podIPs": [
+     {
+      "ip": "10.0.30.130"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "checkout-api-5f6d8c7b49-rht4p",
+    "namespace": "shop",
+    "uid": "11f021de-1a4a-4748-bce9-a5d0fca93978",
+    "creationTimestamp": "2026-12-02T06:41:41Z",
+    "labels": {
+     "app": "checkout-api",
+     "pod-template-hash": "5f6d8c7b49"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "checkout-api-5f6d8c7b49",
+      "uid": "ae264552-4fb8-468c-84a5-1df605159377",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "checkout-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "AWS_REGION",
+        "value": "eu-west-1"
+       },
+       {
+        "name": "ORDER_EVENTS_QUEUE_URL",
+        "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/order-events"
+       },
+       {
+        "name": "PAYMENTS_BASE_URL",
+        "value": "https://api.payments.example.com/v2"
+       },
+       {
+        "name": "INVENTORY_URL",
+        "value": "http://inventory.shop.svc.cluster.local"
+       },
+       {
+        "name": "SESSION_TABLE",
+        "value": "checkout-sessions"
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "memory": "512Mi"
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/ready",
+        "port": 8080
+       },
+       "periodSeconds": 5,
+       "timeoutSeconds": 2,
+       "failureThreshold": 3
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/live",
+        "port": 8080
+       },
+       "periodSeconds": 10,
+       "timeoutSeconds": 2,
+       "failureThreshold": 3
+      }
+     }
+    ],
+    "serviceAccountName": "checkout-api",
+    "serviceAccount": "checkout-api",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-71-9.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:41Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:41Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:41Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:41Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:41Z"
+     }
+    ],
+    "hostIP": "10.0.71.9",
+    "startTime": "2026-12-02T06:41:41Z",
+    "containerStatuses": [
+     {
+      "name": "checkout-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api@sha256:90046012f2539e0d6064915f55508c75a905a2dfc153c1efceb90c3677763923",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://90046012f2539e0d6064915f55508c75a905a2dfc153c1efceb90c3677763923",
+      "state": {
+       "running": {
+        "startedAt": "2026-12-02T06:42:30Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.71.9"
+     }
+    ],
+    "podIP": "10.0.22.24",
+    "podIPs": [
+     {
+      "ip": "10.0.22.24"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "checkout-api-5f6d8c7b49-nzrt7",
+    "namespace": "shop",
+    "uid": "b30c9e49-621a-4032-bb6e-a84c21ca95cd",
+    "creationTimestamp": "2026-12-02T06:41:12Z",
+    "labels": {
+     "app": "checkout-api",
+     "pod-template-hash": "5f6d8c7b49"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "checkout-api-5f6d8c7b49",
+      "uid": "89891632-4eb8-408a-b394-a072a7cc9ab7",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "checkout-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "AWS_REGION",
+        "value": "eu-west-1"
+       },
+       {
+        "name": "ORDER_EVENTS_QUEUE_URL",
+        "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/order-events"
+       },
+       {
+        "name": "PAYMENTS_BASE_URL",
+        "value": "https://api.payments.example.com/v2"
+       },
+       {
+        "name": "INVENTORY_URL",
+        "value": "http://inventory.shop.svc.cluster.local"
+       },
+       {
+        "name": "SESSION_TABLE",
+        "value": "checkout-sessions"
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "512Mi"
+       },
+       "limits": {
+        "memory": "512Mi"
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/ready",
+        "port": 8080
+       },
+       "periodSeconds": 5,
+       "timeoutSeconds": 2,
+       "failureThreshold": 3
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/live",
+        "port": 8080
+       },
+       "periodSeconds": 10,
+       "timeoutSeconds": 2,
+       "failureThreshold": 3
+      }
+     }
+    ],
+    "serviceAccountName": "checkout-api",
+    "serviceAccount": "checkout-api",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-36-221.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:12Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:12Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:12Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:12Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-02T06:41:12Z"
+     }
+    ],
+    "hostIP": "10.0.36.221",
+    "startTime": "2026-12-02T06:41:12Z",
+    "containerStatuses": [
+     {
+      "name": "checkout-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api:2.14.2",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-api@sha256:d38a26b800d18e4580e683623e6878afae01cdd1e38002792dcd38b3e73a00be",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://d38a26b800d18e4580e683623e6878afae01cdd1e38002792dcd38b3e73a00be",
+      "state": {
+       "running": {
+        "startedAt": "2026-12-02T06:42:30Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.36.221"
+     }
+    ],
+    "podIP": "10.0.90.49",
+    "podIPs": [
+     {
+      "ip": "10.0.90.49"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "ip-10-0-34-87.eu-west-1.compute.internal.4302cc223ac68503",
+    "namespace": "default",
+    "creationTimestamp": "2026-12-02T09:11:02Z",
+    "uid": "6c9ee68a-e5b4-49c7-adb6-98e2f577f8e0",
+    "resourceVersion": "47370211"
+   },
+   "involvedObject": {
+    "kind": "Node",
+    "namespace": "",
+    "name": "ip-10-0-34-87.eu-west-1.compute.internal",
+    "apiVersion": "v1"
+   },
+   "reason": "DisruptionTerminating",
+   "message": "Disrupting Node: Underutilized/Replace",
+   "source": {
+    "component": "karpenter"
+   },
+   "firstTimestamp": "2026-12-02T09:11:02Z",
+   "lastTimestamp": "2026-12-02T09:11:02Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "karpenter",
+   "reportingInstance": ""
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "ip-10-0-61-158.eu-west-1.compute.internal.c36d2d13e9f5eee8",
+    "namespace": "default",
+    "creationTimestamp": "2026-12-02T09:11:05Z",
+    "uid": "38488abb-89b9-4ba0-8b1c-59058217fdcf",
+    "resourceVersion": "11375978"
+   },
+   "involvedObject": {
+    "kind": "Node",
+    "namespace": "",
+    "name": "ip-10-0-61-158.eu-west-1.compute.internal",
+    "apiVersion": "v1"
+   },
+   "reason": "DisruptionTerminating",
+   "message": "Disrupting Node: Underutilized/Delete",
+   "source": {
+    "component": "karpenter"
+   },
+   "firstTimestamp": "2026-12-02T09:11:05Z",
+   "lastTimestamp": "2026-12-02T09:11:05Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "karpenter",
+   "reportingInstance": ""
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "general-x7k2p.328a5c855025b810",
+    "namespace": "default",
+    "creationTimestamp": "2026-12-02T09:10:41Z",
+    "uid": "1f902b60-7ffd-4fec-bd95-3e71e9e1f53e",
+    "resourceVersion": "41669670"
+   },
+   "involvedObject": {
+    "kind": "NodeClaim",
+    "namespace": "",
+    "name": "general-x7k2p",
+    "apiVersion": "karpenter.sh/v1"
+   },
+   "reason": "DisruptionLaunching",
+   "message": "Launching NodeClaim: Underutilized/Replace",
+   "source": {
+    "component": "karpenter"
+   },
+   "firstTimestamp": "2026-12-02T09:10:41Z",
+   "lastTimestamp": "2026-12-02T09:10:41Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "karpenter",
+   "reportingInstance": ""
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "coredns-6b9575c64c-9r5j6.fe37c62bbc9d04aa",
+    "namespace": "kube-system",
+    "creationTimestamp": "2026-12-02T09:12:31Z",
+    "uid": "87b0365c-73c1-439a-93ac-617dabc8a74f",
+    "resourceVersion": "27372208"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "kube-system",
+    "name": "coredns-6b9575c64c-9r5j6",
+    "apiVersion": "v1"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned kube-system/coredns-6b9575c64c-9r5j6 to ip-10-0-33-12.eu-west-1.compute.internal",
+   "source": {
+    "component": "default-scheduler"
+   },
+   "firstTimestamp": "2026-12-02T09:12:31Z",
+   "lastTimestamp": "2026-12-02T09:12:31Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": ""
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "coredns-6b9575c64c-j55hs.ba7f9f0a0cb02ea7",
+    "namespace": "kube-system",
+    "creationTimestamp": "2026-12-02T09:12:33Z",
+    "uid": "0d992545-f649-4d00-b157-c8ede02e3ee9",
+    "resourceVersion": "68131383"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "kube-system",
+    "name": "coredns-6b9575c64c-j55hs",
+    "apiVersion": "v1"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned kube-system/coredns-6b9575c64c-j55hs to ip-10-0-33-12.eu-west-1.compute.internal",
+   "source": {
+    "component": "default-scheduler"
+   },
+   "firstTimestamp": "2026-12-02T09:12:33Z",
+   "lastTimestamp": "2026-12-02T09:12:33Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": ""
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "checkout-api.0dc6fc28d0d8eb1d",
+    "namespace": "shop",
+    "creationTimestamp": "2026-12-02T06:40:12Z",
+    "uid": "ffbe9676-c8f0-4186-92b4-8edd776285cb",
+    "resourceVersion": "23940958"
+   },
+   "involvedObject": {
+    "kind": "Deployment",
+    "namespace": "shop",
+    "name": "checkout-api",
+    "apiVersion": "v1"
+   },
+   "reason": "ScalingReplicaSet",
+   "message": "Scaled up replica set checkout-api-5f6d8c7b49 from 0 to 2",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "firstTimestamp": "2026-12-02T06:40:12Z",
+   "lastTimestamp": "2026-12-02T06:40:12Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": ""
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "checkout-api.4d502c6c75ddca35",
+    "namespace": "shop",
+    "creationTimestamp": "2026-12-02T06:42:58Z",
+    "uid": "96d821b2-d7fc-4fdd-9e12-2d90904cd86d",
+    "resourceVersion": "91947055"
+   },
+   "involvedObject": {
+    "kind": "Deployment",
+    "namespace": "shop",
+    "name": "checkout-api",
+    "apiVersion": "v1"
+   },
+   "reason": "ScalingReplicaSet",
+   "message": "Scaled down replica set checkout-api-84c7f9d5b6 from 2 to 0",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "firstTimestamp": "2026-12-02T06:42:58Z",
+   "lastTimestamp": "2026-12-02T06:42:58Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": ""
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "checkout-api-5f6d8c7b49-5r75b.df34084d10724407",
+    "namespace": "shop",
+    "creationTimestamp": "2026-12-02T09:22:40Z",
+    "uid": "60fb5a5b-104b-45c2-91cd-013713556b3e",
+    "resourceVersion": "46750069"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "shop",
+    "name": "checkout-api-5f6d8c7b49-5r75b",
+    "apiVersion": "v1",
+    "uid": "ef9907bb-41e9-4bc2-9a60-05f9e3c31979",
+    "fieldPath": "spec.containers{checkout-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: Get \"http://10.0.69.219:8080/ready\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-52-140.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-12-02T09:22:40Z",
+   "lastTimestamp": "2026-12-02T10:02:11Z",
+   "count": 5,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-52-140.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "checkout-api-5f6d8c7b49-nzjt6.1975f843830f1016",
+    "namespace": "shop",
+    "creationTimestamp": "2026-12-02T09:23:36Z",
+    "uid": "ceda1cb0-d614-49d8-bd31-b059134b21a7",
+    "resourceVersion": "48507378"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "shop",
+    "name": "checkout-api-5f6d8c7b49-nzjt6",
+    "apiVersion": "v1",
+    "uid": "02abf419-c228-435e-b1c3-1898d7c312f2",
+    "fieldPath": "spec.containers{checkout-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: Get \"http://10.0.41.95:8080/ready\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-71-9.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-12-02T09:23:36Z",
+   "lastTimestamp": "2026-12-02T10:07:11Z",
+   "count": 6,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-71-9.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "checkout-api-5f6d8c7b49-94mmm.1e7b4cb9e798bca4",
+    "namespace": "shop",
+    "creationTimestamp": "2026-12-02T09:26:35Z",
+    "uid": "e2eb65d5-591a-4c76-99a7-b6ff7e6a1130",
+    "resourceVersion": "10100495"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "shop",
+    "name": "checkout-api-5f6d8c7b49-94mmm",
+    "apiVersion": "v1",
+    "uid": "0a69b1ac-8df4-409c-9697-7d009492fb4f",
+    "fieldPath": "spec.containers{checkout-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: Get \"http://10.0.95.36:8080/ready\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-36-221.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-12-02T09:26:35Z",
+   "lastTimestamp": "2026-12-02T10:07:11Z",
+   "count": 6,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-36-221.eu-west-1.compute.internal"
+  }
+ ]
+}

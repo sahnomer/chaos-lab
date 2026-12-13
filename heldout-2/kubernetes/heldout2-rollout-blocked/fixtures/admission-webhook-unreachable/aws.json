@@ -1,0 +1,178 @@
+{
+  "eks:DescribeCluster": {
+    "cluster": {
+      "name": "prod-euw1",
+      "arn": "arn:aws:eks:eu-west-1:123456789012:cluster/prod-euw1",
+      "version": "1.31",
+      "platformVersion": "eks.18",
+      "status": "ACTIVE",
+      "endpoint": "https://8A1B2C3D4E5F67890ABCDEF123456789.gr7.eu-west-1.eks.amazonaws.com",
+      "resourcesVpcConfig": {
+        "subnetIds": [
+          "subnet-0aa11bb22cc33dd44",
+          "subnet-0bb22cc33dd44ee55",
+          "subnet-0cc33dd44ee55ff66"
+        ],
+        "securityGroupIds": [],
+        "clusterSecurityGroupId": "sg-0c1d2e3f4a5b6c7d8",
+        "vpcId": "vpc-0f1e2d3c4b5a69788",
+        "endpointPublicAccess": false,
+        "endpointPrivateAccess": true
+      }
+    }
+  },
+  "ec2:DescribeSecurityGroups": {
+    "SecurityGroups": [
+      {
+        "GroupId": "sg-0c1d2e3f4a5b6c7d8",
+        "GroupName": "eks-cluster-sg-prod-euw1-1849302311",
+        "Description": "EKS created security group applied to ENI that is attached to EKS Control Plane master nodes, as well as any managed workloads.",
+        "VpcId": "vpc-0f1e2d3c4b5a69788",
+        "OwnerId": "123456789012",
+        "IpPermissions": [
+          {
+            "IpProtocol": "-1",
+            "IpRanges": [],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": [
+              {
+                "GroupId": "sg-0c1d2e3f4a5b6c7d8",
+                "UserId": "123456789012"
+              }
+            ]
+          },
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 443,
+            "ToPort": 443,
+            "IpRanges": [
+              {
+                "CidrIp": "10.50.0.0/16",
+                "Description": "VPC to API"
+              }
+            ],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": []
+          }
+        ],
+        "IpPermissionsEgress": [
+          {
+            "IpProtocol": "-1",
+            "IpRanges": [
+              {
+                "CidrIp": "0.0.0.0/0"
+              }
+            ],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": []
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "eks-cluster-sg-prod-euw1-1849302311"
+          },
+          {
+            "Key": "aws:eks:cluster-name",
+            "Value": "prod-euw1"
+          }
+        ]
+      },
+      {
+        "GroupId": "sg-0e7a4c2b9d1f35a68",
+        "GroupName": "eks-prod-euw1-system-nodes",
+        "Description": "system node pool (karpenter) - least privilege",
+        "VpcId": "vpc-0f1e2d3c4b5a69788",
+        "OwnerId": "123456789012",
+        "IpPermissions": [
+          {
+            "IpProtocol": "-1",
+            "IpRanges": [],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": [
+              {
+                "GroupId": "sg-0e7a4c2b9d1f35a68",
+                "UserId": "123456789012",
+                "Description": "node to node"
+              }
+            ]
+          },
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 443,
+            "ToPort": 443,
+            "IpRanges": [],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": [
+              {
+                "GroupId": "sg-0c1d2e3f4a5b6c7d8",
+                "UserId": "123456789012",
+                "Description": "control plane to node 443"
+              }
+            ]
+          },
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 10250,
+            "ToPort": 10250,
+            "IpRanges": [],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": [
+              {
+                "GroupId": "sg-0c1d2e3f4a5b6c7d8",
+                "UserId": "123456789012",
+                "Description": "control plane to kubelet"
+              }
+            ]
+          },
+          {
+            "IpProtocol": "-1",
+            "IpRanges": [],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": [
+              {
+                "GroupId": "sg-0a9b8c7d6e5f40312",
+                "UserId": "123456789012",
+                "Description": "general nodes to system nodes"
+              }
+            ]
+          }
+        ],
+        "IpPermissionsEgress": [
+          {
+            "IpProtocol": "-1",
+            "IpRanges": [
+              {
+                "CidrIp": "0.0.0.0/0"
+              }
+            ],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": []
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "eks-prod-euw1-system-nodes"
+          },
+          {
+            "Key": "managed-by",
+            "Value": "terraform"
+          },
+          {
+            "Key": "change",
+            "Value": "PLAT-1290 least-privilege node SGs"
+          }
+        ]
+      }
+    ]
+  }
+}

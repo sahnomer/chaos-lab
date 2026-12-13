@@ -1,0 +1,8 @@
+{"ts":"2026-12-04T11:29:55Z","source":"harbor/core","level":"info","message":"audit: operator=admin@example.com operation=update resource=robot$integrations+k8s-pull secret refreshed (90-day rotation)"}
+{"ts":"2026-12-04T11:30:02Z","source":"external-secrets/external-secrets-7b9c8d6f5-2qk8n/external-secrets","level":"info","message":"reconciled ExternalSecret integrations/harbor-robot-integrations: secret updated"}
+{"ts":"2026-12-09T15:02:10Z","source":"ci/gitlab/integrations/edi-gateway","level":"info","message":"helm upgrade --install edi-gateway-partner charts/edi-gateway -n partner-sync --create-namespace -f values-partner.yaml (INT-982 split partner traffic into its own namespace)"}
+{"ts":"2026-12-09T15:02:40Z","source":"ci/gitlab/integrations/edi-gateway","level":"info","message":"kubectl apply -n partner-sync -f secrets/edi-gateway-tls.yaml -f secrets/edi-gateway-as2-keys.yaml"}
+{"ts":"2026-12-09T15:12:43Z","source":"ci/gitlab/integrations/edi-gateway","level":"warning","message":"helm --wait timed out: deployment partner-sync/edi-gateway not ready (0/2); pipeline marked allow_failure"}
+{"ts":"2026-12-10T06:12:26Z","source":"harbor/core","level":"info","message":"pull integrations/edi-gateway:4.2.1 by robot$integrations+k8s-pull from 10.70.88.19"}
+{"ts":"2026-12-10T08:55:12Z","source":"harbor/core","level":"warning","message":"unauthorized: anonymous pull of integrations/edi-gateway denied (project integrations is private) from 10.70.24.51"}
+{"ts":"2026-12-10T08:55:40Z","source":"harbor/core","level":"warning","message":"unauthorized: anonymous pull of integrations/edi-gateway denied (project integrations is private) from 10.70.56.52"}

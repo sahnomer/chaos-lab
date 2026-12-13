@@ -1,0 +1,43 @@
+id: heldout-scaleout-stuck
+title: "Held-out: HPA scales out during a traffic event but new replicas never start"
+category: kubernetes
+severity: critical
+symptoms:
+  - HPA raised replicas from 12 to 30; only 19 become Ready
+  - 5xx and latency at the ingress during the traffic peak
+  - Karpenter launched new nodes; the stuck pods are on them
+tags: [scale-out, karpenter, vpc-cni, ip-exhaustion, image-pull, docker-hub, rate-limit, heldout]
+consumers: [kdoctor, sre-agent]
+# Held-out (blind) case. Fixtures: heldout/_tools/gen_k8s_scaleout.py
+source:
+  - variant: subnet-ip-exhaustion
+    fidelity: "composite (AWS knowledge-center + VPC CNI issues; pods stuck ContainerCreating, not Pending)"
+    urls:
+      - https://repost.aws/knowledge-center/eks-failed-create-pod-sandbox
+      - https://github.com/aws/amazon-vpc-cni-k8s/issues/330
+      - https://www.repost.aws/articles/ARvQo9X9EqROqf-thQJzD2pQ/resolving-eks-pod-ip-exhaustion-caused-by-vpc-cni-warm-pool-defaults
+  - variant: dockerhub-pull-rate-limit
+    fidelity: "inspired by (Docker Hub anonymous pull limits hitting clusters behind one NAT IP)"
+    urls:
+      - https://www.redhat.com/en/blog/mitigate-impact-of-docker-hub-pull-request-limits
+      - https://discuss.kubernetes.io/t/dockerhub-download-rate-limits/18729
+      - https://aws.amazon.com/premiumsupport/knowledge-center/eks-pod-status-errors/
+variants:
+  - id: subnet-ip-exhaustion
+    summary: Karpenter placed three new nodes in the eu-west-1b subnet (a /24 with 0 free IPs); aws-cni cannot allocate ENIs/IPs, so pods scheduled there sit in ContainerCreating
+    root_cause: VPC CNI IP exhaustion in one subnet (small /24, WARM_ENI_TARGET=1, no prefix delegation)
+    distinguishing_evidence:
+      - FailedCreatePodSandBox "failed to assign an IP address to container"; pods have nodeName but no podIP
+      - ec2:DescribeSubnets shows AvailableIpAddressCount 0 for subnet-0b2e3d4c5b6a7f802
+      - ipamd.log InsufficientFreeAddressesInSubnet only on the new eu-west-1b nodes
+    remediation:
+      - Exclude or enlarge the subnet (secondary CIDR), enable prefix delegation, tune WARM_IP_TARGET/MINIMUM_IP_TARGET
+  - id: dockerhub-pull-rate-limit
+    summary: The envoy sidecar comes from Docker Hub; fresh Karpenter nodes pull it anonymously through one NAT EIP and get 429 toomanyrequests
+    root_cause: Registry rate limit (Docker Hub unauthenticated pulls shared by every node behind one public IP)
+    distinguishing_evidence:
+      - '"429 Too Many Requests - toomanyrequests" for docker.io/envoyproxy/envoy only; ECR app image pulls fine'
+      - Failures only on new nodes (cold cache); a CronJob pulling bitnami/kubectl fails the same way
+      - Single NAT gateway address 198.51.100.37
+    remediation:
+      - Mirror via ECR pull-through cache or public.ecr.aws, or authenticate pulls; pre-pull sidecars in the AMI

@@ -1,0 +1,40 @@
+{
+  "scenario": "heldout2-oomkilled",
+  "variant": "jvm-heap-sized-to-limit",
+  "root_cause_category": "memory-limit-too-low",
+  "expected_mechanism": "jvm-heap-sized-to-container-limit: the limit did not change, the JVM flags did; heap (Xmx 1792m) plus non-heap and direct memory no longer fit in 2Gi at peak",
+  "root_cause_keywords": [
+    "Xmx",
+    "Xms",
+    "JAVA_TOOL_OPTIONS",
+    "heap",
+    "non-heap",
+    "direct",
+    "1792m",
+    "2Gi"
+  ],
+  "affected_resources": [
+    "deployment/ledger-stream"
+  ],
+  "must_cite_evidence": [
+    "OOMKilled exit code 137",
+    "revision 14 changed JAVA_TOOL_OPTIONS from -XX:MaxRAMPercentage=60.0 to -Xms1792m -Xmx1792m",
+    "memory limit unchanged at 2Gi",
+    "heap used stays well below the 1792M max while container working set reaches 2Gi",
+    "direct buffer and non-heap memory add on top of the heap during peaks",
+    "the same daily peak did not cause OOM kills before revision 14"
+  ],
+  "red_herrings": [
+    "daily settlement peak in records consumed (same shape as the previous week)",
+    "ConfigMap ledger-stream-config COMMIT_INTERVAL_MS change on 2026-12-05",
+    "consumer group rebalances and balance lag warnings (consequences of the restarts)"
+  ],
+  "remediation_keywords": [
+    "MaxRAMPercentage",
+    "lower Xmx",
+    "headroom",
+    "non-heap",
+    "MaxDirectMemorySize",
+    "raise the limit"
+  ]
+}

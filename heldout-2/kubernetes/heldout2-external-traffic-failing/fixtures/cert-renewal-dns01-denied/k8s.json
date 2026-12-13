@@ -1,0 +1,512 @@
+{
+  "items": [
+    {
+      "apiVersion": "cert-manager.io/v1",
+      "kind": "ClusterIssuer",
+      "metadata": {
+        "name": "letsencrypt-prod",
+        "uid": "2d06cbe9-aecf-4917-879a-82f6b8500dc9"
+      },
+      "spec": {
+        "acme": {
+          "server": "https://acme-v02.api.letsencrypt.org/directory",
+          "email": "platform@example.com",
+          "privateKeySecretRef": {
+            "name": "letsencrypt-prod-account"
+          },
+          "solvers": [
+            {
+              "selector": {
+                "dnsZones": [
+                  "example.com"
+                ]
+              },
+              "dns01": {
+                "route53": {
+                  "region": "us-east-1"
+                }
+              }
+            },
+            {
+              "selector": {
+                "dnsNames": [
+                  "api.example.com"
+                ]
+              },
+              "http01": {
+                "ingress": {
+                  "ingressClassName": "nginx"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "status": {
+        "acme": {
+          "uri": "https://acme-v02.api.letsencrypt.org/acme/acct/1234567890",
+          "lastRegisteredEmail": "platform@example.com"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "ACMEAccountRegistered",
+            "message": "The ACME account was registered with the ACME server",
+            "lastTransitionTime": "2024-02-01T10:00:00Z",
+            "observedGeneration": 2
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "cert-manager.io/v1",
+      "kind": "Certificate",
+      "metadata": {
+        "name": "shop-example-com",
+        "namespace": "shop",
+        "uid": "86adfc03-db76-4bde-8f01-ae924a7d8fb1",
+        "generation": 1,
+        "ownerReferences": [
+          {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "Ingress",
+            "name": "shop-web",
+            "uid": "657ceb0f-c62e-4fe9-9ee6-4b5170144281",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "secretName": "shop-example-com-tls",
+        "dnsNames": [
+          "shop.example.com",
+          "www.shop.example.com"
+        ],
+        "issuerRef": {
+          "group": "cert-manager.io",
+          "kind": "ClusterIssuer",
+          "name": "letsencrypt-prod"
+        },
+        "usages": [
+          "digital signature",
+          "key encipherment"
+        ]
+      },
+      "status": {
+        "notBefore": "2026-09-11T06:12:01Z",
+        "notAfter": "2026-12-10T06:12:00Z",
+        "renewalTime": "2026-11-10T06:12:00Z",
+        "revision": 9,
+        "failedIssuanceAttempts": 6,
+        "lastFailureTime": "2026-12-09T14:12:44Z",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "False",
+            "reason": "Expired",
+            "message": "Certificate expired on Thu, 10 Dec 2026 06:12:00 UTC",
+            "lastTransitionTime": "2026-12-10T06:12:00Z",
+            "observedGeneration": 1
+          },
+          {
+            "type": "Issuing",
+            "status": "False",
+            "reason": "Failed",
+            "message": "The certificate request has failed to complete and will be retried: Failed to wait for order resource \"shop-example-com-1-3021928841\" to become ready: order is in \"expired\" state",
+            "lastTransitionTime": "2026-12-09T14:12:44Z",
+            "observedGeneration": 1
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "cert-manager.io/v1",
+      "kind": "Certificate",
+      "metadata": {
+        "name": "api-example-com",
+        "namespace": "api",
+        "uid": "0e317385-7365-4cfa-8272-1726a0f1eb07",
+        "generation": 1
+      },
+      "spec": {
+        "secretName": "api-example-com-tls",
+        "dnsNames": [
+          "api.example.com"
+        ],
+        "issuerRef": {
+          "group": "cert-manager.io",
+          "kind": "ClusterIssuer",
+          "name": "letsencrypt-prod"
+        }
+      },
+      "status": {
+        "notBefore": "2026-11-25T09:40:12Z",
+        "notAfter": "2027-02-23T09:40:11Z",
+        "renewalTime": "2027-01-24T09:40:11Z",
+        "revision": 12,
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "Ready",
+            "message": "Certificate is up to date and has not expired",
+            "lastTransitionTime": "2026-11-25T09:40:20Z",
+            "observedGeneration": 1
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "acme.cert-manager.io/v1",
+      "kind": "Order",
+      "metadata": {
+        "name": "shop-example-com-1-3021928847",
+        "namespace": "shop",
+        "uid": "3edb8c45-fe33-43e2-8011-8d56d75a203b"
+      },
+      "spec": {
+        "issuerRef": {
+          "group": "cert-manager.io",
+          "kind": "ClusterIssuer",
+          "name": "letsencrypt-prod"
+        },
+        "dnsNames": [
+          "shop.example.com",
+          "www.shop.example.com"
+        ],
+        "request": "LS0tLS1CRUdJTi...(truncated)"
+      },
+      "status": {
+        "state": "pending",
+        "url": "https://acme-v02.api.letsencrypt.org/acme/order/1234567890/331122334455",
+        "authorizations": [
+          {
+            "identifier": "shop.example.com",
+            "initialState": "pending",
+            "url": "https://acme-v02.api.letsencrypt.org/acme/authz-v3/440011223344",
+            "wildcard": false,
+            "challenges": [
+              {
+                "type": "dns-01",
+                "token": "(redacted)",
+                "url": "https://acme-v02.api.letsencrypt.org/acme/chall-v3/440011223344/AbCdEf"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "acme.cert-manager.io/v1",
+      "kind": "Challenge",
+      "metadata": {
+        "name": "shop-example-com-1-3021928847-1517239864",
+        "namespace": "shop",
+        "uid": "cdc746fe-e7b0-417f-afa0-a8bdce167a3b",
+        "creationTimestamp": "2026-12-10T06:41:02Z"
+      },
+      "spec": {
+        "type": "DNS-01",
+        "dnsName": "shop.example.com",
+        "key": "(redacted)",
+        "url": "https://acme-v02.api.letsencrypt.org/acme/chall-v3/440011223344/AbCdEf",
+        "issuerRef": {
+          "group": "cert-manager.io",
+          "kind": "ClusterIssuer",
+          "name": "letsencrypt-prod"
+        },
+        "solver": {
+          "selector": {
+            "dnsZones": [
+              "example.com"
+            ]
+          },
+          "dns01": {
+            "route53": {
+              "region": "us-east-1"
+            }
+          }
+        }
+      },
+      "status": {
+        "presented": false,
+        "processing": true,
+        "state": "pending",
+        "reason": "Error presenting challenge: failed to change Route 53 record set: operation error Route 53: ChangeResourceRecordSets, https response error StatusCode: 403, RequestID: 9fcaa92e-0da1-4e1e-ae67-836379eb5228, api error AccessDenied: User: arn:aws:sts::123456789012:assumed-role/cert-manager-route53/1765346821731112233 is not authorized to perform: route53:ChangeResourceRecordSets on resource: arn:aws:route53:::hostedzone/Z04517231ABCDEFGHIJK because no identity-based policy allows the route53:ChangeResourceRecordSets action"
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "Ingress",
+      "metadata": {
+        "name": "shop-web",
+        "namespace": "shop",
+        "uid": "657ceb0f-c62e-4fe9-9ee6-4b5170144281",
+        "annotations": {
+          "cert-manager.io/cluster-issuer": "letsencrypt-prod",
+          "nginx.ingress.kubernetes.io/force-ssl-redirect": "true"
+        }
+      },
+      "spec": {
+        "ingressClassName": "nginx",
+        "tls": [
+          {
+            "hosts": [
+              "shop.example.com",
+              "www.shop.example.com"
+            ],
+            "secretName": "shop-example-com-tls"
+          }
+        ],
+        "rules": [
+          {
+            "host": "shop.example.com",
+            "http": {
+              "paths": [
+                {
+                  "path": "/",
+                  "pathType": "Prefix",
+                  "backend": {
+                    "service": {
+                      "name": "shop-web",
+                      "port": {
+                        "number": 80
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "loadBalancer": {
+          "ingress": [
+            {
+              "hostname": "k8s-ingressn-ingressn-1a2b3c4d5e-6f7a8b9c0d1e2f34.elb.eu-west-1.amazonaws.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "cert-manager",
+        "namespace": "cert-manager",
+        "uid": "9c294e55-0b71-44ef-a8d6-79ed99f8ba15",
+        "annotations": {
+          "eks.amazonaws.com/role-arn": "arn:aws:iam::123456789012:role/cert-manager-route53"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "shop-example-com.6eedc8df3336c582",
+        "namespace": "shop",
+        "creationTimestamp": "2026-11-10T07:12:40Z"
+      },
+      "involvedObject": {
+        "kind": "Certificate",
+        "namespace": "shop",
+        "name": "shop-example-com",
+        "apiVersion": "cert-manager.io/v1"
+      },
+      "reason": "Failed",
+      "message": "The certificate request has failed to complete and will be retried: Failed to wait for order resource \"shop-example-com-1-3021928841\" to become ready",
+      "type": "Warning",
+      "source": {
+        "component": "cert-manager-certificates-issuing"
+      },
+      "firstTimestamp": "2026-11-10T07:12:40Z",
+      "lastTimestamp": "2026-12-09T14:12:44Z",
+      "count": 6,
+      "reportingComponent": "cert-manager-certificates-issuing",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "shop-example-com-1-3021928847-1517239864.f7a61657ca843840",
+        "namespace": "shop",
+        "creationTimestamp": "2026-12-10T06:41:03Z"
+      },
+      "involvedObject": {
+        "kind": "Challenge",
+        "namespace": "shop",
+        "name": "shop-example-com-1-3021928847-1517239864",
+        "apiVersion": "acme.cert-manager.io/v1"
+      },
+      "reason": "PresentError",
+      "message": "Error presenting challenge: failed to change Route 53 record set: operation error Route 53: ChangeResourceRecordSets, https response error StatusCode: 403, RequestID: 9fcaa92e-0da1-4e1e-ae67-836379eb5228, api error AccessDenied: User: arn:aws:sts::123456789012:assumed-role/cert-manager-route53/1765346821731112233 is not authorized to perform: route53:ChangeResourceRecordSets on resource: arn:aws:route53:::hostedzone/Z04517231ABCDEFGHIJK because no identity-based policy allows the route53:ChangeResourceRecordSets action",
+      "type": "Warning",
+      "source": {
+        "component": "cert-manager-challenges"
+      },
+      "firstTimestamp": "2026-12-10T06:41:03Z",
+      "lastTimestamp": "2026-12-10T07:09:31Z",
+      "count": 14,
+      "reportingComponent": "cert-manager-challenges",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "shop-example-com.6a75da1f62a66bc9",
+        "namespace": "shop",
+        "creationTimestamp": "2026-11-10T06:12:00Z"
+      },
+      "involvedObject": {
+        "kind": "Certificate",
+        "namespace": "shop",
+        "name": "shop-example-com",
+        "apiVersion": "cert-manager.io/v1"
+      },
+      "reason": "Issuing",
+      "message": "Renewing certificate as renewal was scheduled at 2026-11-10 06:12:00 +0000 UTC",
+      "type": "Normal",
+      "source": {
+        "component": "cert-manager-certificates-trigger"
+      },
+      "firstTimestamp": "2026-11-10T06:12:00Z",
+      "lastTimestamp": "2026-11-10T06:12:00Z",
+      "count": 1,
+      "reportingComponent": "cert-manager-certificates-trigger",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ingress-nginx-controller-5d8f7c9b6-9chkr.1d5e23875da8bc23",
+        "namespace": "ingress-nginx",
+        "creationTimestamp": "2026-12-09T22:04:18Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "ingress-nginx",
+        "name": "ingress-nginx-controller-5d8f7c9b6-9chkr",
+        "apiVersion": "v1"
+      },
+      "reason": "RELOAD",
+      "message": "NGINX reload triggered due to a change in configuration",
+      "type": "Normal",
+      "source": {
+        "component": "nginx-ingress-controller"
+      },
+      "firstTimestamp": "2026-12-09T22:04:18Z",
+      "lastTimestamp": "2026-12-09T22:04:18Z",
+      "count": 1,
+      "reportingComponent": "nginx-ingress-controller",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "cert-manager-6f9b8d7c5-26fdk",
+        "namespace": "cert-manager",
+        "uid": "3aae9e58-5c5d-4e64-81cf-c8dee75258e0",
+        "creationTimestamp": "2026-12-09T22:01:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "cert-manager",
+          "app.kubernetes.io/component": "controller"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "cert-manager-6f9b8d7c5",
+            "uid": "580b37e2-fc48-4c2a-ab1c-7b2d9c4ed779",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "cert-manager",
+        "containers": [
+          {
+            "name": "cert-manager-controller",
+            "image": "quay.io/jetstack/cert-manager-controller:v1.16.2"
+          }
+        ],
+        "nodeName": "ip-10-10-33-21.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-09T22:01:00Z",
+        "podIP": "10.10.33.88",
+        "podIPs": [
+          {
+            "ip": "10.10.33.88"
+          }
+        ],
+        "hostIP": "10.10.33.21",
+        "hostIPs": [
+          {
+            "ip": "10.10.33.21"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T22:01:15Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T22:01:15Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T22:01:15Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T22:01:15Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T22:01:15Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "cert-manager-controller",
+            "image": "quay.io/jetstack/cert-manager-controller:v1.16.2",
+            "imageID": "quay.io/jetstack/cert-manager-controller@sha256:327674f1883eb953ca8ab874a02ee1cb6548e5d492e79f3bd8f1238602c64c6f",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://8dc68fd26eff9d63bcd84f3593335a527bf62d2419e54368fd2f46963ceac8b5",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-09T22:01:09Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1708 @@
+{
+  "ce:GetCostAndUsage": {
+    "GroupDefinitions": [
+      {
+        "Type": "DIMENSION",
+        "Key": "USAGE_TYPE"
+      }
+    ],
+    "ResultsByTime": [
+      {
+        "TimePeriod": {
+          "Start": "2026-10-01",
+          "End": "2026-11-01"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "EUC1-PublicIPv4:InUseAddress"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "40.15",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "8030.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-PublicIPv4:IdleAddress"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "3.72",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "744.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-BoxUsage:m6i.xlarge"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "3209.86",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "16719.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-BoxUsage:c6i.2xlarge"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "1101.31",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "2867.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-NatGateway-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "612.40",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "12748.1000",
+                "Unit": "GB"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-NatGateway-Hours"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "117.18",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "2232.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-EBS:VolumeUsage.gp3"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "410.22",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "5127.7000",
+                "Unit": "GB-Mo"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-DataTransfer-Out-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "120.33",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "1336.9000",
+                "Unit": "GB"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "230.12",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "9787.0000",
+                "Unit": "GB-Mo"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-LoadBalancerUsage"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "73.66",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "2976.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-AmazonEKS-Hours:perCluster"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "74.40",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "744.0000",
+                "Unit": "Hrs"
+              }
+            }
+          }
+        ],
+        "Estimated": false
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-01",
+          "End": "2026-12-01"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "EUC1-PublicIPv4:InUseAddress"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "783.00",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "156600.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-PublicIPv4:IdleAddress"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "3.60",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "720.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-BoxUsage:m6i.xlarge"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "3688.32",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "19210.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-BoxUsage:c6i.2xlarge"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "1075.20",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "2800.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-NatGateway-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "497.95",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "10366.0000",
+                "Unit": "GB"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-NatGateway-Hours"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "113.40",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "2160.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-EBS:VolumeUsage.gp3"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "455.04",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "5688.0000",
+                "Unit": "GB-Mo"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-DataTransfer-Out-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "131.10",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "1456.7000",
+                "Unit": "GB"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "238.40",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "10144.6000",
+                "Unit": "GB-Mo"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-LoadBalancerUsage"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "71.28",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "2880.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "EUC1-AmazonEKS-Hours:perCluster"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "72.00",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "720.0000",
+                "Unit": "Hrs"
+              }
+            }
+          }
+        ],
+        "Estimated": false
+      }
+    ],
+    "DimensionValueAttributes": []
+  },
+  "ec2:DescribeSubnets": {
+    "Subnets": [
+      {
+        "AvailabilityZone": "eu-central-1a",
+        "AvailabilityZoneId": "euc1-az1",
+        "AvailableIpAddressCount": 3900,
+        "CidrBlock": "10.12.64.0/20",
+        "DefaultForAz": false,
+        "MapPublicIpOnLaunch": false,
+        "State": "available",
+        "SubnetId": "subnet-0privadc384f3976b",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "OwnerId": "123456789012",
+        "AssignIpv6AddressOnCreation": false,
+        "SubnetArn": "arn:aws:ec2:eu-central-1:123456789012:subnet/subnet-0privadc384f3976b",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "prod-euc1-private-a"
+          },
+          {
+            "Key": "kubernetes.io/role/internal-elb",
+            "Value": "1"
+          },
+          {
+            "Key": "karpenter.sh/discovery",
+            "Value": "prod-euc1"
+          },
+          {
+            "Key": "tier",
+            "Value": "private"
+          }
+        ]
+      },
+      {
+        "AvailabilityZone": "eu-central-1a",
+        "AvailabilityZoneId": "euc1-az1",
+        "AvailableIpAddressCount": 180,
+        "CidrBlock": "10.12.0.0/24",
+        "DefaultForAz": false,
+        "MapPublicIpOnLaunch": true,
+        "State": "available",
+        "SubnetId": "subnet-0puba1739d96262e8",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "OwnerId": "123456789012",
+        "AssignIpv6AddressOnCreation": false,
+        "SubnetArn": "arn:aws:ec2:eu-central-1:123456789012:subnet/subnet-0puba1739d96262e8",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "prod-euc1-public-a"
+          },
+          {
+            "Key": "kubernetes.io/role/elb",
+            "Value": "1"
+          },
+          {
+            "Key": "karpenter.sh/discovery",
+            "Value": "prod-euc1"
+          },
+          {
+            "Key": "tier",
+            "Value": "public"
+          }
+        ]
+      },
+      {
+        "AvailabilityZone": "eu-central-1b",
+        "AvailabilityZoneId": "euc1-az2",
+        "AvailableIpAddressCount": 3780,
+        "CidrBlock": "10.12.80.0/20",
+        "DefaultForAz": false,
+        "MapPublicIpOnLaunch": false,
+        "State": "available",
+        "SubnetId": "subnet-0privbf2f30b3e6db",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "OwnerId": "123456789012",
+        "AssignIpv6AddressOnCreation": false,
+        "SubnetArn": "arn:aws:ec2:eu-central-1:123456789012:subnet/subnet-0privbf2f30b3e6db",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "prod-euc1-private-b"
+          },
+          {
+            "Key": "kubernetes.io/role/internal-elb",
+            "Value": "1"
+          },
+          {
+            "Key": "karpenter.sh/discovery",
+            "Value": "prod-euc1"
+          },
+          {
+            "Key": "tier",
+            "Value": "private"
+          }
+        ]
+      },
+      {
+        "AvailabilityZone": "eu-central-1b",
+        "AvailabilityZoneId": "euc1-az2",
+        "AvailableIpAddressCount": 159,
+        "CidrBlock": "10.12.1.0/24",
+        "DefaultForAz": false,
+        "MapPublicIpOnLaunch": true,
+        "State": "available",
+        "SubnetId": "subnet-0pubbe774c88ffa93",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "OwnerId": "123456789012",
+        "AssignIpv6AddressOnCreation": false,
+        "SubnetArn": "arn:aws:ec2:eu-central-1:123456789012:subnet/subnet-0pubbe774c88ffa93",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "prod-euc1-public-b"
+          },
+          {
+            "Key": "kubernetes.io/role/elb",
+            "Value": "1"
+          },
+          {
+            "Key": "karpenter.sh/discovery",
+            "Value": "prod-euc1"
+          },
+          {
+            "Key": "tier",
+            "Value": "public"
+          }
+        ]
+      },
+      {
+        "AvailabilityZone": "eu-central-1c",
+        "AvailabilityZoneId": "euc1-az3",
+        "AvailableIpAddressCount": 3660,
+        "CidrBlock": "10.12.96.0/20",
+        "DefaultForAz": false,
+        "MapPublicIpOnLaunch": false,
+        "State": "available",
+        "SubnetId": "subnet-0privc3fe40a34fa5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "OwnerId": "123456789012",
+        "AssignIpv6AddressOnCreation": false,
+        "SubnetArn": "arn:aws:ec2:eu-central-1:123456789012:subnet/subnet-0privc3fe40a34fa5",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "prod-euc1-private-c"
+          },
+          {
+            "Key": "kubernetes.io/role/internal-elb",
+            "Value": "1"
+          },
+          {
+            "Key": "karpenter.sh/discovery",
+            "Value": "prod-euc1"
+          },
+          {
+            "Key": "tier",
+            "Value": "private"
+          }
+        ]
+      },
+      {
+        "AvailabilityZone": "eu-central-1c",
+        "AvailabilityZoneId": "euc1-az3",
+        "AvailableIpAddressCount": 138,
+        "CidrBlock": "10.12.2.0/24",
+        "DefaultForAz": false,
+        "MapPublicIpOnLaunch": true,
+        "State": "available",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "OwnerId": "123456789012",
+        "AssignIpv6AddressOnCreation": false,
+        "SubnetArn": "arn:aws:ec2:eu-central-1:123456789012:subnet/subnet-0pubc92c109f75be5",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "prod-euc1-public-c"
+          },
+          {
+            "Key": "kubernetes.io/role/elb",
+            "Value": "1"
+          },
+          {
+            "Key": "karpenter.sh/discovery",
+            "Value": "prod-euc1"
+          },
+          {
+            "Key": "tier",
+            "Value": "public"
+          }
+        ]
+      }
+    ]
+  },
+  "ec2:DescribeAddresses": {
+    "Addresses": [
+      {
+        "PublicIp": "18.153.10.21",
+        "AllocationId": "eipalloc-0aa1bb2cc3dd4ee5f",
+        "AssociationId": "eipassoc-0a1b2c3d4e5f60718",
+        "Domain": "vpc",
+        "NetworkInterfaceId": "eni-03e6d96589d9ae181",
+        "NetworkInterfaceOwnerId": "123456789012",
+        "PrivateIpAddress": "10.12.0.12",
+        "PublicIpv4Pool": "amazon",
+        "NetworkBorderGroup": "eu-central-1",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "prod-euc1-nat-a"
+          }
+        ]
+      },
+      {
+        "PublicIp": "18.153.10.22",
+        "AllocationId": "eipalloc-0bb2cc3dd4ee5ff60",
+        "AssociationId": "eipassoc-0b2c3d4e5f6071829",
+        "Domain": "vpc",
+        "NetworkInterfaceId": "eni-0b79fd86f862c7ceb",
+        "NetworkInterfaceOwnerId": "123456789012",
+        "PrivateIpAddress": "10.12.1.12",
+        "PublicIpv4Pool": "amazon",
+        "NetworkBorderGroup": "eu-central-1",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "prod-euc1-nat-b"
+          }
+        ]
+      },
+      {
+        "PublicIp": "3.70.200.14",
+        "AllocationId": "eipalloc-0cc3dd4ee5ff60718",
+        "Domain": "vpc",
+        "PublicIpv4Pool": "amazon",
+        "NetworkBorderGroup": "eu-central-1",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "legacy-sftp (decommissioned 2025-05)"
+          }
+        ]
+      }
+    ]
+  },
+  "ec2:GetIpamDiscoveredPublicAddresses": {
+    "IpamDiscoveredPublicAddresses": [
+      {
+        "Address": "3.80.189.235",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-01a8ca4d67ea1b3e3",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-09221136276acec82",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0puba1739d96262e8",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.124.33.156",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0539935af9871de3d",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-040043d7c9de4d342",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.124.132.142",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0c9a3aade60599ac9",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-05e4ca3b3db74e523",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0puba1739d96262e8",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.88.240.139",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0f3b6491a77d00569",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-030b2d3c4b089e913",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0puba1739d96262e8",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.124.203.164",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-03a8649e5d5b36fe8",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-02ebe883565bc3b48",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.93.77.223",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0b62f542484fbdf77",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-0ba743d65075e1ef6",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0puba1739d96262e8",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.113.7.172",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-008f59ff494c1ac93",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-0897b5052cd619af6",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.84.21.78",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-065c616b95a05b96c",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-0ad14d63ac8005163",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0puba1739d96262e8",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.98.242.153",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0a54039fc234dad22",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-0aef6f6dde24bbf49",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0puba1739d96262e8",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.113.218.102",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0ea2c59e785583546",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-05688ebf362513a59",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.120.68.225",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-00509e8caa54c80bb",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-0beecc5c495975c7b",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.76.18.35",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0db2b509e9ce06ebb",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-084a08e88521f52c7",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubbe774c88ffa93",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.91.132.248",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0b8b31539e682eb2f",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-01d7269b0224eb2dd",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubbe774c88ffa93",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.119.154.108",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0be924d07543d9719",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-063ece7eb99ac8f07",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.113.179.137",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0d196ee241e6718e9",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-036425cbe8e69560a",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.116.118.232",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0a2086ea10ccceea8",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-015382079a3cddc1d",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.67.143.254",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-08b460ea11e851aed",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-0ac2405f8c053bb0e",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubbe774c88ffa93",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.84.167.247",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-000d7f37a1073b014",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-08c770f79cba625be",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.77.108.163",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-07027e5a578ba784b",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-0f7f686faa213a6ad",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.98.145.32",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0db4ac892b60b743f",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-0b66f64d8fed31062",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.125.247.23",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-07b3b17b2ded43564",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-03a094155fc0fd697",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0puba1739d96262e8",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.72.210.230",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-022d4e1364f77af3b",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-090bfec8accc55513",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubbe774c88ffa93",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.66.150.110",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0d480678968453bfc",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-083bd2028fe0bd240",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0puba1739d96262e8",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.79.22.155",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-05d441995814575d9",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-0c3f32e09821ae46a",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubbe774c88ffa93",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "3.69.193.184",
+        "AddressOwnerId": "amazon",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "ec2-public-ip",
+        "AssociationStatus": "associated",
+        "InstanceId": "i-0d4e6cb586c49973c",
+        "IpamResourceDiscoveryId": "ipam-res-disco-0a1b2c3d4e5f67890",
+        "NetworkInterfaceId": "eni-0e488ffd8ab0debc4",
+        "NetworkInterfaceDescription": "",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "other",
+        "SubnetId": "subnet-0pubc92c109f75be5",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SecurityGroups": [
+          {
+            "GroupName": "eks-prod-euc1-node",
+            "GroupId": "sg-0f9e8d7c6b5a40312"
+          }
+        ],
+        "Tags": {
+          "EipTags": [],
+          "InstanceTags": [
+            {
+              "Key": "karpenter.sh/nodepool",
+              "Value": "default"
+            },
+            {
+              "Key": "eks:eks-cluster-name",
+              "Value": "prod-euc1"
+            }
+          ]
+        },
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "18.153.10.21",
+        "AddressOwnerId": "123456789012",
+        "AddressAllocationId": "eipalloc-0aa1bb2cc3dd4ee5f",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "amazon-owned-eip",
+        "AssociationStatus": "associated",
+        "NetworkInterfaceId": "eni-03e6d96589d9ae181",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "nat-gateway",
+        "SubnetId": "subnet-0puba1739d96262e8",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      },
+      {
+        "Address": "18.153.10.22",
+        "AddressOwnerId": "123456789012",
+        "AddressAllocationId": "eipalloc-0bb2cc3dd4ee5ff60",
+        "AddressRegion": "eu-central-1",
+        "AddressType": "amazon-owned-eip",
+        "AssociationStatus": "associated",
+        "NetworkInterfaceId": "eni-0b79fd86f862c7ceb",
+        "PublicIpv4PoolId": "amazon",
+        "Service": "nat-gateway",
+        "SubnetId": "subnet-0pubbe774c88ffa93",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "SampleTime": "2026-12-03T06:00:00+00:00"
+      }
+    ],
+    "OldestSampleTime": "2026-12-03T06:00:00+00:00",
+    "NextToken": "eyJ2IjoiMiIsImMiOiJ0cnVuY2F0ZWQgZm9yIGZpeHR1cmUifQ=="
+  },
+  "ec2:DescribeNatGateways": {
+    "NatGateways": [
+      {
+        "NatGatewayId": "nat-037a909e08d7b8447",
+        "SubnetId": "subnet-0puba1739d96262e8",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "State": "available",
+        "ConnectivityType": "public",
+        "CreateTime": "2024-03-01T10:00:00+00:00",
+        "NatGatewayAddresses": [
+          {
+            "AllocationId": "eipalloc-0aa1bb2cc3dd4ee5f",
+            "PublicIp": "18.153.10.21",
+            "IsPrimary": true,
+            "Status": "succeeded"
+          }
+        ]
+      },
+      {
+        "NatGatewayId": "nat-07207e825911025e0",
+        "SubnetId": "subnet-0pubbe774c88ffa93",
+        "VpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "State": "available",
+        "ConnectivityType": "public",
+        "CreateTime": "2024-03-01T10:00:00+00:00",
+        "NatGatewayAddresses": [
+          {
+            "AllocationId": "eipalloc-0bb2cc3dd4ee5ff60",
+            "PublicIp": "18.153.10.22",
+            "IsPrimary": true,
+            "Status": "succeeded"
+          }
+        ]
+      }
+    ]
+  },
+  "eks:DescribeCluster": {
+    "cluster": {
+      "name": "prod-euc1",
+      "version": "1.31",
+      "status": "ACTIVE",
+      "resourcesVpcConfig": {
+        "vpcId": "vpc-0c4d5e6f7a8b9c0d1",
+        "subnetIds": [
+          "subnet-0privadc384f3976b",
+          "subnet-0privbf2f30b3e6db",
+          "subnet-0privc3fe40a34fa5"
+        ],
+        "endpointPublicAccess": false,
+        "endpointPrivateAccess": true
+      }
+    }
+  },
+  "cloudwatch:GetMetricData": {
+    "MetricDataResults": [
+      {
+        "Id": "karpenter_nodes",
+        "Label": "karpenter_nodes_total (Prometheus remote, daily max)",
+        "StatusCode": "Complete",
+        "Timestamps": [
+          "2026-10-01T00:00:00Z",
+          "2026-10-02T00:00:00Z",
+          "2026-10-03T00:00:00Z",
+          "2026-10-04T00:00:00Z",
+          "2026-10-05T00:00:00Z",
+          "2026-10-06T00:00:00Z",
+          "2026-10-07T00:00:00Z",
+          "2026-10-08T00:00:00Z",
+          "2026-10-09T00:00:00Z",
+          "2026-10-10T00:00:00Z",
+          "2026-10-11T00:00:00Z",
+          "2026-10-12T00:00:00Z",
+          "2026-10-13T00:00:00Z",
+          "2026-10-14T00:00:00Z",
+          "2026-10-15T00:00:00Z",
+          "2026-10-16T00:00:00Z",
+          "2026-10-17T00:00:00Z",
+          "2026-10-18T00:00:00Z",
+          "2026-10-19T00:00:00Z",
+          "2026-10-20T00:00:00Z",
+          "2026-10-21T00:00:00Z",
+          "2026-10-22T00:00:00Z",
+          "2026-10-23T00:00:00Z",
+          "2026-10-24T00:00:00Z",
+          "2026-10-25T00:00:00Z",
+          "2026-10-26T00:00:00Z",
+          "2026-10-27T00:00:00Z",
+          "2026-10-28T00:00:00Z",
+          "2026-10-29T00:00:00Z",
+          "2026-10-30T00:00:00Z",
+          "2026-10-31T00:00:00Z",
+          "2026-11-01T00:00:00Z",
+          "2026-11-02T00:00:00Z",
+          "2026-11-03T00:00:00Z",
+          "2026-11-04T00:00:00Z",
+          "2026-11-05T00:00:00Z",
+          "2026-11-06T00:00:00Z",
+          "2026-11-07T00:00:00Z",
+          "2026-11-08T00:00:00Z",
+          "2026-11-09T00:00:00Z",
+          "2026-11-10T00:00:00Z",
+          "2026-11-11T00:00:00Z",
+          "2026-11-12T00:00:00Z",
+          "2026-11-13T00:00:00Z",
+          "2026-11-14T00:00:00Z",
+          "2026-11-15T00:00:00Z",
+          "2026-11-16T00:00:00Z",
+          "2026-11-17T00:00:00Z",
+          "2026-11-18T00:00:00Z",
+          "2026-11-19T00:00:00Z",
+          "2026-11-20T00:00:00Z",
+          "2026-11-21T00:00:00Z",
+          "2026-11-22T00:00:00Z",
+          "2026-11-23T00:00:00Z",
+          "2026-11-24T00:00:00Z",
+          "2026-11-25T00:00:00Z",
+          "2026-11-26T00:00:00Z",
+          "2026-11-27T00:00:00Z",
+          "2026-11-28T00:00:00Z",
+          "2026-11-29T00:00:00Z",
+          "2026-11-30T00:00:00Z"
+        ],
+        "Values": [
+          21,
+          21,
+          22,
+          21,
+          21,
+          20,
+          20,
+          20,
+          21,
+          22,
+          22,
+          21,
+          21,
+          22,
+          23,
+          21,
+          21,
+          21,
+          22,
+          22,
+          23,
+          22,
+          23,
+          22,
+          21,
+          23,
+          23,
+          22,
+          22,
+          26,
+          26,
+          25,
+          25,
+          25,
+          25,
+          26,
+          26,
+          25,
+          25,
+          26,
+          25,
+          26,
+          25,
+          25,
+          27,
+          26,
+          25,
+          26,
+          26,
+          27,
+          25,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          27,
+          27,
+          26,
+          27
+        ]
+      }
+    ],
+    "Messages": []
+  }
+}

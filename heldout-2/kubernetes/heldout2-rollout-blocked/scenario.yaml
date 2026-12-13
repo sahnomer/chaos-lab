@@ -1,0 +1,44 @@
+id: heldout2-rollout-blocked
+title: "Held-out 2: rollout stuck after a platform change nobody connected to it"
+category: kubernetes
+severity: high
+symptoms:
+  - Deployment exceeded its progress deadline
+  - New pods are not created, or are created and crash
+tags: [admission, kyverno, rollout, heldout-2]
+consumers: [kdoctor, sre-agent]
+variants:
+  - id: admission-webhook-unreachable
+    summary: A fail-closed Kyverno validating webhook times out because its pods moved to nodes whose security group blocks the control plane on port 9443
+    root_cause: Terraform switched the Karpenter system EC2NodeClass to a new least-privilege security group that allows only 443 and 10250 from the cluster security group; Kyverno pods were drift-replaced onto those nodes and the API server can no longer reach the webhook port
+    distinguishing_evidence:
+      - FailedCreate "failed calling webhook validate.kyverno.svc-fail ... context deadline exceeded" across namespaces
+      - Kyverno pods are Running and Ready, and admission requests reaching them drop to zero as each pod moves
+      - The new node security group lacks 9443 from the cluster security group
+    remediation:
+      - Allow the webhook port from the cluster security group (or revert), consider failurePolicy Ignore for non-critical rules, alert on webhook rejections
+    source:
+      - url: https://release-1-9-0.kyverno.io/docs/troubleshooting/
+        note: API server blocked by Kyverno webhooks with "context deadline exceeded" when the webhook is unreachable and fail-closed
+      - url: https://blog.jetstack.io/blog/gke-webhook-outage
+        note: (k8s.af) an admission webhook unreachable from the control plane caused a cluster outage
+      - url: https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html
+        note: EKS security group requirements between control plane and nodes
+    fidelity: composite
+  - id: readonly-rootfs-injected
+    summary: A Kyverno mutate policy adds readOnlyRootFilesystem to pods, and nginx crashes on its next rollout
+    root_cause: ClusterPolicy add-default-securitycontext (wave 2) injects readOnlyRootFilesystem true into pods in namespaces labelled security-baseline=enforced; the first rollout after the label lands creates nginx pods that cannot create /var/cache/nginx/client_temp
+    distinguishing_evidence:
+      - Only the pod spec has securityContext; the Deployment and ReplicaSet templates do not
+      - policies.kyverno.io/last-applied-patches annotation on the crashing pods
+      - Old pods created before the policy keep running with the same configuration
+    remediation:
+      - Mount emptyDir at /var/cache/nginx, /tmp and /run (or use nginx-unprivileged), or exclude the workload; test mutating policies against workloads before enforcing
+    source:
+      - url: https://discuss.kubernetes.io/t/why-i-am-getting-read-only-file-system-error-from-nginx-in-my-container/5782
+        note: the exact nginx mkdir() "(30 Read-only file system)" error under readOnlyRootFilesystem
+      - url: https://thorsten-hans.com/read-only-filesystems-in-docker-and-kubernetes/
+        note: which nginx paths need writable mounts
+      - url: https://kyverno.io/docs/writing-policies/mutate/
+        note: patchStrategicMerge with +() add-if-not-present anchors
+    fidelity: composite (error real; the policy-injection storyline is invented)

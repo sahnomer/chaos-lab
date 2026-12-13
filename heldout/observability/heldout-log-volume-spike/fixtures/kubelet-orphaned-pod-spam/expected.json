@@ -1,0 +1,46 @@
+{
+ "scenario": "heldout-log-volume-spike",
+ "variant": "kubelet-orphaned-pod-spam",
+ "root_cause_category": "kubelet-orphaned-pod-volume-error-loop",
+ "category_not_in_tool_vocabulary": true,
+ "nearest_tool_category": "retry-storm",
+ "root_cause_keywords": [
+  "kubelet",
+  "orphaned pod",
+  "volume paths",
+  "efs-csi",
+  "housekeeping",
+  "every 2 seconds"
+ ],
+ "affected_resources": [
+  "daemonset/efs-csi-node",
+  "node/ip-10-0-12-34",
+  "node/ip-10-0-45-67",
+  "node/ip-10-0-77-90",
+  "node/ip-10-0-88-201"
+ ],
+ "must_cite_evidence": [
+  "orphaned pod \"<uid>\" found, but volume paths are still present on disk",
+  "same error repeated every ~2s per node from 10:06 on four nodes",
+  "UnmountVolume failed: driver name efs.csi.aws.com not found in the list of registered CSI drivers at 10:05 during the efs-csi-node rollout"
+ ],
+ "red_herrings": [
+  "payments-api psp request timeout warnings at 10:11 (14 lines)",
+  "search-api 3.9.1 deploy at 10:03",
+  "slow query detected warnings (pre-existing)"
+ ],
+ "remediation_keywords": [
+  "clean up orphaned pod directories",
+  "unmount",
+  "/var/lib/kubelet/pods",
+  "drain and replace node",
+  "rate-limit kubelet errors",
+  "dedupe"
+ ],
+ "logpipe": {
+  "dominant_template_contains": "orphaned pod",
+  "dominant_level": "error",
+  "min_byte_reduction": 0.5,
+  "min_event_reduction": 0.5
+ }
+}

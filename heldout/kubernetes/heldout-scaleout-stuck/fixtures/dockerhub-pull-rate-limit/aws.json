@@ -1,0 +1,51 @@
+{
+ "_meta": {
+  "account_id": "123456789012",
+  "region": "eu-west-1",
+  "captured_at": "2026-11-27T19:21:00.000Z"
+ },
+ "ec2:DescribeNatGateways": {
+  "NatGateways": [
+   {
+    "CreateTime": "2025-03-02T09:50:00.000Z",
+    "NatGatewayId": "nat-0e1d2c3b4a5968778",
+    "State": "available",
+    "SubnetId": "subnet-0f9e8d7c6b5a4f301",
+    "VpcId": "vpc-0a1b2c3d4e5f60789",
+    "ConnectivityType": "public",
+    "NatGatewayAddresses": [
+     {
+      "AllocationId": "eipalloc-0a9b8c7d6e5f40312",
+      "NetworkInterfaceId": "eni-0d1c2b3a4f5e60718",
+      "PrivateIp": "10.0.0.91",
+      "PublicIp": "198.51.100.37",
+      "AssociationId": "eipassoc-0c1d2e3f4a5b60789",
+      "IsPrimary": true,
+      "Status": "succeeded"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "prod-eu-nat-single"
+     }
+    ]
+   }
+  ]
+ },
+ "ecr:DescribeRepositories": {
+  "repositories": [
+   {
+    "repositoryArn": "arn:aws:ecr:eu-west-1:123456789012:repository/storefront",
+    "registryId": "123456789012",
+    "repositoryName": "storefront",
+    "repositoryUri": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront",
+    "createdAt": "2023-03-01T08:40:00.000Z",
+    "imageTagMutability": "IMMUTABLE"
+   }
+  ]
+ },
+ "ecr:DescribePullThroughCacheRules": {
+  "pullThroughCacheRules": []
+ }
+}

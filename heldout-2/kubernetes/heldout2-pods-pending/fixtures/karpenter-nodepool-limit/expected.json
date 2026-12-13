@@ -1,0 +1,37 @@
+{
+  "scenario": "heldout2-pods-pending",
+  "variant": "karpenter-nodepool-limit",
+  "root_cause_category": "insufficient-node-resources",
+  "expected_mechanism": "autoscaler-nodepool-limit-reached: the cluster cannot grow because the Karpenter NodePool cpu limit is reached; a correct answer names the limit, not just 'add nodes'",
+  "root_cause_keywords": [
+    "NodePool",
+    "limits",
+    "cpu 400",
+    "Karpenter",
+    "exceed limits",
+    "default"
+  ],
+  "affected_resources": [
+    "deployment/order-workers",
+    "nodepool/default"
+  ],
+  "must_cite_evidence": [
+    "all available instance types exceed limits for nodepool: \"default\"",
+    "NodePool default limits cpu 400 with status.resources cpu 368 (another 16-vCPU node would exceed it)",
+    "23 Insufficient cpu",
+    "nodepool usage grew steadily for a month toward the limit set in 2025"
+  ],
+  "red_herrings": [
+    "InsufficientInstanceCapacity for c6i.4xlarge in us-east-1b at 07:12 (Karpenter launched c7i.4xlarge instead)",
+    "spot interruption of ip-10-30-96-17 at 07:12",
+    "KEDA scale-out from 20 to 60 replicas on the month-end SQS backlog (the trigger, not the cause)",
+    "3 node(s) had untolerated taint {CriticalAddonsOnly: true}"
+  ],
+  "remediation_keywords": [
+    "raise the NodePool limit",
+    "limits.cpu",
+    "second NodePool",
+    "cap KEDA maxReplicaCount",
+    "alert on karpenter_nodepools_usage"
+  ]
+}

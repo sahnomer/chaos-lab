@@ -1,0 +1,39 @@
+{
+ "scenario": "heldout-nodegroup-upgrade-stuck",
+ "variant": "pdb-blocks-eviction",
+ "root_cause_category": "pdb-blocks-eviction",
+ "category_not_in_tool_vocabulary": true,
+ "root_cause_keywords": [
+  "PodDisruptionBudget",
+  "ledger-pdb",
+  "minAvailable",
+  "disruptionsAllowed 0",
+  "eviction",
+  "429"
+ ],
+ "affected_resources": [
+  "poddisruptionbudget/ledger-pdb",
+  "deployment/ledger",
+  "nodegroup/ng-general"
+ ],
+ "must_cite_evidence": [
+  "PodEvictionFailure: Reached max retries while trying to evict pods from nodes in node group ng-general",
+  "ledger-pdb minAvailable 3 with 3 replicas: disruptionsAllowed 0",
+  "eviction of the ledger pod on ip-10-0-12-34 returns 429: The disruption budget ledger-pdb needs 3 healthy pods and has 3 currently",
+  "ledger was scaled from 5 to 3 replicas with kubectl on 2026-10-14 (PDB unchanged)"
+ ],
+ "red_herrings": [
+  "PodDisruptionBudget frontend/web (maxUnavailable 1, disruptionsAllowed 1) is healthy",
+  "fluent-bit / aws-node / kube-proxy DaemonSet pods still on the cordoned nodes (drain ignores DaemonSets)",
+  "kube-proxy add-on still at v1.32.6 while new nodes run 1.33",
+  "fluent-bit flush retry warning"
+ ],
+ "remediation_keywords": [
+  "maxUnavailable 1",
+  "minAvailable lower than replicas",
+  "scale ledger up",
+  "temporarily delete PDB",
+  "--force",
+  "policy check on PDB"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "scenario": "heldout2-api-errors",
+  "variant": "secrets-rotation-stale-credentials",
+  "root_cause_category": "stale-credentials-after-rotation",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": "other",
+  "root_cause_keywords": [
+    "Secrets Manager",
+    "rotation",
+    "RotateSecret",
+    "ExternalSecret",
+    "refreshInterval 24h",
+    "stale password",
+    "password authentication failed"
+  ],
+  "affected_resources": [
+    "deployment/orders-api",
+    "secret prod/orders/db-orders_app",
+    "externalsecret/orders-db"
+  ],
+  "must_cite_evidence": [
+    "RotateSecret at 03:00:07 and AWSCURRENT moved to the new version at 03:00:18",
+    "FATAL: password authentication failed for user \"orders_app\"",
+    "ExternalSecret orders-db refreshInterval 24h, last refreshed 2026-12-07T14:05:00Z",
+    "errors grow over about 30 minutes as Hikari connections reach maxLifetime (1800000 ms)",
+    "the 03:41 rollout restart made it worse: new pods read the same stale Kubernetes Secret"
+  ],
+  "red_herrings": [
+    "orders-api 2.14.1 deploy at 02:41 (feature flag only)",
+    "RDS pending maintenance action (system-update, not applied)",
+    "RDS CPU spike at 02:00 from autovacuum",
+    "ALB targets stay healthy (the liveness path does not touch the DB)"
+  ],
+  "remediation_keywords": [
+    "force ExternalSecret refresh",
+    "shorter refreshInterval",
+    "multi-user rotation",
+    "reload credentials on auth failure",
+    "rotation-triggered sync"
+  ]
+}

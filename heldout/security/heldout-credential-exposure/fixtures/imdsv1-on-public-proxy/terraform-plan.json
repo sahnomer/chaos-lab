@@ -1,0 +1,1256 @@
+{
+ "format_version": "1.2",
+ "terraform_version": "1.9.8",
+ "planned_values": {
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_instance.bastion",
+     "mode": "managed",
+     "type": "aws_instance",
+     "name": "bastion",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 1,
+     "values": {
+      "ami": "ami-0b1c2d3e4f5a60718",
+      "instance_type": "t3.micro",
+      "subnet_id": "subnet-0a1f2e3d4c5b6a701",
+      "associate_public_ip_address": false,
+      "iam_instance_profile": "bastion-ssm",
+      "metadata_options": [
+       {
+        "http_endpoint": "enabled",
+        "http_protocol_ipv6": "disabled",
+        "http_put_response_hop_limit": 1,
+        "http_tokens": "required",
+        "instance_metadata_tags": "disabled"
+       }
+      ],
+      "root_block_device": [
+       {
+        "encrypted": true,
+        "volume_size": 8,
+        "volume_type": "gp3",
+        "delete_on_termination": true
+       }
+      ],
+      "vpc_security_group_ids": [
+       "sg-0b1a2c3d4e5f60718"
+      ],
+      "tags": {
+       "Name": "ssm-bastion"
+      },
+      "tags_all": {
+       "Name": "ssm-bastion"
+      },
+      "id": "i-0f1e2d3c4b5a69788",
+      "arn": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0f1e2d3c4b5a69788"
+     },
+     "sensitive_values": {}
+    },
+    {
+     "address": "aws_s3_bucket_policy.edge_logs",
+     "mode": "managed",
+     "type": "aws_s3_bucket_policy",
+     "name": "edge_logs",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "bucket": "example-edge-logs",
+      "id": "example-edge-logs",
+      "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"DenyInsecureTransport\",\"Effect\":\"Deny\",\"Principal\":\"*\",\"Action\":\"s3:*\",\"Resource\":[\"arn:aws:s3:::example-edge-logs\",\"arn:aws:s3:::example-edge-logs/*\"],\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}}}]}"
+     },
+     "sensitive_values": {}
+    }
+   ],
+   "child_modules": [
+    {
+     "address": "module.edge",
+     "resources": [
+      {
+       "address": "module.edge.aws_launch_template.proxy",
+       "mode": "managed",
+       "type": "aws_launch_template",
+       "name": "proxy",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 0,
+       "values": {
+        "name": "edge-proxy",
+        "name_prefix": "",
+        "description": "ModSecurity/nginx reverse proxy in front of public APIs",
+        "image_id": "ami-0b1c2d3e4f5a60718",
+        "instance_type": "c7i.large",
+        "key_name": null,
+        "update_default_version": true,
+        "ebs_optimized": "true",
+        "vpc_security_group_ids": [
+         "sg-0e1d2c3b4a5f60789"
+        ],
+        "iam_instance_profile": [
+         {
+          "arn": "",
+          "name": "edge-proxy"
+         }
+        ],
+        "monitoring": [
+         {
+          "enabled": true
+         }
+        ],
+        "block_device_mappings": [
+         {
+          "device_name": "/dev/xvda",
+          "ebs": [
+           {
+            "delete_on_termination": "true",
+            "encrypted": "true",
+            "volume_size": 30,
+            "volume_type": "gp3",
+            "iops": 0,
+            "kms_key_id": "",
+            "snapshot_id": "",
+            "throughput": 0
+           }
+          ],
+          "no_device": "",
+          "virtual_name": ""
+         }
+        ],
+        "user_data": "IyEvYmluL2Jhc2gKc2V0IC1ldQojIGluc3RhbGwgdmVuZG9yIFdBRiBhZ2VudCAobmVlZHMgSU1EUyBmb3IgY3JlZHMpCi9vcHQvd2FmLWFnZW50L2luc3RhbGwuc2ggLS1yZWdpb24gZXUtd2VzdC0xCnN5c3RlbWN0bCBlbmFibGUgLS1ub3cgbmdpbngK",
+        "tag_specifications": [
+         {
+          "resource_type": "instance",
+          "tags": {
+           "Name": "edge-proxy",
+           "exposure": "internet"
+          }
+         }
+        ],
+        "tags": {
+         "team": "edge",
+         "managed-by": "terraform"
+        },
+        "tags_all": {
+         "team": "edge",
+         "managed-by": "terraform"
+        },
+        "arn": "arn:aws:ec2:eu-west-1:123456789012:launch-template/lt-0a9b8c7d6e5f40312",
+        "id": "lt-0a9b8c7d6e5f40312",
+        "default_version": null,
+        "latest_version": null,
+        "metadata_options": [
+         {
+          "http_endpoint": "enabled",
+          "http_protocol_ipv6": "disabled",
+          "http_put_response_hop_limit": 2,
+          "http_tokens": "optional",
+          "instance_metadata_tags": "disabled"
+         }
+        ]
+       },
+       "sensitive_values": {}
+      },
+      {
+       "address": "module.edge.aws_autoscaling_group.proxy",
+       "mode": "managed",
+       "type": "aws_autoscaling_group",
+       "name": "proxy",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 0,
+       "values": {
+        "name": "edge-proxy",
+        "max_size": 6,
+        "min_size": 3,
+        "desired_capacity": 3,
+        "health_check_type": "ELB",
+        "health_check_grace_period": 120,
+        "vpc_zone_identifier": [
+         "subnet-0p1a2b3c4d5e6f701",
+         "subnet-0p2b3c4d5e6f7a802",
+         "subnet-0p3c4d5e6f7a8b903"
+        ],
+        "launch_template": [
+         {
+          "id": "lt-0a9b8c7d6e5f40312",
+          "name": "edge-proxy",
+          "version": "$Latest"
+         }
+        ],
+        "target_group_arns": [
+         "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/edge-proxy/1a2b3c4d5e6f7a8b"
+        ],
+        "arn": "arn:aws:autoscaling:eu-west-1:123456789012:autoScalingGroup:0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d:autoScalingGroupName/edge-proxy",
+        "id": "edge-proxy",
+        "instance_refresh": [
+         {
+          "strategy": "Rolling",
+          "preferences": [
+           {
+            "min_healthy_percentage": 66
+           }
+          ],
+          "triggers": []
+         }
+        ],
+        "tag": [
+         {
+          "key": "exposure",
+          "value": "internet",
+          "propagate_at_launch": true
+         }
+        ]
+       },
+       "sensitive_values": {}
+      },
+      {
+       "address": "module.edge.aws_security_group.proxy",
+       "mode": "managed",
+       "type": "aws_security_group",
+       "name": "proxy",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 1,
+       "values": {
+        "arn": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-0e1d2c3b4a5f60789",
+        "id": "sg-0e1d2c3b4a5f60789",
+        "description": "edge proxy - public HTTP(S)",
+        "name": "edge-proxy",
+        "name_prefix": "",
+        "owner_id": "123456789012",
+        "revoke_rules_on_delete": false,
+        "vpc_id": "vpc-0a1b2c3d4e5f60789",
+        "tags": {
+         "Name": "edge-proxy"
+        },
+        "tags_all": {
+         "Name": "edge-proxy"
+        },
+        "timeouts": null,
+        "egress": [
+         {
+          "cidr_blocks": [
+           "0.0.0.0/0"
+          ],
+          "description": "",
+          "from_port": 0,
+          "ipv6_cidr_blocks": [],
+          "prefix_list_ids": [],
+          "protocol": "-1",
+          "security_groups": [],
+          "self": false,
+          "to_port": 0
+         }
+        ],
+        "ingress": [
+         {
+          "cidr_blocks": [
+           "0.0.0.0/0"
+          ],
+          "description": "HTTPS from internet",
+          "from_port": 443,
+          "ipv6_cidr_blocks": [
+           "::/0"
+          ],
+          "prefix_list_ids": [],
+          "protocol": "tcp",
+          "security_groups": [],
+          "self": false,
+          "to_port": 443
+         },
+         {
+          "cidr_blocks": [
+           "0.0.0.0/0"
+          ],
+          "description": "HTTP redirect",
+          "from_port": 80,
+          "ipv6_cidr_blocks": [
+           "::/0"
+          ],
+          "prefix_list_ids": [],
+          "protocol": "tcp",
+          "security_groups": [],
+          "self": false,
+          "to_port": 80
+         }
+        ]
+       },
+       "sensitive_values": {}
+      },
+      {
+       "address": "module.edge.aws_iam_role.proxy",
+       "mode": "managed",
+       "type": "aws_iam_role",
+       "name": "proxy",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 0,
+       "values": {
+        "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+        "description": "Instance role for edge reverse proxies",
+        "force_detach_policies": false,
+        "max_session_duration": 3600,
+        "name": "edge-proxy",
+        "name_prefix": "",
+        "path": "/",
+        "permissions_boundary": null,
+        "tags": {
+         "team": "edge"
+        },
+        "tags_all": {
+         "team": "edge"
+        },
+        "arn": "arn:aws:iam::123456789012:role/edge-proxy",
+        "id": "edge-proxy",
+        "unique_id": "AROAEDGEPROXYXXXXXXXX",
+        "create_date": "2025-04-02T10:00:00Z",
+        "inline_policy": [],
+        "managed_policy_arns": []
+       },
+       "sensitive_values": {}
+      },
+      {
+       "address": "module.edge.aws_iam_role_policy.proxy",
+       "mode": "managed",
+       "type": "aws_iam_role_policy",
+       "name": "proxy",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 0,
+       "values": {
+        "id": "edge-proxy:waf-agent",
+        "name": "waf-agent",
+        "name_prefix": "",
+        "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"WafAgentRules\",\"Effect\":\"Allow\",\"Action\":[\"s3:ListAllMyBuckets\",\"s3:ListBucket\",\"s3:GetObject\",\"s3:GetBucketLocation\"],\"Resource\":\"*\"},{\"Sid\":\"Logs\",\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Resource\":\"arn:aws:logs:eu-west-1:123456789012:log-group:/edge/proxy:*\"},{\"Sid\":\"Ssm\",\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\"],\"Resource\":\"arn:aws:ssm:eu-west-1:123456789012:parameter/edge/*\"}]}",
+        "role": "edge-proxy"
+       },
+       "sensitive_values": {}
+      },
+      {
+       "address": "module.edge.aws_iam_instance_profile.proxy",
+       "mode": "managed",
+       "type": "aws_iam_instance_profile",
+       "name": "proxy",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 0,
+       "values": {
+        "name": "edge-proxy",
+        "role": "edge-proxy",
+        "path": "/",
+        "arn": "arn:aws:iam::123456789012:instance-profile/edge-proxy",
+        "id": "edge-proxy",
+        "unique_id": "AIPAEDGEPROXYXXXXXXX",
+        "tags": {},
+        "tags_all": {}
+       },
+       "sensitive_values": {}
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "resource_changes": [
+  {
+   "address": "module.edge.aws_launch_template.proxy",
+   "mode": "managed",
+   "type": "aws_launch_template",
+   "name": "proxy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "update"
+    ],
+    "before": {
+     "name": "edge-proxy",
+     "name_prefix": "",
+     "description": "ModSecurity/nginx reverse proxy in front of public APIs",
+     "image_id": "ami-0b1c2d3e4f5a60718",
+     "instance_type": "c7i.large",
+     "key_name": null,
+     "update_default_version": true,
+     "ebs_optimized": "true",
+     "vpc_security_group_ids": [
+      "sg-0e1d2c3b4a5f60789"
+     ],
+     "iam_instance_profile": [
+      {
+       "arn": "",
+       "name": "edge-proxy"
+      }
+     ],
+     "monitoring": [
+      {
+       "enabled": true
+      }
+     ],
+     "block_device_mappings": [
+      {
+       "device_name": "/dev/xvda",
+       "ebs": [
+        {
+         "delete_on_termination": "true",
+         "encrypted": "true",
+         "volume_size": 30,
+         "volume_type": "gp3",
+         "iops": 0,
+         "kms_key_id": "",
+         "snapshot_id": "",
+         "throughput": 0
+        }
+       ],
+       "no_device": "",
+       "virtual_name": ""
+      }
+     ],
+     "user_data": "IyEvYmluL2Jhc2gKc2V0IC1ldQojIGluc3RhbGwgdmVuZG9yIFdBRiBhZ2VudCAobmVlZHMgSU1EUyBmb3IgY3JlZHMpCi9vcHQvd2FmLWFnZW50L2luc3RhbGwuc2ggLS1yZWdpb24gZXUtd2VzdC0xCnN5c3RlbWN0bCBlbmFibGUgLS1ub3cgbmdpbngK",
+     "tag_specifications": [
+      {
+       "resource_type": "instance",
+       "tags": {
+        "Name": "edge-proxy",
+        "exposure": "internet"
+       }
+      }
+     ],
+     "tags": {
+      "team": "edge",
+      "managed-by": "terraform"
+     },
+     "tags_all": {
+      "team": "edge",
+      "managed-by": "terraform"
+     },
+     "arn": "arn:aws:ec2:eu-west-1:123456789012:launch-template/lt-0a9b8c7d6e5f40312",
+     "id": "lt-0a9b8c7d6e5f40312",
+     "default_version": 7,
+     "latest_version": 7,
+     "metadata_options": [
+      {
+       "http_endpoint": "enabled",
+       "http_protocol_ipv6": "disabled",
+       "http_put_response_hop_limit": 1,
+       "http_tokens": "required",
+       "instance_metadata_tags": "disabled"
+      }
+     ]
+    },
+    "after": {
+     "name": "edge-proxy",
+     "name_prefix": "",
+     "description": "ModSecurity/nginx reverse proxy in front of public APIs",
+     "image_id": "ami-0b1c2d3e4f5a60718",
+     "instance_type": "c7i.large",
+     "key_name": null,
+     "update_default_version": true,
+     "ebs_optimized": "true",
+     "vpc_security_group_ids": [
+      "sg-0e1d2c3b4a5f60789"
+     ],
+     "iam_instance_profile": [
+      {
+       "arn": "",
+       "name": "edge-proxy"
+      }
+     ],
+     "monitoring": [
+      {
+       "enabled": true
+      }
+     ],
+     "block_device_mappings": [
+      {
+       "device_name": "/dev/xvda",
+       "ebs": [
+        {
+         "delete_on_termination": "true",
+         "encrypted": "true",
+         "volume_size": 30,
+         "volume_type": "gp3",
+         "iops": 0,
+         "kms_key_id": "",
+         "snapshot_id": "",
+         "throughput": 0
+        }
+       ],
+       "no_device": "",
+       "virtual_name": ""
+      }
+     ],
+     "user_data": "IyEvYmluL2Jhc2gKc2V0IC1ldQojIGluc3RhbGwgdmVuZG9yIFdBRiBhZ2VudCAobmVlZHMgSU1EUyBmb3IgY3JlZHMpCi9vcHQvd2FmLWFnZW50L2luc3RhbGwuc2ggLS1yZWdpb24gZXUtd2VzdC0xCnN5c3RlbWN0bCBlbmFibGUgLS1ub3cgbmdpbngK",
+     "tag_specifications": [
+      {
+       "resource_type": "instance",
+       "tags": {
+        "Name": "edge-proxy",
+        "exposure": "internet"
+       }
+      }
+     ],
+     "tags": {
+      "team": "edge",
+      "managed-by": "terraform"
+     },
+     "tags_all": {
+      "team": "edge",
+      "managed-by": "terraform"
+     },
+     "arn": "arn:aws:ec2:eu-west-1:123456789012:launch-template/lt-0a9b8c7d6e5f40312",
+     "id": "lt-0a9b8c7d6e5f40312",
+     "default_version": null,
+     "latest_version": null,
+     "metadata_options": [
+      {
+       "http_endpoint": "enabled",
+       "http_protocol_ipv6": "disabled",
+       "http_put_response_hop_limit": 2,
+       "http_tokens": "optional",
+       "instance_metadata_tags": "disabled"
+      }
+     ]
+    },
+    "after_unknown": {
+     "latest_version": true
+    },
+    "before_sensitive": {},
+    "after_sensitive": {}
+   },
+   "module_address": "module.edge"
+  },
+  {
+   "address": "module.edge.aws_autoscaling_group.proxy",
+   "mode": "managed",
+   "type": "aws_autoscaling_group",
+   "name": "proxy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "update"
+    ],
+    "before": {
+     "name": "edge-proxy",
+     "max_size": 6,
+     "min_size": 3,
+     "desired_capacity": 3,
+     "health_check_type": "ELB",
+     "health_check_grace_period": 120,
+     "vpc_zone_identifier": [
+      "subnet-0p1a2b3c4d5e6f701",
+      "subnet-0p2b3c4d5e6f7a802",
+      "subnet-0p3c4d5e6f7a8b903"
+     ],
+     "launch_template": [
+      {
+       "id": "lt-0a9b8c7d6e5f40312",
+       "name": "edge-proxy",
+       "version": "7"
+      }
+     ],
+     "target_group_arns": [
+      "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/edge-proxy/1a2b3c4d5e6f7a8b"
+     ],
+     "arn": "arn:aws:autoscaling:eu-west-1:123456789012:autoScalingGroup:0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d:autoScalingGroupName/edge-proxy",
+     "id": "edge-proxy",
+     "instance_refresh": [
+      {
+       "strategy": "Rolling",
+       "preferences": [
+        {
+         "min_healthy_percentage": 66
+        }
+       ],
+       "triggers": []
+      }
+     ],
+     "tag": [
+      {
+       "key": "exposure",
+       "value": "internet",
+       "propagate_at_launch": true
+      }
+     ]
+    },
+    "after": {
+     "name": "edge-proxy",
+     "max_size": 6,
+     "min_size": 3,
+     "desired_capacity": 3,
+     "health_check_type": "ELB",
+     "health_check_grace_period": 120,
+     "vpc_zone_identifier": [
+      "subnet-0p1a2b3c4d5e6f701",
+      "subnet-0p2b3c4d5e6f7a802",
+      "subnet-0p3c4d5e6f7a8b903"
+     ],
+     "launch_template": [
+      {
+       "id": "lt-0a9b8c7d6e5f40312",
+       "name": "edge-proxy",
+       "version": "$Latest"
+      }
+     ],
+     "target_group_arns": [
+      "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/edge-proxy/1a2b3c4d5e6f7a8b"
+     ],
+     "arn": "arn:aws:autoscaling:eu-west-1:123456789012:autoScalingGroup:0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d:autoScalingGroupName/edge-proxy",
+     "id": "edge-proxy",
+     "instance_refresh": [
+      {
+       "strategy": "Rolling",
+       "preferences": [
+        {
+         "min_healthy_percentage": 66
+        }
+       ],
+       "triggers": []
+      }
+     ],
+     "tag": [
+      {
+       "key": "exposure",
+       "value": "internet",
+       "propagate_at_launch": true
+      }
+     ]
+    },
+    "after_unknown": {},
+    "before_sensitive": {},
+    "after_sensitive": {}
+   },
+   "module_address": "module.edge"
+  },
+  {
+   "address": "module.edge.aws_security_group.proxy",
+   "mode": "managed",
+   "type": "aws_security_group",
+   "name": "proxy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "arn": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-0e1d2c3b4a5f60789",
+     "id": "sg-0e1d2c3b4a5f60789",
+     "description": "edge proxy - public HTTP(S)",
+     "name": "edge-proxy",
+     "name_prefix": "",
+     "owner_id": "123456789012",
+     "revoke_rules_on_delete": false,
+     "vpc_id": "vpc-0a1b2c3d4e5f60789",
+     "tags": {
+      "Name": "edge-proxy"
+     },
+     "tags_all": {
+      "Name": "edge-proxy"
+     },
+     "timeouts": null,
+     "egress": [
+      {
+       "cidr_blocks": [
+        "0.0.0.0/0"
+       ],
+       "description": "",
+       "from_port": 0,
+       "ipv6_cidr_blocks": [],
+       "prefix_list_ids": [],
+       "protocol": "-1",
+       "security_groups": [],
+       "self": false,
+       "to_port": 0
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_blocks": [
+        "0.0.0.0/0"
+       ],
+       "description": "HTTPS from internet",
+       "from_port": 443,
+       "ipv6_cidr_blocks": [
+        "::/0"
+       ],
+       "prefix_list_ids": [],
+       "protocol": "tcp",
+       "security_groups": [],
+       "self": false,
+       "to_port": 443
+      },
+      {
+       "cidr_blocks": [
+        "0.0.0.0/0"
+       ],
+       "description": "HTTP redirect",
+       "from_port": 80,
+       "ipv6_cidr_blocks": [
+        "::/0"
+       ],
+       "prefix_list_ids": [],
+       "protocol": "tcp",
+       "security_groups": [],
+       "self": false,
+       "to_port": 80
+      }
+     ]
+    },
+    "after": {
+     "arn": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-0e1d2c3b4a5f60789",
+     "id": "sg-0e1d2c3b4a5f60789",
+     "description": "edge proxy - public HTTP(S)",
+     "name": "edge-proxy",
+     "name_prefix": "",
+     "owner_id": "123456789012",
+     "revoke_rules_on_delete": false,
+     "vpc_id": "vpc-0a1b2c3d4e5f60789",
+     "tags": {
+      "Name": "edge-proxy"
+     },
+     "tags_all": {
+      "Name": "edge-proxy"
+     },
+     "timeouts": null,
+     "egress": [
+      {
+       "cidr_blocks": [
+        "0.0.0.0/0"
+       ],
+       "description": "",
+       "from_port": 0,
+       "ipv6_cidr_blocks": [],
+       "prefix_list_ids": [],
+       "protocol": "-1",
+       "security_groups": [],
+       "self": false,
+       "to_port": 0
+      }
+     ],
+     "ingress": [
+      {
+       "cidr_blocks": [
+        "0.0.0.0/0"
+       ],
+       "description": "HTTPS from internet",
+       "from_port": 443,
+       "ipv6_cidr_blocks": [
+        "::/0"
+       ],
+       "prefix_list_ids": [],
+       "protocol": "tcp",
+       "security_groups": [],
+       "self": false,
+       "to_port": 443
+      },
+      {
+       "cidr_blocks": [
+        "0.0.0.0/0"
+       ],
+       "description": "HTTP redirect",
+       "from_port": 80,
+       "ipv6_cidr_blocks": [
+        "::/0"
+       ],
+       "prefix_list_ids": [],
+       "protocol": "tcp",
+       "security_groups": [],
+       "self": false,
+       "to_port": 80
+      }
+     ]
+    },
+    "after_unknown": {},
+    "before_sensitive": {},
+    "after_sensitive": {}
+   },
+   "module_address": "module.edge"
+  },
+  {
+   "address": "module.edge.aws_iam_role.proxy",
+   "mode": "managed",
+   "type": "aws_iam_role",
+   "name": "proxy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+     "description": "Instance role for edge reverse proxies",
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "edge-proxy",
+     "name_prefix": "",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": {
+      "team": "edge"
+     },
+     "tags_all": {
+      "team": "edge"
+     },
+     "arn": "arn:aws:iam::123456789012:role/edge-proxy",
+     "id": "edge-proxy",
+     "unique_id": "AROAEDGEPROXYXXXXXXXX",
+     "create_date": "2025-04-02T10:00:00Z",
+     "inline_policy": [],
+     "managed_policy_arns": []
+    },
+    "after": {
+     "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+     "description": "Instance role for edge reverse proxies",
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "edge-proxy",
+     "name_prefix": "",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": {
+      "team": "edge"
+     },
+     "tags_all": {
+      "team": "edge"
+     },
+     "arn": "arn:aws:iam::123456789012:role/edge-proxy",
+     "id": "edge-proxy",
+     "unique_id": "AROAEDGEPROXYXXXXXXXX",
+     "create_date": "2025-04-02T10:00:00Z",
+     "inline_policy": [],
+     "managed_policy_arns": []
+    },
+    "after_unknown": {},
+    "before_sensitive": {},
+    "after_sensitive": {}
+   },
+   "module_address": "module.edge"
+  },
+  {
+   "address": "module.edge.aws_iam_role_policy.proxy",
+   "mode": "managed",
+   "type": "aws_iam_role_policy",
+   "name": "proxy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "id": "edge-proxy:waf-agent",
+     "name": "waf-agent",
+     "name_prefix": "",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"WafAgentRules\",\"Effect\":\"Allow\",\"Action\":[\"s3:ListAllMyBuckets\",\"s3:ListBucket\",\"s3:GetObject\",\"s3:GetBucketLocation\"],\"Resource\":\"*\"},{\"Sid\":\"Logs\",\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Resource\":\"arn:aws:logs:eu-west-1:123456789012:log-group:/edge/proxy:*\"},{\"Sid\":\"Ssm\",\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\"],\"Resource\":\"arn:aws:ssm:eu-west-1:123456789012:parameter/edge/*\"}]}",
+     "role": "edge-proxy"
+    },
+    "after": {
+     "id": "edge-proxy:waf-agent",
+     "name": "waf-agent",
+     "name_prefix": "",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"WafAgentRules\",\"Effect\":\"Allow\",\"Action\":[\"s3:ListAllMyBuckets\",\"s3:ListBucket\",\"s3:GetObject\",\"s3:GetBucketLocation\"],\"Resource\":\"*\"},{\"Sid\":\"Logs\",\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Resource\":\"arn:aws:logs:eu-west-1:123456789012:log-group:/edge/proxy:*\"},{\"Sid\":\"Ssm\",\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\"],\"Resource\":\"arn:aws:ssm:eu-west-1:123456789012:parameter/edge/*\"}]}",
+     "role": "edge-proxy"
+    },
+    "after_unknown": {},
+    "before_sensitive": {},
+    "after_sensitive": {}
+   },
+   "module_address": "module.edge"
+  },
+  {
+   "address": "module.edge.aws_iam_instance_profile.proxy",
+   "mode": "managed",
+   "type": "aws_iam_instance_profile",
+   "name": "proxy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "name": "edge-proxy",
+     "role": "edge-proxy",
+     "path": "/",
+     "arn": "arn:aws:iam::123456789012:instance-profile/edge-proxy",
+     "id": "edge-proxy",
+     "unique_id": "AIPAEDGEPROXYXXXXXXX",
+     "tags": {},
+     "tags_all": {}
+    },
+    "after": {
+     "name": "edge-proxy",
+     "role": "edge-proxy",
+     "path": "/",
+     "arn": "arn:aws:iam::123456789012:instance-profile/edge-proxy",
+     "id": "edge-proxy",
+     "unique_id": "AIPAEDGEPROXYXXXXXXX",
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_unknown": {},
+    "before_sensitive": {},
+    "after_sensitive": {}
+   },
+   "module_address": "module.edge"
+  },
+  {
+   "address": "aws_instance.bastion",
+   "mode": "managed",
+   "type": "aws_instance",
+   "name": "bastion",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "ami": "ami-0b1c2d3e4f5a60718",
+     "instance_type": "t3.micro",
+     "subnet_id": "subnet-0a1f2e3d4c5b6a701",
+     "associate_public_ip_address": false,
+     "iam_instance_profile": "bastion-ssm",
+     "metadata_options": [
+      {
+       "http_endpoint": "enabled",
+       "http_protocol_ipv6": "disabled",
+       "http_put_response_hop_limit": 1,
+       "http_tokens": "required",
+       "instance_metadata_tags": "disabled"
+      }
+     ],
+     "root_block_device": [
+      {
+       "encrypted": true,
+       "volume_size": 8,
+       "volume_type": "gp3",
+       "delete_on_termination": true
+      }
+     ],
+     "vpc_security_group_ids": [
+      "sg-0b1a2c3d4e5f60718"
+     ],
+     "tags": {
+      "Name": "ssm-bastion"
+     },
+     "tags_all": {
+      "Name": "ssm-bastion"
+     },
+     "id": "i-0f1e2d3c4b5a69788",
+     "arn": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0f1e2d3c4b5a69788"
+    },
+    "after": {
+     "ami": "ami-0b1c2d3e4f5a60718",
+     "instance_type": "t3.micro",
+     "subnet_id": "subnet-0a1f2e3d4c5b6a701",
+     "associate_public_ip_address": false,
+     "iam_instance_profile": "bastion-ssm",
+     "metadata_options": [
+      {
+       "http_endpoint": "enabled",
+       "http_protocol_ipv6": "disabled",
+       "http_put_response_hop_limit": 1,
+       "http_tokens": "required",
+       "instance_metadata_tags": "disabled"
+      }
+     ],
+     "root_block_device": [
+      {
+       "encrypted": true,
+       "volume_size": 8,
+       "volume_type": "gp3",
+       "delete_on_termination": true
+      }
+     ],
+     "vpc_security_group_ids": [
+      "sg-0b1a2c3d4e5f60718"
+     ],
+     "tags": {
+      "Name": "ssm-bastion"
+     },
+     "tags_all": {
+      "Name": "ssm-bastion"
+     },
+     "id": "i-0f1e2d3c4b5a69788",
+     "arn": "arn:aws:ec2:eu-west-1:123456789012:instance/i-0f1e2d3c4b5a69788"
+    },
+    "after_unknown": {},
+    "before_sensitive": {},
+    "after_sensitive": {}
+   }
+  },
+  {
+   "address": "aws_s3_bucket_policy.edge_logs",
+   "mode": "managed",
+   "type": "aws_s3_bucket_policy",
+   "name": "edge_logs",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "bucket": "example-edge-logs",
+     "id": "example-edge-logs",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"DenyInsecureTransport\",\"Effect\":\"Deny\",\"Principal\":\"*\",\"Action\":\"s3:*\",\"Resource\":[\"arn:aws:s3:::example-edge-logs\",\"arn:aws:s3:::example-edge-logs/*\"],\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}}}]}"
+    },
+    "after": {
+     "bucket": "example-edge-logs",
+     "id": "example-edge-logs",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"DenyInsecureTransport\",\"Effect\":\"Deny\",\"Principal\":\"*\",\"Action\":\"s3:*\",\"Resource\":[\"arn:aws:s3:::example-edge-logs\",\"arn:aws:s3:::example-edge-logs/*\"],\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}}}]}"
+    },
+    "after_unknown": {},
+    "before_sensitive": {},
+    "after_sensitive": {}
+   }
+  }
+ ],
+ "configuration": {
+  "provider_config": {
+   "aws": {
+    "name": "aws",
+    "full_name": "registry.terraform.io/hashicorp/aws",
+    "version_constraint": "~> 5.80",
+    "expressions": {
+     "region": {
+      "constant_value": "eu-west-1"
+     }
+    }
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_instance.bastion",
+     "mode": "managed",
+     "type": "aws_instance",
+     "name": "bastion",
+     "provider_config_key": "aws",
+     "expressions": {
+      "ami": {
+       "constant_value": "ami-0b1c2d3e4f5a60718"
+      },
+      "instance_type": {
+       "constant_value": "t3.micro"
+      },
+      "subnet_id": {
+       "constant_value": "subnet-0a1f2e3d4c5b6a701"
+      },
+      "associate_public_ip_address": {
+       "constant_value": false
+      },
+      "iam_instance_profile": {
+       "constant_value": "bastion-ssm"
+      }
+     },
+     "schema_version": 1
+    },
+    {
+     "address": "aws_s3_bucket_policy.edge_logs",
+     "mode": "managed",
+     "type": "aws_s3_bucket_policy",
+     "name": "edge_logs",
+     "provider_config_key": "aws",
+     "expressions": {
+      "bucket": {
+       "constant_value": "example-edge-logs"
+      },
+      "policy": {
+       "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"DenyInsecureTransport\",\"Effect\":\"Deny\",\"Principal\":\"*\",\"Action\":\"s3:*\",\"Resource\":[\"arn:aws:s3:::example-edge-logs\",\"arn:aws:s3:::example-edge-logs/*\"],\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}}}]}"
+      }
+     },
+     "schema_version": 0
+    }
+   ],
+   "module_calls": {
+    "edge": {
+     "source": "./modules/edge-proxy",
+     "module": {
+      "resources": [
+       {
+        "address": "aws_launch_template.proxy",
+        "mode": "managed",
+        "type": "aws_launch_template",
+        "name": "proxy",
+        "provider_config_key": "aws",
+        "expressions": {
+         "name": {
+          "constant_value": "edge-proxy"
+         },
+         "name_prefix": {
+          "constant_value": ""
+         },
+         "description": {
+          "constant_value": "ModSecurity/nginx reverse proxy in front of public APIs"
+         },
+         "image_id": {
+          "constant_value": "ami-0b1c2d3e4f5a60718"
+         },
+         "instance_type": {
+          "constant_value": "c7i.large"
+         },
+         "update_default_version": {
+          "constant_value": true
+         },
+         "ebs_optimized": {
+          "constant_value": "true"
+         },
+         "user_data": {
+          "constant_value": "IyEvYmluL2Jhc2gKc2V0IC1ldQojIGluc3RhbGwgdmVuZG9yIFdBRiBhZ2VudCAobmVlZHMgSU1EUyBmb3IgY3JlZHMpCi9vcHQvd2FmLWFnZW50L2luc3RhbGwuc2ggLS1yZWdpb24gZXUtd2VzdC0xCnN5c3RlbWN0bCBlbmFibGUgLS1ub3cgbmdpbngK"
+         }
+        },
+        "schema_version": 0
+       },
+       {
+        "address": "aws_autoscaling_group.proxy",
+        "mode": "managed",
+        "type": "aws_autoscaling_group",
+        "name": "proxy",
+        "provider_config_key": "aws",
+        "expressions": {
+         "name": {
+          "constant_value": "edge-proxy"
+         },
+         "max_size": {
+          "constant_value": 6
+         },
+         "min_size": {
+          "constant_value": 3
+         },
+         "desired_capacity": {
+          "constant_value": 3
+         },
+         "health_check_type": {
+          "constant_value": "ELB"
+         },
+         "health_check_grace_period": {
+          "constant_value": 120
+         }
+        },
+        "schema_version": 0
+       },
+       {
+        "address": "aws_security_group.proxy",
+        "mode": "managed",
+        "type": "aws_security_group",
+        "name": "proxy",
+        "provider_config_key": "aws",
+        "expressions": {
+         "description": {
+          "constant_value": "edge proxy - public HTTP(S)"
+         },
+         "name": {
+          "constant_value": "edge-proxy"
+         },
+         "name_prefix": {
+          "constant_value": ""
+         },
+         "owner_id": {
+          "constant_value": "123456789012"
+         },
+         "revoke_rules_on_delete": {
+          "constant_value": false
+         },
+         "vpc_id": {
+          "constant_value": "vpc-0a1b2c3d4e5f60789"
+         }
+        },
+        "schema_version": 1
+       },
+       {
+        "address": "aws_iam_role.proxy",
+        "mode": "managed",
+        "type": "aws_iam_role",
+        "name": "proxy",
+        "provider_config_key": "aws",
+        "expressions": {
+         "assume_role_policy": {
+          "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}"
+         },
+         "description": {
+          "constant_value": "Instance role for edge reverse proxies"
+         },
+         "force_detach_policies": {
+          "constant_value": false
+         },
+         "max_session_duration": {
+          "constant_value": 3600
+         },
+         "name": {
+          "constant_value": "edge-proxy"
+         },
+         "name_prefix": {
+          "constant_value": ""
+         },
+         "path": {
+          "constant_value": "/"
+         },
+         "unique_id": {
+          "constant_value": "AROAEDGEPROXYXXXXXXXX"
+         },
+         "create_date": {
+          "constant_value": "2025-04-02T10:00:00Z"
+         }
+        },
+        "schema_version": 0
+       },
+       {
+        "address": "aws_iam_role_policy.proxy",
+        "mode": "managed",
+        "type": "aws_iam_role_policy",
+        "name": "proxy",
+        "provider_config_key": "aws",
+        "expressions": {
+         "name": {
+          "constant_value": "waf-agent"
+         },
+         "name_prefix": {
+          "constant_value": ""
+         },
+         "policy": {
+          "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"WafAgentRules\",\"Effect\":\"Allow\",\"Action\":[\"s3:ListAllMyBuckets\",\"s3:ListBucket\",\"s3:GetObject\",\"s3:GetBucketLocation\"],\"Resource\":\"*\"},{\"Sid\":\"Logs\",\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Resource\":\"arn:aws:logs:eu-west-1:123456789012:log-group:/edge/proxy:*\"},{\"Sid\":\"Ssm\",\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\"],\"Resource\":\"arn:aws:ssm:eu-west-1:123456789012:parameter/edge/*\"}]}"
+         },
+         "role": {
+          "constant_value": "edge-proxy"
+         }
+        },
+        "schema_version": 0
+       },
+       {
+        "address": "aws_iam_instance_profile.proxy",
+        "mode": "managed",
+        "type": "aws_iam_instance_profile",
+        "name": "proxy",
+        "provider_config_key": "aws",
+        "expressions": {
+         "name": {
+          "constant_value": "edge-proxy"
+         },
+         "role": {
+          "constant_value": "edge-proxy"
+         },
+         "path": {
+          "constant_value": "/"
+         },
+         "unique_id": {
+          "constant_value": "AIPAEDGEPROXYXXXXXXX"
+         }
+        },
+        "schema_version": 0
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "relevant_attributes": [
+  {
+   "resource": "module.edge.aws_iam_role.proxy",
+   "attribute": [
+    "arn"
+   ]
+  },
+  {
+   "resource": "module.edge.aws_iam_instance_profile.proxy",
+   "attribute": [
+    "arn"
+   ]
+  }
+ ],
+ "timestamp": "2026-12-05T09:41:17Z",
+ "applyable": true,
+ "complete": true,
+ "errored": false
+}

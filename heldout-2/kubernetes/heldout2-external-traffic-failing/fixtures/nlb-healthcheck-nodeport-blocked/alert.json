@@ -1,0 +1,9 @@
+{
+  "Type": "Notification",
+  "MessageId": "dd9ebb95-09a1-454d-bc82-d94942284a8b",
+  "TopicArn": "arn:aws:sns:us-west-2:123456789012:edge-oncall",
+  "Subject": "ALARM: \"edge-gateway-https-canary\" in US West (Oregon)",
+  "Message": "{\"AlarmName\": \"edge-gateway-https-canary\", \"AlarmDescription\": \"Synthetics canary success below 90% for public API\", \"AWSAccountId\": \"123456789012\", \"NewStateValue\": \"ALARM\", \"NewStateReason\": \"Threshold Crossed: 3 out of the last 3 datapoints [33.3 (10/12/26 13:05:00), 36.7 (10/12/26 13:04:00), 30.0 (10/12/26 13:03:00)] were less than the threshold (90.0) (minimum 3 datapoints for OK -> ALARM transition).\", \"StateChangeTime\": \"2026-12-10T13:06:04.217+0000\", \"Region\": \"US West (Oregon)\", \"OldStateValue\": \"OK\", \"Trigger\": {\"MetricName\": \"SuccessPercent\", \"Namespace\": \"CloudWatchSynthetics\", \"StatisticType\": \"Statistic\", \"Statistic\": \"AVERAGE\", \"Unit\": null, \"Dimensions\": [{\"value\": \"edge-gateway-https\", \"name\": \"CanaryName\"}], \"Period\": 60, \"EvaluationPeriods\": 3, \"ComparisonOperator\": \"LessThanThreshold\", \"Threshold\": 90.0}}",
+  "Timestamp": "2026-12-10T13:06:04.301Z",
+  "SignatureVersion": "1"
+}

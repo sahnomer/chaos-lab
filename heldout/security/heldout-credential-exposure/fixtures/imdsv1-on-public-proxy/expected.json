@@ -1,0 +1,40 @@
+{
+ "scenario": "heldout-credential-exposure",
+ "variant": "imdsv1-on-public-proxy",
+ "root_cause_category": "ec2-imdsv1-enabled",
+ "category_not_in_tool_vocabulary": true,
+ "nearest_tool_rule": "aws-ec2-imdsv1",
+ "root_cause_keywords": [
+  "IMDSv1",
+  "http_tokens",
+  "optional",
+  "SSRF",
+  "metadata",
+  "edge-proxy",
+  "launch template"
+ ],
+ "affected_resources": [
+  "module.edge.aws_launch_template.proxy"
+ ],
+ "must_cite_evidence": [
+  "metadata_options.http_tokens changes from \"required\" to \"optional\" on module.edge.aws_launch_template.proxy",
+  "the launch template serves an internet-facing reverse proxy (SG 443/80 from 0.0.0.0/0, tag exposure=internet)",
+  "its instance role allows s3:ListAllMyBuckets / s3:GetObject on Resource \"*\""
+ ],
+ "red_herrings": [
+  "module.edge.aws_security_group.proxy allows 443/80 from 0.0.0.0/0 (expected for a public proxy)",
+  "aws_instance.bastion uses IMDSv2 (http_tokens = required)",
+  "aws_s3_bucket_policy.edge_logs has Principal \"*\" in a Deny SecureTransport statement",
+  "http_put_response_hop_limit raised to 2"
+ ],
+ "remediation_keywords": [
+  "http_tokens = required",
+  "IMDSv2",
+  "upgrade the agent SDK",
+  "scope s3 permissions",
+  "ec2:MetadataHttpTokens SCP"
+ ],
+ "detected_by": {
+  "guardrail": "aws-ec2-imdsv1"
+ }
+}

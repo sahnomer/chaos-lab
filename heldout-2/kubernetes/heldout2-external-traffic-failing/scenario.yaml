@@ -1,0 +1,46 @@
+id: heldout2-external-traffic-failing
+title: "Held-out 2: public endpoint failing while pods and endpoints look healthy"
+category: kubernetes
+severity: critical
+symptoms:
+  - External synthetic checks fail (timeouts or TLS errors)
+  - Pods are Running and Ready, Service endpoints are populated
+tags: [service, nlb, tls, cert-manager, heldout-2]
+consumers: [kdoctor, sre-agent]
+variants:
+  - id: nlb-healthcheck-nodeport-blocked
+    summary: A security group tightening blocks the externalTrafficPolicy Local health-check NodePort, every NLB target goes unhealthy, the NLB fails open and two thirds of connections land on nodes without a gateway pod
+    root_cause: Terraform replaced the world-open 30000-32767 rule with only the traffic NodePort 31443; the NLB health checks on healthCheckNodePort 32118 now time out on all nine nodes
+    distinguishing_evidence:
+      - Target group health-check port 32118, all 9 targets Target.FailedHealthChecks, HealthyHostCount 3 -> 0 at 13:02
+      - Revoke/Authorize security group events at 13:02 by terraform-network-apply
+      - Canary success about one third, which matches 3 of 9 nodes running a gateway pod
+    remediation:
+      - Allow the healthCheckNodePort from the VPC/NLB subnets (or let the controller manage backend rules), or switch to IP targets
+    source:
+      - url: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html
+        note: when all targets are unhealthy the NLB fails open
+      - url: https://repost.aws/knowledge-center/eks-troubleshoot-unhealthy-targets-nlb
+        note: unhealthy NLB targets in EKS, health-check port and security groups
+      - url: https://discuss.istio.io/t/aws-nlb-healthcheck-fails-for-targetgroup-when-externaltrafficpolicy-is-local/17777
+        note: NLB health checks failing with externalTrafficPolicy Local
+      - url: https://www.devops-hof.de/kubernetes-load-balancer-konfiguration-beware-when-draining-nodes/
+        note: (k8s.af) externalTrafficPolicy Local and load balancer health checks
+    fidelity: composite
+  - id: cert-renewal-dns01-denied
+    summary: A cert-manager certificate expired because DNS-01 renewals had been failing for 30 days after an IAM refactor scoped Route 53 writes to the wrong hosted zone
+    root_cause: The cert-manager IRSA policy was rewritten on 2026-11-03 to allow ChangeResourceRecordSets only on internal.example.com; every renewal attempt since 2026-11-10 got AccessDenied on the example.com zone and expiry alerts went to a null receiver
+    distinguishing_evidence:
+      - Challenge PresentError AccessDenied route53:ChangeResourceRecordSets on hostedzone/Z04517231ABCDEFGHIJK
+      - PutRolePolicy on 2026-11-03; last successful DNS-01 change in August
+      - HTTP-01 certificates renewed fine in the same cluster
+    remediation:
+      - Restore Route 53 permissions on the example.com zone, force renewal (cmctl renew), route certificate-expiry and failed-challenge alerts to a real receiver
+    source:
+      - url: https://cert-manager.io/docs/configuration/acme/dns01/route53/
+        note: required IAM permissions for the Route 53 DNS-01 solver
+      - url: https://cert-manager.io/docs/troubleshooting/acme/
+        note: troubleshooting orders and challenges
+      - url: https://community.letsencrypt.org/t/cert-manager-issuance-backoff/217672
+        note: cert-manager stuck in issuance backoff after repeated failures
+    fidelity: composite

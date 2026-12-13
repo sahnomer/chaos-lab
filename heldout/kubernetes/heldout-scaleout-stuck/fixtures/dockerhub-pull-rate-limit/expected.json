@@ -1,0 +1,37 @@
+{
+ "scenario": "heldout-scaleout-stuck",
+ "variant": "dockerhub-pull-rate-limit",
+ "root_cause_category": "registry-rate-limit",
+ "root_cause_keywords": [
+  "docker hub",
+  "rate limit",
+  "toomanyrequests",
+  "429",
+  "unauthenticated",
+  "envoy",
+  "NAT"
+ ],
+ "affected_resources": [
+  "deployment/storefront",
+  "nat-0e1d2c3b4a5968778"
+ ],
+ "must_cite_evidence": [
+  "429 Too Many Requests - toomanyrequests: You have reached your unauthenticated pull rate limit",
+  "only the envoy sidecar (docker.io/envoyproxy/envoy:v1.31.2) fails; the ECR storefront image pulls fine",
+  "failures only on the new Karpenter nodes (cold image cache); old nodes have the image",
+  "all nodes egress through one NAT EIP 198.51.100.37"
+ ],
+ "red_herrings": [
+  "default/netshoot-debug ImagePullBackOff: 'pull access denied, repository does not exist' (typo'd image, unrelated)",
+  "storefront rollout 5.3.0 (revision 41) at 18:40",
+  "FailedScheduling 'Insufficient cpu' at 19:00:12 (resolved by Karpenter)"
+ ],
+ "remediation_keywords": [
+  "ECR pull through cache",
+  "mirror image",
+  "public.ecr.aws",
+  "imagePullSecrets",
+  "authenticate",
+  "pre-pull"
+ ]
+}

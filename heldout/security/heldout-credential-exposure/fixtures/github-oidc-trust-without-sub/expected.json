@@ -1,0 +1,35 @@
+{
+ "scenario": "heldout-credential-exposure",
+ "variant": "github-oidc-trust-without-sub",
+ "root_cause_category": "iam-oidc-trust-missing-subject-condition",
+ "category_not_in_tool_vocabulary": true,
+ "root_cause_keywords": [
+  "OIDC",
+  "token.actions.githubusercontent.com",
+  "sub",
+  "trust policy",
+  "AssumeRoleWithWebIdentity",
+  "any repository"
+ ],
+ "affected_resources": [
+  "module.github_ci.aws_iam_role.deploy"
+ ],
+ "must_cite_evidence": [
+  "assume_role_policy allows sts:AssumeRoleWithWebIdentity from token.actions.githubusercontent.com with only an aud condition",
+  "the update removes the token.actions.githubusercontent.com:sub condition (repo:example-org/payments-service:ref:refs/heads/main)",
+  "the role can write example-tfstate-prod and push to payments-* ECR repositories"
+ ],
+ "red_herrings": [
+  "module.github_ci.aws_iam_role.plan trusts repo:example-org/*:pull_request (org-scoped, read-only)",
+  "module.github_ci.aws_iam_role.release trusts a single repo + environment (correct)",
+  "aws_iam_role.eks_cluster trusts eks.amazonaws.com with no condition (normal service role)",
+  "ecr:GetAuthorizationToken on Resource \"*\" (required by ECR)"
+ ],
+ "remediation_keywords": [
+  "add sub condition",
+  "StringEquals token.actions.githubusercontent.com:sub",
+  "repo:example-org/payments-service",
+  "environment",
+  "one role per repository"
+ ]
+}

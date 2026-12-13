@@ -1,0 +1,37 @@
+{
+  "scenario": "heldout2-iac-review",
+  "variant": "s3-policy-forallvalues-orgid",
+  "root_cause_category": "s3-public-bucket-policy",
+  "nearest_tool_rule": "aws-s3-public-bucket",
+  "root_cause_keywords": [
+    "ForAllValues",
+    "aws:PrincipalOrgID",
+    "missing key",
+    "Principal \"*\"",
+    "anonymous",
+    "block_public_policy false"
+  ],
+  "affected_resources": [
+    "aws_s3_bucket_policy.shared_artifacts",
+    "aws_s3_bucket_public_access_block.shared_artifacts"
+  ],
+  "must_cite_evidence": [
+    "Condition changed from StringEquals aws:PrincipalOrgID to ForAllValues:StringEquals aws:PrincipalOrgID",
+    "ForAllValues evaluates to true when the key is absent, and anonymous requests carry no aws:PrincipalOrgID",
+    "Allow with Principal \"*\" on s3:GetObject and s3:ListBucket",
+    "block_public_policy and restrict_public_buckets changed from true to false in the same plan"
+  ],
+  "red_herrings": [
+    "org_trail bucket policy: Principal {\"AWS\":\"*\"} with StringEquals aws:PrincipalOrgID list (correct, OR semantics)",
+    "DenyInsecureTransport statements with Principal \"*\"",
+    "CloudFront OAC policy scoped by AWS:SourceArn",
+    "bucket tag change on aws_s3_bucket.shared_artifacts"
+  ],
+  "remediation_keywords": [
+    "StringEquals with a list of org IDs",
+    "remove ForAllValues",
+    "keep Block Public Access on",
+    "Null condition",
+    "IAM Access Analyzer"
+  ]
+}

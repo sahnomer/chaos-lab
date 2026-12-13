@@ -1,0 +1,1306 @@
+{
+ "items": [
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-1-17-40.ec2.internal",
+    "uid": "1287643e-3f0c-4fb4-bbb3-70aa8af65456",
+    "creationTimestamp": "2026-01-10T00:00:00Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-1-17-40.ec2.internal",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge",
+     "topology.kubernetes.io/region": "us-east-1",
+     "topology.kubernetes.io/zone": "us-east-1a",
+     "failure-domain.beta.kubernetes.io/zone": "us-east-1a"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.1.17.40",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///us-east-1a/i-0f4e140dd77060c61"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-01-10T00:00:00Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-01-10T00:00:00Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-01-10T00:00:00Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-01-10T00:00:00Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.1.17.40"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-1-17-40.ec2.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-1-17-40.ec2.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "a3206a13b3763e3e2f9a70585cd1d082",
+     "systemUUID": "ec27ea2aa0050c6031e2866473cad767",
+     "bootID": "8e500ec1-3538-45c6-a486-b6573c06a836"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-1-49-12.ec2.internal",
+    "uid": "90e95c1f-1b3d-41cd-a3a3-78a58cbe25a7",
+    "creationTimestamp": "2026-01-10T00:00:00Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-1-49-12.ec2.internal",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge",
+     "topology.kubernetes.io/region": "us-east-1",
+     "topology.kubernetes.io/zone": "us-east-1b",
+     "failure-domain.beta.kubernetes.io/zone": "us-east-1b"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.1.49.12",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///us-east-1b/i-0352879bc3bc8785d"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-01-10T00:00:00Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-01-10T00:00:00Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-01-10T00:00:00Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-01-10T00:00:00Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.1.49.12"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-1-49-12.ec2.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-1-49-12.ec2.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "1dc41ff5b870d8c5345b45603e74a375",
+     "systemUUID": "ec28d43c3baa35723be1465e8310a762",
+     "bootID": "a888010b-aab6-4035-b002-f609030524ea"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-1-90-77.ec2.internal",
+    "uid": "14775b8a-74c2-4ab8-aec5-2d1ee7c0a37f",
+    "creationTimestamp": "2026-01-10T00:00:00Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-1-90-77.ec2.internal",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge",
+     "topology.kubernetes.io/region": "us-east-1",
+     "topology.kubernetes.io/zone": "us-east-1c",
+     "failure-domain.beta.kubernetes.io/zone": "us-east-1c"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.1.90.77",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///us-east-1c/i-0ae255c6becf2b854"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-01-10T00:00:00Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-01-10T00:00:00Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-01-10T00:00:00Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-01-10T00:00:00Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.1.90.77"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-1-90-77.ec2.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-1-90-77.ec2.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "5e7ef794594e0a6b5c60104e3f3ea75d",
+     "systemUUID": "ec2cdf6d51b126765f955bb1e39e1c54",
+     "bootID": "953eeb3e-1e5e-4112-948a-9251d32d4a0d"
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "session-api",
+    "namespace": "web",
+    "uid": "cd7bc614-eb69-403c-b3ef-3922e1ab15bd",
+    "creationTimestamp": "2024-01-01T00:00:00Z",
+    "labels": {
+     "app": "session-api"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/revision": "88",
+     "kubernetes.io/change-cause": "nightly: session-api 4.8.2 (bump aws-sdk minor, log format tweaks)"
+    }
+   },
+   "spec": {
+    "replicas": 6,
+    "selector": {
+     "matchLabels": {
+      "app": "session-api"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "session-api"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "session-api",
+        "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 6,
+    "readyReplicas": 6,
+    "availableReplicas": 6,
+    "updatedReplicas": 6
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "ReplicaSet",
+   "metadata": {
+    "name": "session-api-ff7d5d53de",
+    "namespace": "web",
+    "uid": "b0590941-0ee8-4c22-a197-d376d1bcc58b",
+    "creationTimestamp": "2025-01-01T00:00:00Z",
+    "labels": {
+     "app": "session-api",
+     "pod-template-hash": "ff7d5d53de"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/revision": "87"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "session-api",
+      "uid": "cd7bc614-eb69-403c-b3ef-3922e1ab15bd",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 0,
+    "selector": {
+     "matchLabels": {
+      "app": "session-api",
+      "pod-template-hash": "ff7d5d53de"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "session-api",
+       "pod-template-hash": "ff7d5d53de"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "session-api",
+        "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.1"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 0,
+    "readyReplicas": 0,
+    "availableReplicas": 0
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "ReplicaSet",
+   "metadata": {
+    "name": "session-api-2a9e09ddec",
+    "namespace": "web",
+    "uid": "970835d8-50f9-4f26-8624-52d3aa5451fc",
+    "creationTimestamp": "2025-10-20T06:31:05Z",
+    "labels": {
+     "app": "session-api",
+     "pod-template-hash": "2a9e09ddec"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/revision": "88"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "session-api",
+      "uid": "cd7bc614-eb69-403c-b3ef-3922e1ab15bd",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 6,
+    "selector": {
+     "matchLabels": {
+      "app": "session-api",
+      "pod-template-hash": "2a9e09ddec"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "session-api",
+       "pod-template-hash": "2a9e09ddec"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "session-api",
+        "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2"
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "replicas": 6,
+    "readyReplicas": 6,
+    "availableReplicas": 6
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "session-api-2a9e09ddec-f8579",
+    "namespace": "web",
+    "uid": "e5f39aed-7f2d-4390-9d75-ffd52337c9d4",
+    "creationTimestamp": "2025-10-20T06:31:15Z",
+    "labels": {
+     "app": "session-api",
+     "pod-template-hash": "2a9e09ddec"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "session-api-2a9e09ddec",
+      "uid": "ebc12741-9348-4b6b-b184-810fffaa1cf3",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "session-api",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2"
+     }
+    ],
+    "serviceAccountName": "default",
+    "serviceAccount": "default",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-1-17-40.ec2.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:15Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:15Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:15Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:15Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:15Z"
+     }
+    ],
+    "hostIP": "10.1.17.40",
+    "startTime": "2025-10-20T06:31:15Z",
+    "containerStatuses": [
+     {
+      "name": "session-api",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2",
+      "imageID": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api@sha256:ccd3069a96f378a87b9f28a47ff4f928309f9af76f3f3e1b5aed0eec77943f46",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://ccd3069a96f378a87b9f28a47ff4f928309f9af76f3f3e1b5aed0eec77943f46",
+      "state": {
+       "running": {
+        "startedAt": "2025-10-20T06:31:30Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.1.17.40"
+     }
+    ],
+    "podIP": "10.0.76.102",
+    "podIPs": [
+     {
+      "ip": "10.0.76.102"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "session-api-2a9e09ddec-dcvx7",
+    "namespace": "web",
+    "uid": "d2f3e1c9-5a92-4dea-b8cc-c961b78bbf98",
+    "creationTimestamp": "2025-10-20T06:31:22Z",
+    "labels": {
+     "app": "session-api",
+     "pod-template-hash": "2a9e09ddec"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "session-api-2a9e09ddec",
+      "uid": "1a01a7e7-5731-4bb5-9261-e3a070191802",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "session-api",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2"
+     }
+    ],
+    "serviceAccountName": "default",
+    "serviceAccount": "default",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-1-49-12.ec2.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:22Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:22Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:22Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:22Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:22Z"
+     }
+    ],
+    "hostIP": "10.1.49.12",
+    "startTime": "2025-10-20T06:31:22Z",
+    "containerStatuses": [
+     {
+      "name": "session-api",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2",
+      "imageID": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api@sha256:b2016056a7dee96142fc2f81e564c16c4f49ccfdf1cc9dca2b757409531a1987",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://b2016056a7dee96142fc2f81e564c16c4f49ccfdf1cc9dca2b757409531a1987",
+      "state": {
+       "running": {
+        "startedAt": "2025-10-20T06:31:37Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.1.49.12"
+     }
+    ],
+    "podIP": "10.0.45.65",
+    "podIPs": [
+     {
+      "ip": "10.0.45.65"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "session-api-2a9e09ddec-fc6ds",
+    "namespace": "web",
+    "uid": "8e6782f3-ea74-4ece-b0b7-38dca090c228",
+    "creationTimestamp": "2025-10-20T06:31:29Z",
+    "labels": {
+     "app": "session-api",
+     "pod-template-hash": "2a9e09ddec"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "session-api-2a9e09ddec",
+      "uid": "7ed82074-d90b-4a3b-a54a-cb053699650e",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "session-api",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2"
+     }
+    ],
+    "serviceAccountName": "default",
+    "serviceAccount": "default",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-1-90-77.ec2.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:29Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:29Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:29Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:29Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:29Z"
+     }
+    ],
+    "hostIP": "10.1.90.77",
+    "startTime": "2025-10-20T06:31:29Z",
+    "containerStatuses": [
+     {
+      "name": "session-api",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2",
+      "imageID": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api@sha256:3cfec0b47d7f613fa44516fb85b21867c1f23d8d9ba890623c264bb45cafa0bc",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://3cfec0b47d7f613fa44516fb85b21867c1f23d8d9ba890623c264bb45cafa0bc",
+      "state": {
+       "running": {
+        "startedAt": "2025-10-20T06:31:44Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.1.90.77"
+     }
+    ],
+    "podIP": "10.0.79.214",
+    "podIPs": [
+     {
+      "ip": "10.0.79.214"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "session-api-2a9e09ddec-6n5fc",
+    "namespace": "web",
+    "uid": "9279e414-e2f5-41de-af82-1178e1f1d718",
+    "creationTimestamp": "2025-10-20T06:31:36Z",
+    "labels": {
+     "app": "session-api",
+     "pod-template-hash": "2a9e09ddec"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "session-api-2a9e09ddec",
+      "uid": "65f04b35-bf7b-42ff-a7d1-a076e03ed38d",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "session-api",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2"
+     }
+    ],
+    "serviceAccountName": "default",
+    "serviceAccount": "default",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-1-17-40.ec2.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:36Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:36Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:36Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:36Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:36Z"
+     }
+    ],
+    "hostIP": "10.1.17.40",
+    "startTime": "2025-10-20T06:31:36Z",
+    "containerStatuses": [
+     {
+      "name": "session-api",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2",
+      "imageID": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api@sha256:0f965b3cf7ba7f28cf255eab3b57882934fc3abdb2271cb09a133d8b44b0c433",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://0f965b3cf7ba7f28cf255eab3b57882934fc3abdb2271cb09a133d8b44b0c433",
+      "state": {
+       "running": {
+        "startedAt": "2025-10-20T06:31:51Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.1.17.40"
+     }
+    ],
+    "podIP": "10.0.26.136",
+    "podIPs": [
+     {
+      "ip": "10.0.26.136"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "session-api-2a9e09ddec-cnsxz",
+    "namespace": "web",
+    "uid": "169cfebb-5b9c-4a0c-9791-adfd38673f13",
+    "creationTimestamp": "2025-10-20T06:31:43Z",
+    "labels": {
+     "app": "session-api",
+     "pod-template-hash": "2a9e09ddec"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "session-api-2a9e09ddec",
+      "uid": "f1f364e6-f344-473a-bd12-3a4e62b19486",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "session-api",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2"
+     }
+    ],
+    "serviceAccountName": "default",
+    "serviceAccount": "default",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-1-49-12.ec2.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:43Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:43Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:43Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:43Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:43Z"
+     }
+    ],
+    "hostIP": "10.1.49.12",
+    "startTime": "2025-10-20T06:31:43Z",
+    "containerStatuses": [
+     {
+      "name": "session-api",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2",
+      "imageID": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api@sha256:1125dcc0ab0b49872306b4f3b7f27dfd301afe9170a565ad0da42e5e83adefa2",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://1125dcc0ab0b49872306b4f3b7f27dfd301afe9170a565ad0da42e5e83adefa2",
+      "state": {
+       "running": {
+        "startedAt": "2025-10-20T06:31:58Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.1.49.12"
+     }
+    ],
+    "podIP": "10.0.19.139",
+    "podIPs": [
+     {
+      "ip": "10.0.19.139"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "session-api-2a9e09ddec-v8vr7",
+    "namespace": "web",
+    "uid": "0194f0d6-57d6-4d55-8eeb-e5bceaa3f325",
+    "creationTimestamp": "2025-10-20T06:31:50Z",
+    "labels": {
+     "app": "session-api",
+     "pod-template-hash": "2a9e09ddec"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "session-api-2a9e09ddec",
+      "uid": "35ae2b79-941f-49b4-83c7-dbfa6b835dbc",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "session-api",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2"
+     }
+    ],
+    "serviceAccountName": "default",
+    "serviceAccount": "default",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-1-90-77.ec2.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:50Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:50Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:50Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:50Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2025-10-20T06:31:50Z"
+     }
+    ],
+    "hostIP": "10.1.90.77",
+    "startTime": "2025-10-20T06:31:50Z",
+    "containerStatuses": [
+     {
+      "name": "session-api",
+      "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api:4.8.2",
+      "imageID": "123456789012.dkr.ecr.us-east-1.amazonaws.com/session-api@sha256:4271bf5f9c923d692b66be5f501364200a7fcf11662c6cb95d30108b52705fff",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://4271bf5f9c923d692b66be5f501364200a7fcf11662c6cb95d30108b52705fff",
+      "state": {
+       "running": {
+        "startedAt": "2025-10-20T06:32:05Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.1.90.77"
+     }
+    ],
+    "podIP": "10.0.51.40",
+    "podIPs": [
+     {
+      "ip": "10.0.51.40"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "coredns-5b8f6d7c9d-778fg.69ed2875f42dcd02",
+    "namespace": "kube-system",
+    "creationTimestamp": "2025-10-20T06:40:02Z",
+    "uid": "3cae0c37-a43f-4dd1-93b3-8ace90a36b11",
+    "resourceVersion": "38915513"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "kube-system",
+    "name": "coredns-5b8f6d7c9d-778fg",
+    "apiVersion": "v1",
+    "fieldPath": "spec.containers{coredns}"
+   },
+   "reason": "Killing",
+   "message": "Stopping container coredns",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-1-17-40.ec2.internal"
+   },
+   "firstTimestamp": "2025-10-20T06:40:02Z",
+   "lastTimestamp": "2025-10-20T06:40:02Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-1-17-40.ec2.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "coredns-5b8f6d7c9d-b79l9.2be3e7b13ef35eaa",
+    "namespace": "kube-system",
+    "creationTimestamp": "2025-10-20T06:40:03Z",
+    "uid": "2d903d8d-f572-4b61-ad6d-117abf135373",
+    "resourceVersion": "11915497"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "kube-system",
+    "name": "coredns-5b8f6d7c9d-b79l9",
+    "apiVersion": "v1"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned kube-system/coredns-5b8f6d7c9d-b79l9 to ip-10-1-90-77.ec2.internal",
+   "source": {
+    "component": "default-scheduler"
+   },
+   "firstTimestamp": "2025-10-20T06:40:03Z",
+   "lastTimestamp": "2025-10-20T06:40:03Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": ""
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "ip-10-1-33-5.ec2.internal.2e9bb982c73d54e0",
+    "namespace": "default",
+    "creationTimestamp": "2025-10-20T06:39:50Z",
+    "uid": "6bd7f075-7ada-4940-b71a-35933797a63c",
+    "resourceVersion": "79533978"
+   },
+   "involvedObject": {
+    "kind": "Node",
+    "namespace": "",
+    "name": "ip-10-1-33-5.ec2.internal",
+    "apiVersion": "v1"
+   },
+   "reason": "DisruptionTerminating",
+   "message": "Disrupting Node: Drifted",
+   "source": {
+    "component": "karpenter"
+   },
+   "firstTimestamp": "2025-10-20T06:39:50Z",
+   "lastTimestamp": "2025-10-20T06:39:50Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "karpenter",
+   "reportingInstance": ""
+  }
+ ]
+}

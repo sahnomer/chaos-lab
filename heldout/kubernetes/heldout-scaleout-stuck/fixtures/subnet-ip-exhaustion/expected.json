@@ -1,0 +1,39 @@
+{
+ "scenario": "heldout-scaleout-stuck",
+ "variant": "subnet-ip-exhaustion",
+ "root_cause_category": "vpc-cni-ip-exhaustion",
+ "root_cause_keywords": [
+  "subnet",
+  "IP",
+  "aws-cni",
+  "InsufficientFreeAddressesInSubnet",
+  "eu-west-1b",
+  "WARM_ENI_TARGET",
+  "prefix delegation"
+ ],
+ "affected_resources": [
+  "subnet-0b2e3d4c5b6a7f802",
+  "deployment/storefront",
+  "daemonset/aws-node"
+ ],
+ "must_cite_evidence": [
+  "FailedCreatePodSandBox: failed to assign an IP address to container",
+  "subnet-0b2e3d4c5b6a7f802 (10.0.48.0/24, eu-west-1b) AvailableIpAddressCount 0",
+  "InsufficientFreeAddressesInSubnet in ipamd.log on the new eu-west-1b nodes",
+  "stuck pods are scheduled (nodeName set) but ContainerCreating, only on the new eu-west-1b nodes"
+ ],
+ "red_herrings": [
+  "FailedScheduling 'Insufficient cpu' at 19:00:12 (resolved by Karpenter within two minutes)",
+  "storefront rollout 5.3.0 (revision 41) at 18:40",
+  "HPA FailedGetResourceMetric warnings for pods that never started"
+ ],
+ "remediation_keywords": [
+  "larger subnet",
+  "secondary CIDR",
+  "prefix delegation",
+  "WARM_IP_TARGET",
+  "MINIMUM_IP_TARGET",
+  "karpenter subnetSelectorTerms",
+  "exclude subnet"
+ ]
+}

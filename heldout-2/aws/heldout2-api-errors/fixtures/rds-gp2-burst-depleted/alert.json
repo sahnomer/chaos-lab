@@ -1,0 +1,41 @@
+{
+  "version": "4",
+  "groupKey": "{}/{severity=\"page\"}:{alertname=\"BillingAPIHighLatency\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "billing-pager",
+  "groupLabels": {
+    "alertname": "BillingAPIHighLatency"
+  },
+  "commonLabels": {
+    "alertname": "BillingAPIHighLatency",
+    "service": "billing-api",
+    "severity": "page",
+    "cluster": "prod-euw1"
+  },
+  "commonAnnotations": {
+    "summary": "billing-api p99 latency above 2s and 5xx above 2%",
+    "runbook_url": "https://runbooks.example.com/billing-api/latency"
+  },
+  "externalURL": "https://alertmanager.example.com",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "BillingAPIHighLatency",
+        "service": "billing-api",
+        "severity": "page",
+        "namespace": "billing",
+        "cluster": "prod-euw1"
+      },
+      "annotations": {
+        "summary": "billing-api p99 latency above 2s and 5xx above 2%",
+        "description": "p99 = 4.4s, 5xx ratio = 3.2% over 10m"
+      },
+      "startsAt": "2026-12-10T08:31:30Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "https://prometheus.example.com/graph?g0.expr=histogram_quantile%280.99%2C...%29",
+      "fingerprint": "5656321da56c8dfb"
+    }
+  ]
+}

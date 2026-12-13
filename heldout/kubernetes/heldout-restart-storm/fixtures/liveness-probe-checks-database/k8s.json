@@ -1,0 +1,2948 @@
+{
+ "items": [
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-21-5.eu-west-1.compute.internal",
+    "uid": "3057ca8f-ec67-4089-b1fe-c32ae7b907d9",
+    "creationTimestamp": "2026-11-20T02:10:00Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-0-21-5.eu-west-1.compute.internal",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1a",
+     "failure-domain.beta.kubernetes.io/zone": "eu-west-1a",
+     "eks.amazonaws.com/nodegroup": "ng-apps",
+     "eks.amazonaws.com/capacityType": "ON_DEMAND"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.0.21.5",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1a/i-02ad09af8eff4f176"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.21.5"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-0-21-5.eu-west-1.compute.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-21-5.eu-west-1.compute.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "093785f02d9f39bc60de1d806d4708a3",
+     "systemUUID": "ec28a6915fd902b5261bfe017febbd51",
+     "bootID": "05da3c2d-d14a-4afc-b54c-b88e296be29d"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-50-118.eu-west-1.compute.internal",
+    "uid": "6cf30d77-3ce2-4134-b4f1-3abdc1a8e059",
+    "creationTimestamp": "2026-11-20T02:10:00Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-0-50-118.eu-west-1.compute.internal",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1b",
+     "failure-domain.beta.kubernetes.io/zone": "eu-west-1b",
+     "eks.amazonaws.com/nodegroup": "ng-apps",
+     "eks.amazonaws.com/capacityType": "ON_DEMAND"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.0.50.118",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1b/i-036a0bd00a691d45c"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.50.118"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-0-50-118.eu-west-1.compute.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-50-118.eu-west-1.compute.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "4775124c59b941026984bf5d00dc3452",
+     "systemUUID": "ec283ff37980f709a7d1068953cdab9b",
+     "bootID": "9abab97e-939a-41c7-8eac-4a2d9cd6f19c"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-83-44.eu-west-1.compute.internal",
+    "uid": "1caba4ee-5eee-46f1-952d-3caaacc670c3",
+    "creationTimestamp": "2026-11-20T02:10:00Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-0-83-44.eu-west-1.compute.internal",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1c",
+     "failure-domain.beta.kubernetes.io/zone": "eu-west-1c",
+     "eks.amazonaws.com/nodegroup": "ng-apps",
+     "eks.amazonaws.com/capacityType": "ON_DEMAND"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.0.83.44",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1c/i-07c11ea023d14470e"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.83.44"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-0-83-44.eu-west-1.compute.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-83-44.eu-west-1.compute.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "e6720fa79bfea8cc9e31e47ce2890cb5",
+     "systemUUID": "ec24b5b5d7452bf42435f1e72a7f5c9d",
+     "bootID": "da439a85-0561-48f6-8589-e17a088a55d6"
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "orders-api",
+    "namespace": "orders",
+    "uid": "5d0e7ba2-34a4-4b27-b498-c21fa603a924",
+    "creationTimestamp": "2024-02-12T10:00:00Z",
+    "labels": {
+     "app": "orders-api"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/revision": "18"
+    },
+    "generation": 44
+   },
+   "spec": {
+    "replicas": 6,
+    "selector": {
+     "matchLabels": {
+      "app": "orders-api"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "orders-api",
+       "app.kubernetes.io/part-of": "orders"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "orders-api",
+        "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+        "ports": [
+         {
+          "name": "http",
+          "containerPort": 8080,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "SPRING_PROFILES_ACTIVE",
+          "value": "prod"
+         },
+         {
+          "name": "JAVA_TOOL_OPTIONS",
+          "value": "-XX:MaxRAMPercentage=75"
+         },
+         {
+          "name": "SPRING_DATASOURCE_URL",
+          "value": "jdbc:postgresql://orders-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/orders"
+         },
+         {
+          "name": "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE",
+          "value": "30"
+         },
+         {
+          "name": "MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS",
+          "value": "always"
+         }
+        ],
+        "envFrom": [
+         {
+          "configMapRef": {
+           "name": "orders-api-config"
+          }
+         },
+         {
+          "secretRef": {
+           "name": "orders-db-credentials"
+          }
+         }
+        ],
+        "resources": {
+         "requests": {
+          "cpu": "1",
+          "memory": "1536Mi"
+         },
+         "limits": {
+          "memory": "1536Mi"
+         }
+        },
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/actuator/health",
+          "port": 8080,
+          "scheme": "HTTP"
+         },
+         "initialDelaySeconds": 60,
+         "periodSeconds": 10,
+         "timeoutSeconds": 2,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/actuator/health",
+          "port": 8080,
+          "scheme": "HTTP"
+         },
+         "initialDelaySeconds": 20,
+         "periodSeconds": 5,
+         "timeoutSeconds": 2,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        }
+       }
+      ],
+      "serviceAccountName": "orders-api"
+     }
+    },
+    "strategy": {
+     "type": "RollingUpdate",
+     "rollingUpdate": {
+      "maxSurge": 1,
+      "maxUnavailable": 0
+     }
+    }
+   },
+   "status": {
+    "observedGeneration": 44,
+    "replicas": 6,
+    "updatedReplicas": 6,
+    "readyReplicas": 3,
+    "availableReplicas": 3,
+    "unavailableReplicas": 3,
+    "conditions": [
+     {
+      "type": "Progressing",
+      "status": "True",
+      "reason": "NewReplicaSetAvailable",
+      "message": "ReplicaSet \"orders-api-6c9d7f8b5d\" has successfully progressed.",
+      "lastUpdateTime": "2026-11-24T09:31:02Z",
+      "lastTransitionTime": "2024-02-12T10:00:00Z"
+     },
+     {
+      "type": "Available",
+      "status": "False",
+      "reason": "MinimumReplicasUnavailable",
+      "message": "Deployment does not have minimum availability.",
+      "lastUpdateTime": "2026-11-26T14:03:01Z",
+      "lastTransitionTime": "2026-11-26T14:03:01Z"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "ReplicaSet",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d",
+    "namespace": "orders",
+    "uid": "52024f3a-9f54-4fbd-8a61-a09c241cdb77",
+    "creationTimestamp": "2026-11-24T09:28:40Z",
+    "labels": {
+     "app": "orders-api",
+     "pod-template-hash": "6c9d7f8b5d"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/revision": "18"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "orders-api",
+      "uid": "5d0e7ba2-34a4-4b27-b498-c21fa603a924",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 6,
+    "selector": {
+     "matchLabels": {
+      "app": "orders-api",
+      "pod-template-hash": "6c9d7f8b5d"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "orders-api",
+       "app.kubernetes.io/part-of": "orders"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "orders-api",
+        "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+        "ports": [
+         {
+          "name": "http",
+          "containerPort": 8080,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "SPRING_PROFILES_ACTIVE",
+          "value": "prod"
+         },
+         {
+          "name": "JAVA_TOOL_OPTIONS",
+          "value": "-XX:MaxRAMPercentage=75"
+         },
+         {
+          "name": "SPRING_DATASOURCE_URL",
+          "value": "jdbc:postgresql://orders-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/orders"
+         },
+         {
+          "name": "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE",
+          "value": "30"
+         },
+         {
+          "name": "MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS",
+          "value": "always"
+         }
+        ],
+        "envFrom": [
+         {
+          "configMapRef": {
+           "name": "orders-api-config"
+          }
+         },
+         {
+          "secretRef": {
+           "name": "orders-db-credentials"
+          }
+         }
+        ],
+        "resources": {
+         "requests": {
+          "cpu": "1",
+          "memory": "1536Mi"
+         },
+         "limits": {
+          "memory": "1536Mi"
+         }
+        },
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/actuator/health",
+          "port": 8080,
+          "scheme": "HTTP"
+         },
+         "initialDelaySeconds": 60,
+         "periodSeconds": 10,
+         "timeoutSeconds": 2,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/actuator/health",
+          "port": 8080,
+          "scheme": "HTTP"
+         },
+         "initialDelaySeconds": 20,
+         "periodSeconds": 5,
+         "timeoutSeconds": 2,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        }
+       }
+      ],
+      "serviceAccountName": "orders-api"
+     }
+    }
+   },
+   "status": {
+    "replicas": 6,
+    "readyReplicas": 3,
+    "availableReplicas": 3
+   }
+  },
+  {
+   "apiVersion": "autoscaling/v2",
+   "kind": "HorizontalPodAutoscaler",
+   "metadata": {
+    "name": "orders-api",
+    "namespace": "orders",
+    "uid": "a571b614-0807-408f-8b52-49f6c5362025",
+    "creationTimestamp": "2024-02-12T10:00:00Z"
+   },
+   "spec": {
+    "scaleTargetRef": {
+     "apiVersion": "apps/v1",
+     "kind": "Deployment",
+     "name": "orders-api"
+    },
+    "minReplicas": 4,
+    "maxReplicas": 10,
+    "metrics": [
+     {
+      "type": "Resource",
+      "resource": {
+       "name": "cpu",
+       "target": {
+        "type": "Utilization",
+        "averageUtilization": 65
+       }
+      }
+     }
+    ]
+   },
+   "status": {
+    "currentReplicas": 6,
+    "desiredReplicas": 6,
+    "lastScaleTime": "2026-11-26T13:40:17Z",
+    "currentMetrics": [
+     {
+      "type": "Resource",
+      "resource": {
+       "name": "cpu",
+       "current": {
+        "averageUtilization": 38,
+        "averageValue": "381m"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "ConfigMap",
+   "metadata": {
+    "name": "orders-api-config",
+    "namespace": "orders",
+    "uid": "fe93c4ad-1316-4f4c-8612-55f525b08fda",
+    "creationTimestamp": "2024-02-12T10:00:00Z",
+    "labels": {
+     "app": "orders-api"
+    },
+    "managedFields": [
+     {
+      "manager": "argocd-controller",
+      "operation": "Update",
+      "apiVersion": "v1",
+      "time": "2026-11-24T09:28:31Z",
+      "fieldsType": "FieldsV1"
+     }
+    ]
+   },
+   "data": {
+    "KAFKA_BOOTSTRAP_SERVERS": "b-1.orders-msk.k3l2m1.c4.kafka.eu-west-1.amazonaws.com:9098",
+    "ORDERS_EXPORT_BATCH_SIZE": "500",
+    "MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE": "health,info,prometheus",
+    "FEATURE_SPLIT_SHIPMENTS": "true"
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Service",
+   "metadata": {
+    "name": "orders-api",
+    "namespace": "orders",
+    "uid": "62e2c253-7da6-404d-917c-c9e4c4159a26",
+    "creationTimestamp": "2024-02-12T10:00:00Z",
+    "labels": {
+     "app": "orders-api"
+    }
+   },
+   "spec": {
+    "type": "ClusterIP",
+    "clusterIP": "172.20.87.200",
+    "selector": {
+     "app": "orders-api"
+    },
+    "ports": [
+     {
+      "name": "http",
+      "port": 80,
+      "targetPort": 8080,
+      "protocol": "TCP"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-qxz9z",
+    "namespace": "orders",
+    "uid": "2118f12c-cf9d-4291-9896-113137669e86",
+    "creationTimestamp": "2026-11-24T09:29:07Z",
+    "labels": {
+     "app": "orders-api",
+     "app.kubernetes.io/part-of": "orders",
+     "pod-template-hash": "6c9d7f8b5d"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "orders-api-6c9d7f8b5d",
+      "uid": "52024f3a-9f54-4fbd-8a61-a09c241cdb77",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "orders-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_PROFILES_ACTIVE",
+        "value": "prod"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=75"
+       },
+       {
+        "name": "SPRING_DATASOURCE_URL",
+        "value": "jdbc:postgresql://orders-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/orders"
+       },
+       {
+        "name": "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE",
+        "value": "30"
+       },
+       {
+        "name": "MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS",
+        "value": "always"
+       }
+      ],
+      "envFrom": [
+       {
+        "configMapRef": {
+         "name": "orders-api-config"
+        }
+       },
+       {
+        "secretRef": {
+         "name": "orders-db-credentials"
+        }
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "1",
+        "memory": "1536Mi"
+       },
+       "limits": {
+        "memory": "1536Mi"
+       }
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 60,
+       "periodSeconds": 10,
+       "timeoutSeconds": 2,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 20,
+       "periodSeconds": 5,
+       "timeoutSeconds": 2,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      }
+     }
+    ],
+    "serviceAccountName": "orders-api",
+    "serviceAccount": "orders-api",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:29:07Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:29:07Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:29:07Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:29:07Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:29:07Z"
+     }
+    ],
+    "hostIP": "10.0.21.5",
+    "startTime": "2026-11-24T09:29:07Z",
+    "containerStatuses": [
+     {
+      "name": "orders-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api@sha256:4be1f0c7a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+      "ready": true,
+      "started": true,
+      "restartCount": 6,
+      "containerID": "containerd://4be1f0c7a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+      "state": {
+       "running": {
+        "startedAt": "2026-11-26T14:16:52Z"
+       }
+      },
+      "lastState": {
+       "terminated": {
+        "exitCode": 143,
+        "reason": "Error",
+        "startedAt": "2026-11-26T14:14:54Z",
+        "finishedAt": "2026-11-26T14:16:51Z",
+        "containerID": "containerd://e37037aba22ec79f91d330066975f10d1b24ad84297fff345f8f187347055ad7"
+       }
+      }
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.21.5"
+     }
+    ],
+    "podIP": "10.0.78.96",
+    "podIPs": [
+     {
+      "ip": "10.0.78.96"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-vq75r",
+    "namespace": "orders",
+    "uid": "351d4e27-c41c-4637-8218-612687a466dd",
+    "creationTimestamp": "2026-11-24T09:29:24Z",
+    "labels": {
+     "app": "orders-api",
+     "app.kubernetes.io/part-of": "orders",
+     "pod-template-hash": "6c9d7f8b5d"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "orders-api-6c9d7f8b5d",
+      "uid": "52024f3a-9f54-4fbd-8a61-a09c241cdb77",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "orders-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_PROFILES_ACTIVE",
+        "value": "prod"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=75"
+       },
+       {
+        "name": "SPRING_DATASOURCE_URL",
+        "value": "jdbc:postgresql://orders-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/orders"
+       },
+       {
+        "name": "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE",
+        "value": "30"
+       },
+       {
+        "name": "MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS",
+        "value": "always"
+       }
+      ],
+      "envFrom": [
+       {
+        "configMapRef": {
+         "name": "orders-api-config"
+        }
+       },
+       {
+        "secretRef": {
+         "name": "orders-db-credentials"
+        }
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "1",
+        "memory": "1536Mi"
+       },
+       "limits": {
+        "memory": "1536Mi"
+       }
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 60,
+       "periodSeconds": 10,
+       "timeoutSeconds": 2,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 20,
+       "periodSeconds": 5,
+       "timeoutSeconds": 2,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      }
+     }
+    ],
+    "serviceAccountName": "orders-api",
+    "serviceAccount": "orders-api",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:29:24Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:29:24Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:29:24Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:29:24Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:29:24Z"
+     }
+    ],
+    "hostIP": "10.0.50.118",
+    "startTime": "2026-11-24T09:29:24Z",
+    "containerStatuses": [
+     {
+      "name": "orders-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api@sha256:4be1f0c7a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+      "ready": true,
+      "started": true,
+      "restartCount": 7,
+      "containerID": "containerd://4be1f0c7a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+      "state": {
+       "running": {
+        "startedAt": "2026-11-26T14:19:40Z"
+       }
+      },
+      "lastState": {
+       "terminated": {
+        "exitCode": 143,
+        "reason": "Error",
+        "startedAt": "2026-11-26T14:17:42Z",
+        "finishedAt": "2026-11-26T14:19:39Z",
+        "containerID": "containerd://e844d2107c517b4b417c819ff1e54c85464c2affa8cd19e263cd9f4db99e1fab"
+       }
+      }
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.50.118"
+     }
+    ],
+    "podIP": "10.0.19.107",
+    "podIPs": [
+     {
+      "ip": "10.0.19.107"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-swd76",
+    "namespace": "orders",
+    "uid": "51fc1210-9b49-4194-854b-1e213da21e93",
+    "creationTimestamp": "2026-11-24T09:30:55Z",
+    "labels": {
+     "app": "orders-api",
+     "app.kubernetes.io/part-of": "orders",
+     "pod-template-hash": "6c9d7f8b5d"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "orders-api-6c9d7f8b5d",
+      "uid": "52024f3a-9f54-4fbd-8a61-a09c241cdb77",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "orders-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_PROFILES_ACTIVE",
+        "value": "prod"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=75"
+       },
+       {
+        "name": "SPRING_DATASOURCE_URL",
+        "value": "jdbc:postgresql://orders-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/orders"
+       },
+       {
+        "name": "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE",
+        "value": "30"
+       },
+       {
+        "name": "MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS",
+        "value": "always"
+       }
+      ],
+      "envFrom": [
+       {
+        "configMapRef": {
+         "name": "orders-api-config"
+        }
+       },
+       {
+        "secretRef": {
+         "name": "orders-db-credentials"
+        }
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "1",
+        "memory": "1536Mi"
+       },
+       "limits": {
+        "memory": "1536Mi"
+       }
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 60,
+       "periodSeconds": 10,
+       "timeoutSeconds": 2,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 20,
+       "periodSeconds": 5,
+       "timeoutSeconds": 2,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      }
+     }
+    ],
+    "serviceAccountName": "orders-api",
+    "serviceAccount": "orders-api",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:30:55Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:30:55Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:30:55Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:30:55Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:30:55Z"
+     }
+    ],
+    "hostIP": "10.0.83.44",
+    "startTime": "2026-11-24T09:30:55Z",
+    "containerStatuses": [
+     {
+      "name": "orders-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api@sha256:4be1f0c7a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+      "ready": true,
+      "started": true,
+      "restartCount": 5,
+      "containerID": "containerd://4be1f0c7a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+      "state": {
+       "running": {
+        "startedAt": "2026-11-26T14:14:08Z"
+       }
+      },
+      "lastState": {
+       "terminated": {
+        "exitCode": 143,
+        "reason": "Error",
+        "startedAt": "2026-11-26T14:12:10Z",
+        "finishedAt": "2026-11-26T14:14:07Z",
+        "containerID": "containerd://7f85708165d0be33bc1ae8c1d4360fdc713f85cffb6b6511016fe37a8b892f09"
+       }
+      }
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.83.44"
+     }
+    ],
+    "podIP": "10.0.93.212",
+    "podIPs": [
+     {
+      "ip": "10.0.93.212"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-4wq28",
+    "namespace": "orders",
+    "uid": "67449351-f63e-4925-b0ee-ceccc4b2064a",
+    "creationTimestamp": "2026-11-24T09:30:33Z",
+    "labels": {
+     "app": "orders-api",
+     "app.kubernetes.io/part-of": "orders",
+     "pod-template-hash": "6c9d7f8b5d"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "orders-api-6c9d7f8b5d",
+      "uid": "52024f3a-9f54-4fbd-8a61-a09c241cdb77",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "orders-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_PROFILES_ACTIVE",
+        "value": "prod"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=75"
+       },
+       {
+        "name": "SPRING_DATASOURCE_URL",
+        "value": "jdbc:postgresql://orders-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/orders"
+       },
+       {
+        "name": "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE",
+        "value": "30"
+       },
+       {
+        "name": "MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS",
+        "value": "always"
+       }
+      ],
+      "envFrom": [
+       {
+        "configMapRef": {
+         "name": "orders-api-config"
+        }
+       },
+       {
+        "secretRef": {
+         "name": "orders-db-credentials"
+        }
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "1",
+        "memory": "1536Mi"
+       },
+       "limits": {
+        "memory": "1536Mi"
+       }
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 60,
+       "periodSeconds": 10,
+       "timeoutSeconds": 2,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 20,
+       "periodSeconds": 5,
+       "timeoutSeconds": 2,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      }
+     }
+    ],
+    "serviceAccountName": "orders-api",
+    "serviceAccount": "orders-api",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:30:33Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:30:33Z"
+     },
+     {
+      "type": "Ready",
+      "status": "False",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:30:33Z",
+      "reason": "ContainersNotReady",
+      "message": "containers with unready status: [orders-api]"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "False",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:30:33Z",
+      "reason": "ContainersNotReady",
+      "message": "containers with unready status: [orders-api]"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-24T09:30:33Z"
+     }
+    ],
+    "hostIP": "10.0.21.5",
+    "startTime": "2026-11-24T09:30:33Z",
+    "containerStatuses": [
+     {
+      "name": "orders-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api@sha256:4be1f0c7a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+      "ready": false,
+      "started": true,
+      "restartCount": 7,
+      "containerID": "containerd://4be1f0c7a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+      "state": {
+       "running": {
+        "startedAt": "2026-11-26T14:21:31Z"
+       }
+      },
+      "lastState": {
+       "terminated": {
+        "exitCode": 143,
+        "reason": "Error",
+        "startedAt": "2026-11-26T14:19:33Z",
+        "finishedAt": "2026-11-26T14:21:30Z",
+        "containerID": "containerd://50db6ac61cbad66127029e10d5784998c1f0e0bbc40048397d1467f1aacc6191"
+       }
+      }
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.21.5"
+     }
+    ],
+    "podIP": "10.0.24.110",
+    "podIPs": [
+     {
+      "ip": "10.0.24.110"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-572pn",
+    "namespace": "orders",
+    "uid": "bb29e937-891e-4bea-baee-4498c85cda3e",
+    "creationTimestamp": "2026-11-26T13:40:24Z",
+    "labels": {
+     "app": "orders-api",
+     "app.kubernetes.io/part-of": "orders",
+     "pod-template-hash": "6c9d7f8b5d"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "orders-api-6c9d7f8b5d",
+      "uid": "52024f3a-9f54-4fbd-8a61-a09c241cdb77",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "orders-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_PROFILES_ACTIVE",
+        "value": "prod"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=75"
+       },
+       {
+        "name": "SPRING_DATASOURCE_URL",
+        "value": "jdbc:postgresql://orders-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/orders"
+       },
+       {
+        "name": "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE",
+        "value": "30"
+       },
+       {
+        "name": "MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS",
+        "value": "always"
+       }
+      ],
+      "envFrom": [
+       {
+        "configMapRef": {
+         "name": "orders-api-config"
+        }
+       },
+       {
+        "secretRef": {
+         "name": "orders-db-credentials"
+        }
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "1",
+        "memory": "1536Mi"
+       },
+       "limits": {
+        "memory": "1536Mi"
+       }
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 60,
+       "periodSeconds": 10,
+       "timeoutSeconds": 2,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 20,
+       "periodSeconds": 5,
+       "timeoutSeconds": 2,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      }
+     }
+    ],
+    "serviceAccountName": "orders-api",
+    "serviceAccount": "orders-api",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-26T13:40:24Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-26T13:40:24Z"
+     },
+     {
+      "type": "Ready",
+      "status": "False",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-26T13:40:24Z",
+      "reason": "ContainersNotReady",
+      "message": "containers with unready status: [orders-api]"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "False",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-26T13:40:24Z",
+      "reason": "ContainersNotReady",
+      "message": "containers with unready status: [orders-api]"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-26T13:40:24Z"
+     }
+    ],
+    "hostIP": "10.0.50.118",
+    "startTime": "2026-11-26T13:40:24Z",
+    "containerStatuses": [
+     {
+      "name": "orders-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api@sha256:4be1f0c7a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+      "ready": false,
+      "started": true,
+      "restartCount": 6,
+      "containerID": "containerd://4be1f0c7a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+      "state": {
+       "running": {
+        "startedAt": "2026-11-26T14:21:47Z"
+       }
+      },
+      "lastState": {
+       "terminated": {
+        "exitCode": 143,
+        "reason": "Error",
+        "startedAt": "2026-11-26T14:19:49Z",
+        "finishedAt": "2026-11-26T14:21:46Z",
+        "containerID": "containerd://ade2162abbb04b64520991b95d70f36d61e40039281d063e24d9c2693fdc17e9"
+       }
+      }
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.50.118"
+     }
+    ],
+    "podIP": "10.0.50.164",
+    "podIPs": [
+     {
+      "ip": "10.0.50.164"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-289qs",
+    "namespace": "orders",
+    "uid": "d3fb7e55-99fa-4985-a3f7-5f5d4f55ff5c",
+    "creationTimestamp": "2026-11-26T13:40:25Z",
+    "labels": {
+     "app": "orders-api",
+     "app.kubernetes.io/part-of": "orders",
+     "pod-template-hash": "6c9d7f8b5d"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "orders-api-6c9d7f8b5d",
+      "uid": "52024f3a-9f54-4fbd-8a61-a09c241cdb77",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "orders-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_PROFILES_ACTIVE",
+        "value": "prod"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=75"
+       },
+       {
+        "name": "SPRING_DATASOURCE_URL",
+        "value": "jdbc:postgresql://orders-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/orders"
+       },
+       {
+        "name": "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE",
+        "value": "30"
+       },
+       {
+        "name": "MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS",
+        "value": "always"
+       }
+      ],
+      "envFrom": [
+       {
+        "configMapRef": {
+         "name": "orders-api-config"
+        }
+       },
+       {
+        "secretRef": {
+         "name": "orders-db-credentials"
+        }
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "1",
+        "memory": "1536Mi"
+       },
+       "limits": {
+        "memory": "1536Mi"
+       }
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 60,
+       "periodSeconds": 10,
+       "timeoutSeconds": 2,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": 8080,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 20,
+       "periodSeconds": 5,
+       "timeoutSeconds": 2,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      }
+     }
+    ],
+    "serviceAccountName": "orders-api",
+    "serviceAccount": "orders-api",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-26T13:40:25Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-26T13:40:25Z"
+     },
+     {
+      "type": "Ready",
+      "status": "False",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-26T13:40:25Z",
+      "reason": "ContainersNotReady",
+      "message": "containers with unready status: [orders-api]"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "False",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-26T13:40:25Z",
+      "reason": "ContainersNotReady",
+      "message": "containers with unready status: [orders-api]"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-26T13:40:25Z"
+     }
+    ],
+    "hostIP": "10.0.83.44",
+    "startTime": "2026-11-26T13:40:25Z",
+    "containerStatuses": [
+     {
+      "name": "orders-api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:5.2.1",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api@sha256:4be1f0c7a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+      "ready": false,
+      "started": false,
+      "restartCount": 7,
+      "containerID": "containerd://4be1f0c7a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9",
+      "state": {
+       "waiting": {
+        "reason": "CrashLoopBackOff",
+        "message": "back-off 2m40s restarting failed container=orders-api pod=orders-api-6c9d7f8b5d-289qs_orders(f37d339f-1334-4bd1-aeb4-9b9e56efa14b)"
+       }
+      },
+      "lastState": {
+       "terminated": {
+        "exitCode": 143,
+        "reason": "Error",
+        "startedAt": "2026-11-26T14:18:00Z",
+        "finishedAt": "2026-11-26T14:19:57Z",
+        "containerID": "containerd://9b678981c26d96c341be16262b18ebcf0b3973f81ce32982a2d6253dd182dc16"
+       }
+      }
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.83.44"
+     }
+    ],
+    "podIP": "10.0.91.162",
+    "podIPs": [
+     {
+      "ip": "10.0.91.162"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-qxz9z.ea57a333de977f71",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:39Z",
+    "uid": "26eff1fd-1e19-4e05-8ab5-c84fe3f0eb92",
+    "resourceVersion": "87119653"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-qxz9z",
+    "apiVersion": "v1",
+    "uid": "2118f12c-cf9d-4291-9896-113137669e86",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:39Z",
+   "lastTimestamp": "2026-11-26T14:17:05Z",
+   "count": 21,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-21-5.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-qxz9z.e3e8e4154476e411",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:05:47Z",
+    "uid": "8173d237-3ca1-4cd7-bfd7-0adf0fc8c665",
+    "resourceVersion": "96910267"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-qxz9z",
+    "apiVersion": "v1",
+    "uid": "2118f12c-cf9d-4291-9896-113137669e86",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: Get \"http://10.0.78.96:8080/actuator/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:05:47Z",
+   "lastTimestamp": "2026-11-26T14:16:45Z",
+   "count": 4,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-21-5.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-qxz9z.f865aee7f4dba990",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:22Z",
+    "uid": "69078a18-8bf9-4e35-bff0-c21557b86c5c",
+    "resourceVersion": "56756764"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-qxz9z",
+    "apiVersion": "v1",
+    "uid": "2118f12c-cf9d-4291-9896-113137669e86",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:22Z",
+   "lastTimestamp": "2026-11-26T14:20:34Z",
+   "count": 109,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-21-5.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-qxz9z.76329832edd467d7",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:53Z",
+    "uid": "462ef0c2-a401-4950-af0f-55d75edf8b24",
+    "resourceVersion": "87389126"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-qxz9z",
+    "apiVersion": "v1",
+    "uid": "2118f12c-cf9d-4291-9896-113137669e86",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Killing",
+   "message": "Container orders-api failed liveness probe, will be restarted",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:53Z",
+   "lastTimestamp": "2026-11-26T14:17:06Z",
+   "count": 6,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-21-5.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-qxz9z.b5c436b73538ee0c",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:06:51Z",
+    "uid": "3f368425-960c-450a-8187-8610a5c2e164",
+    "resourceVersion": "76613881"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-qxz9z",
+    "apiVersion": "v1",
+    "uid": "2118f12c-cf9d-4291-9896-113137669e86",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container orders-api in pod orders-api-6c9d7f8b5d-qxz9z_orders(2118f12c-cf9d-4291-9896-113137669e86)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:06:51Z",
+   "lastTimestamp": "2026-11-26T14:20:41Z",
+   "count": 11,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-21-5.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-vq75r.09585f470ef41fb6",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:46Z",
+    "uid": "428ffe9d-2a38-4265-a495-bfa68c16ff01",
+    "resourceVersion": "67526946"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-vq75r",
+    "apiVersion": "v1",
+    "uid": "351d4e27-c41c-4637-8218-612687a466dd",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:46Z",
+   "lastTimestamp": "2026-11-26T14:16:14Z",
+   "count": 22,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-vq75r.0d4e8fd2c96f9e1c",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:05:38Z",
+    "uid": "09c1ddaf-79a8-4471-91a2-accf6a852c15",
+    "resourceVersion": "39014033"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-vq75r",
+    "apiVersion": "v1",
+    "uid": "351d4e27-c41c-4637-8218-612687a466dd",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: Get \"http://10.0.19.107:8080/actuator/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:05:38Z",
+   "lastTimestamp": "2026-11-26T14:15:30Z",
+   "count": 9,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-vq75r.c0688df9b7d28e33",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:19Z",
+    "uid": "ea9ce944-4060-4eda-a93c-e3d1dee8a479",
+    "resourceVersion": "37348737"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-vq75r",
+    "apiVersion": "v1",
+    "uid": "351d4e27-c41c-4637-8218-612687a466dd",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:19Z",
+   "lastTimestamp": "2026-11-26T14:21:13Z",
+   "count": 123,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-vq75r.be930203d814980b",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:53Z",
+    "uid": "88780f26-f759-4839-bc1c-8d3e84ff8a8f",
+    "resourceVersion": "43204076"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-vq75r",
+    "apiVersion": "v1",
+    "uid": "351d4e27-c41c-4637-8218-612687a466dd",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Killing",
+   "message": "Container orders-api failed liveness probe, will be restarted",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:53Z",
+   "lastTimestamp": "2026-11-26T14:18:33Z",
+   "count": 7,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-vq75r.d39c21896a8f2f82",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:06:10Z",
+    "uid": "b3aa797e-dba1-42e1-8413-5d41b12ebcfe",
+    "resourceVersion": "47528330"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-vq75r",
+    "apiVersion": "v1",
+    "uid": "351d4e27-c41c-4637-8218-612687a466dd",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container orders-api in pod orders-api-6c9d7f8b5d-vq75r_orders(351d4e27-c41c-4637-8218-612687a466dd)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:06:10Z",
+   "lastTimestamp": "2026-11-26T14:20:39Z",
+   "count": 17,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-swd76.6defabe6a43fd3af",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:33Z",
+    "uid": "1c7f11f4-04c8-4ad5-88bd-b94c2c5ab73a",
+    "resourceVersion": "11437628"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-swd76",
+    "apiVersion": "v1",
+    "uid": "51fc1210-9b49-4194-854b-1e213da21e93",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:33Z",
+   "lastTimestamp": "2026-11-26T14:18:04Z",
+   "count": 22,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-83-44.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-swd76.a71036695c188f4a",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:05:16Z",
+    "uid": "90ccefb9-8913-458f-bbe8-3c7200238ff8",
+    "resourceVersion": "65553057"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-swd76",
+    "apiVersion": "v1",
+    "uid": "51fc1210-9b49-4194-854b-1e213da21e93",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: Get \"http://10.0.93.212:8080/actuator/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:05:16Z",
+   "lastTimestamp": "2026-11-26T14:16:28Z",
+   "count": 5,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-83-44.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-swd76.c1a6773a0632bd1f",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:30Z",
+    "uid": "56884534-622a-4f8e-91ec-eca1918ae16d",
+    "resourceVersion": "58096871"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-swd76",
+    "apiVersion": "v1",
+    "uid": "51fc1210-9b49-4194-854b-1e213da21e93",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:30Z",
+   "lastTimestamp": "2026-11-26T14:21:30Z",
+   "count": 121,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-83-44.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-swd76.ff0fd565b7d4b8b3",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:54Z",
+    "uid": "6f72445d-4f17-447e-9591-ff0944ef040a",
+    "resourceVersion": "62286091"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-swd76",
+    "apiVersion": "v1",
+    "uid": "51fc1210-9b49-4194-854b-1e213da21e93",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Killing",
+   "message": "Container orders-api failed liveness probe, will be restarted",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:54Z",
+   "lastTimestamp": "2026-11-26T14:18:41Z",
+   "count": 5,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-83-44.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-swd76.8a63b96aefc69107",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:06:25Z",
+    "uid": "63cc5789-36dc-4f3e-8d72-0a84e6827e8a",
+    "resourceVersion": "81549643"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-swd76",
+    "apiVersion": "v1",
+    "uid": "51fc1210-9b49-4194-854b-1e213da21e93",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container orders-api in pod orders-api-6c9d7f8b5d-swd76_orders(51fc1210-9b49-4194-854b-1e213da21e93)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:06:25Z",
+   "lastTimestamp": "2026-11-26T14:20:11Z",
+   "count": 11,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-83-44.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-4wq28.7b75613cf3cc486f",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:34Z",
+    "uid": "9c722cdc-9c43-43c5-947b-2cfb3d794be4",
+    "resourceVersion": "34716201"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-4wq28",
+    "apiVersion": "v1",
+    "uid": "67449351-f63e-4925-b0ee-ceccc4b2064a",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:34Z",
+   "lastTimestamp": "2026-11-26T14:15:30Z",
+   "count": 20,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-21-5.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-4wq28.f37fe0d33fc2af32",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:05:56Z",
+    "uid": "65abf606-635d-4d8d-b310-3de5529f8464",
+    "resourceVersion": "19028048"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-4wq28",
+    "apiVersion": "v1",
+    "uid": "67449351-f63e-4925-b0ee-ceccc4b2064a",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: Get \"http://10.0.24.110:8080/actuator/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:05:56Z",
+   "lastTimestamp": "2026-11-26T14:12:37Z",
+   "count": 9,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-21-5.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-4wq28.8363b7e62380dbda",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:26Z",
+    "uid": "009d431b-23af-47ce-9278-1d86bfdfe1f7",
+    "resourceVersion": "47789511"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-4wq28",
+    "apiVersion": "v1",
+    "uid": "67449351-f63e-4925-b0ee-ceccc4b2064a",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:26Z",
+   "lastTimestamp": "2026-11-26T14:20:28Z",
+   "count": 112,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-21-5.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-4wq28.33aabe1f63a33e06",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:52Z",
+    "uid": "4a4be12a-63f8-40f6-a500-8ab7f5bb92b3",
+    "resourceVersion": "96655183"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-4wq28",
+    "apiVersion": "v1",
+    "uid": "67449351-f63e-4925-b0ee-ceccc4b2064a",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Killing",
+   "message": "Container orders-api failed liveness probe, will be restarted",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:52Z",
+   "lastTimestamp": "2026-11-26T14:18:26Z",
+   "count": 7,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-21-5.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-4wq28.3b56727f243dc584",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:06:48Z",
+    "uid": "48395935-7af0-424d-ae4a-cbc0ed8bd3ba",
+    "resourceVersion": "28960093"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-4wq28",
+    "apiVersion": "v1",
+    "uid": "67449351-f63e-4925-b0ee-ceccc4b2064a",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container orders-api in pod orders-api-6c9d7f8b5d-4wq28_orders(67449351-f63e-4925-b0ee-ceccc4b2064a)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:06:48Z",
+   "lastTimestamp": "2026-11-26T14:20:01Z",
+   "count": 24,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-21-5.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-572pn.5c705dccc436b5ef",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:37Z",
+    "uid": "a9f3cb88-b681-4fde-9d43-bac861825b07",
+    "resourceVersion": "44996253"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-572pn",
+    "apiVersion": "v1",
+    "uid": "bb29e937-891e-4bea-baee-4498c85cda3e",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:37Z",
+   "lastTimestamp": "2026-11-26T14:17:09Z",
+   "count": 17,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-572pn.c22d929e1a1c6605",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:05:04Z",
+    "uid": "167d37b6-4554-423c-b237-f5cf09cf576d",
+    "resourceVersion": "11726828"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-572pn",
+    "apiVersion": "v1",
+    "uid": "bb29e937-891e-4bea-baee-4498c85cda3e",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: Get \"http://10.0.50.164:8080/actuator/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:05:04Z",
+   "lastTimestamp": "2026-11-26T14:15:03Z",
+   "count": 5,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-572pn.79e332775f912ebe",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:22Z",
+    "uid": "cec52b75-113e-487b-bb14-4964d872fd02",
+    "resourceVersion": "31632907"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-572pn",
+    "apiVersion": "v1",
+    "uid": "bb29e937-891e-4bea-baee-4498c85cda3e",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:22Z",
+   "lastTimestamp": "2026-11-26T14:21:27Z",
+   "count": 61,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-572pn.26e08da26b56056b",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:52Z",
+    "uid": "875cb677-c9f2-423e-8e5b-bac2dffa5d66",
+    "resourceVersion": "66942306"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-572pn",
+    "apiVersion": "v1",
+    "uid": "bb29e937-891e-4bea-baee-4498c85cda3e",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Killing",
+   "message": "Container orders-api failed liveness probe, will be restarted",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:52Z",
+   "lastTimestamp": "2026-11-26T14:15:56Z",
+   "count": 6,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-572pn.fa55694a180d5f06",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:06:37Z",
+    "uid": "62ac0db7-e01b-4807-9116-365bde1c4f44",
+    "resourceVersion": "52791050"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-572pn",
+    "apiVersion": "v1",
+    "uid": "bb29e937-891e-4bea-baee-4498c85cda3e",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container orders-api in pod orders-api-6c9d7f8b5d-572pn_orders(bb29e937-891e-4bea-baee-4498c85cda3e)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:06:37Z",
+   "lastTimestamp": "2026-11-26T14:21:32Z",
+   "count": 11,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-289qs.3496e95dd63455f8",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:45Z",
+    "uid": "0ad2949c-7f2e-4dfa-a1c7-3ec581b4516f",
+    "resourceVersion": "30285264"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-289qs",
+    "apiVersion": "v1",
+    "uid": "d3fb7e55-99fa-4985-a3f7-5f5d4f55ff5c",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:45Z",
+   "lastTimestamp": "2026-11-26T14:17:22Z",
+   "count": 19,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-83-44.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-289qs.d2275770f8696707",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:05:30Z",
+    "uid": "0577b2eb-38dc-454e-8ee0-b82b62e14184",
+    "resourceVersion": "62723626"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-289qs",
+    "apiVersion": "v1",
+    "uid": "d3fb7e55-99fa-4985-a3f7-5f5d4f55ff5c",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: Get \"http://10.0.91.162:8080/actuator/health\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:05:30Z",
+   "lastTimestamp": "2026-11-26T14:15:23Z",
+   "count": 7,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-83-44.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-289qs.65c70b3523266e0f",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:30Z",
+    "uid": "e881bbfa-e1a3-4124-a544-6c0f6644903b",
+    "resourceVersion": "95318698"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-289qs",
+    "apiVersion": "v1",
+    "uid": "d3fb7e55-99fa-4985-a3f7-5f5d4f55ff5c",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:30Z",
+   "lastTimestamp": "2026-11-26T14:21:20Z",
+   "count": 131,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-83-44.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-289qs.cf3eff28f3856aa1",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:02:55Z",
+    "uid": "ebb2024f-3714-4265-ac16-22dde4a73313",
+    "resourceVersion": "91983350"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-289qs",
+    "apiVersion": "v1",
+    "uid": "d3fb7e55-99fa-4985-a3f7-5f5d4f55ff5c",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "Killing",
+   "message": "Container orders-api failed liveness probe, will be restarted",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:02:55Z",
+   "lastTimestamp": "2026-11-26T14:15:24Z",
+   "count": 7,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-83-44.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api-6c9d7f8b5d-289qs.b31bae00c140fc5f",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T14:06:22Z",
+    "uid": "4e0afb9b-92d6-439b-9bad-5def11bcbb7b",
+    "resourceVersion": "88070812"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "orders",
+    "name": "orders-api-6c9d7f8b5d-289qs",
+    "apiVersion": "v1",
+    "uid": "d3fb7e55-99fa-4985-a3f7-5f5d4f55ff5c",
+    "fieldPath": "spec.containers{orders-api}"
+   },
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container orders-api in pod orders-api-6c9d7f8b5d-289qs_orders(d3fb7e55-99fa-4985-a3f7-5f5d4f55ff5c)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-26T14:06:22Z",
+   "lastTimestamp": "2026-11-26T14:20:02Z",
+   "count": 24,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-83-44.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "orders-api.80390303d81602cd",
+    "namespace": "orders",
+    "creationTimestamp": "2026-11-26T13:40:17Z",
+    "uid": "448decdf-dfda-4058-831f-5900159850af",
+    "resourceVersion": "83519765"
+   },
+   "involvedObject": {
+    "kind": "HorizontalPodAutoscaler",
+    "namespace": "orders",
+    "name": "orders-api",
+    "apiVersion": "autoscaling/v2"
+   },
+   "reason": "SuccessfulRescale",
+   "message": "New size: 6; reason: cpu resource utilization (percentage of request) above target",
+   "source": {
+    "component": "horizontal-pod-autoscaler"
+   },
+   "firstTimestamp": "2026-11-26T13:40:17Z",
+   "lastTimestamp": "2026-11-26T13:40:17Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "horizontal-pod-autoscaler",
+   "reportingInstance": ""
+  }
+ ]
+}

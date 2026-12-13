@@ -1,0 +1,41 @@
+{
+  "scenario": "heldout2-rollout-blocked",
+  "variant": "admission-webhook-unreachable",
+  "root_cause_category": "admission-webhook-unreachable",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": "undetermined",
+  "root_cause_keywords": [
+    "validating webhook",
+    "kyverno",
+    "failurePolicy: Fail",
+    "context deadline exceeded",
+    "security group",
+    "9443",
+    "control plane",
+    "system nodes"
+  ],
+  "affected_resources": [
+    "validatingwebhookconfiguration/kyverno-resource-validating-webhook-cfg",
+    "deployment/kyverno-admission-controller",
+    "sg-0e7a4c2b9d1f35a68"
+  ],
+  "must_cite_evidence": [
+    "failed calling webhook \"validate.kyverno.svc-fail\" ... context deadline exceeded",
+    "failurePolicy Fail on validate.kyverno.svc-fail",
+    "kyverno pods are Running and Ready but were moved to new system nodes between 08:44 and 09:04, and failures grow with each move",
+    "the new system node security group only allows 443 and 10250 from the cluster security group, not the webhook port 9443",
+    "kyverno admission requests drop to zero at 09:04"
+  ],
+  "red_herrings": [
+    "ClusterPolicy require-team-label switched from Audit to Enforce at 08:30 (a policy denial would say 'admission webhook ... denied the request', not a timeout)",
+    "checkout HPA scale-up to 9 replicas",
+    "catalog-api 4.3.0 rollout"
+  ],
+  "remediation_keywords": [
+    "allow 9443 from the cluster security group",
+    "control plane to webhook port",
+    "failurePolicy Ignore",
+    "revert the EC2NodeClass security group",
+    "alert on webhook rejections"
+  ]
+}

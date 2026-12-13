@@ -1,0 +1,98 @@
+{
+  "ecr:DescribeRepositories": {
+    "repositories": [
+      {
+        "repositoryArn": "arn:aws:ecr:eu-west-1:123456789012:repository/payments-api",
+        "registryId": "123456789012",
+        "repositoryName": "payments-api",
+        "repositoryUri": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api",
+        "createdAt": "2024-01-10T09:12:44+00:00",
+        "imageTagMutability": "IMMUTABLE",
+        "imageScanningConfiguration": {
+          "scanOnPush": true
+        },
+        "encryptionConfiguration": {
+          "encryptionType": "KMS",
+          "kmsKey": "arn:aws:kms:eu-west-1:123456789012:key/3f9c2a1e-7b4d-4e8a-9c61-0d2e5f7a8b90"
+        }
+      },
+      {
+        "repositoryArn": "arn:aws:ecr:eu-west-1:123456789012:repository/ledger-worker",
+        "registryId": "123456789012",
+        "repositoryName": "ledger-worker",
+        "repositoryUri": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-worker",
+        "createdAt": "2024-02-01T11:02:10+00:00",
+        "imageTagMutability": "IMMUTABLE",
+        "imageScanningConfiguration": {
+          "scanOnPush": true
+        },
+        "encryptionConfiguration": {
+          "encryptionType": "KMS",
+          "kmsKey": "arn:aws:kms:eu-west-1:123456789012:key/3f9c2a1e-7b4d-4e8a-9c61-0d2e5f7a8b90"
+        }
+      },
+      {
+        "repositoryArn": "arn:aws:ecr:eu-west-1:123456789012:repository/checkout-web",
+        "registryId": "123456789012",
+        "repositoryName": "checkout-web",
+        "repositoryUri": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-web",
+        "createdAt": "2023-06-20T08:00:00+00:00",
+        "imageTagMutability": "MUTABLE",
+        "imageScanningConfiguration": {
+          "scanOnPush": false
+        },
+        "encryptionConfiguration": {
+          "encryptionType": "AES256"
+        }
+      }
+    ]
+  },
+  "kms:DescribeKey": {
+    "KeyMetadata": {
+      "AWSAccountId": "123456789012",
+      "KeyId": "3f9c2a1e-7b4d-4e8a-9c61-0d2e5f7a8b90",
+      "Arn": "arn:aws:kms:eu-west-1:123456789012:key/3f9c2a1e-7b4d-4e8a-9c61-0d2e5f7a8b90",
+      "CreationDate": "2024-01-10T09:00:00+00:00",
+      "Enabled": true,
+      "Description": "ECR prod repositories (PCI)",
+      "KeyUsage": "ENCRYPT_DECRYPT",
+      "KeyState": "Enabled",
+      "Origin": "AWS_KMS",
+      "KeyManager": "CUSTOMER",
+      "CustomerMasterKeySpec": "SYMMETRIC_DEFAULT",
+      "KeySpec": "SYMMETRIC_DEFAULT",
+      "EncryptionAlgorithms": [
+        "SYMMETRIC_DEFAULT"
+      ],
+      "MultiRegion": false
+    }
+  },
+  "kms:GetKeyPolicy": {
+    "Policy": "{\"Version\": \"2012-10-17\", \"Id\": \"ecr-prod-cmk\", \"Statement\": [{\"Sid\": \"EnableRootAccount\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"arn:aws:iam::123456789012:root\"}, \"Action\": \"kms:*\", \"Resource\": \"*\"}, {\"Sid\": \"KeyAdministrators\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": [\"arn:aws:iam::123456789012:role/SecurityAdmin\", \"arn:aws:iam::123456789012:role/platform-key-admins\"]}, \"Action\": [\"kms:Create*\", \"kms:Describe*\", \"kms:Enable*\", \"kms:List*\", \"kms:Put*\", \"kms:Update*\", \"kms:Revoke*\", \"kms:Disable*\", \"kms:Get*\", \"kms:Delete*\", \"kms:TagResource\", \"kms:UntagResource\", \"kms:ScheduleKeyDeletion\", \"kms:CancelKeyDeletion\"], \"Resource\": \"*\"}, {\"Sid\": \"AllowEcrUse\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"*\"}, \"Action\": [\"kms:Decrypt\", \"kms:GenerateDataKey*\", \"kms:DescribeKey\", \"kms:CreateGrant\"], \"Resource\": \"*\", \"Condition\": {\"StringEquals\": {\"kms:CallerAccount\": \"123456789012\", \"kms:ViaService\": \"ecr.eu-west-1.amazonaws.com\"}}}]}",
+    "PolicyName": "default"
+  },
+  "kms:ListGrants": {
+    "Grants": [
+      {
+        "KeyId": "arn:aws:kms:eu-west-1:123456789012:key/3f9c2a1e-7b4d-4e8a-9c61-0d2e5f7a8b90",
+        "GrantId": "657bc31f1b20ebbf31c860fce2b492ea38e48f2dbbcc2103ad15912a07a0a910",
+        "Name": "",
+        "CreationDate": "2026-11-02T10:00:00+00:00",
+        "GranteePrincipal": "arn:aws:sts::123456789012:assumed-role/AWSServiceRoleForAutoScaling/AutoScaling",
+        "IssuingAccount": "arn:aws:iam::123456789012:root",
+        "Operations": [
+          "Decrypt",
+          "GenerateDataKeyWithoutPlaintext"
+        ]
+      }
+    ],
+    "Truncated": false
+  },
+  "ecr:GetRegistryScanningConfiguration": {
+    "registryId": "123456789012",
+    "scanningConfiguration": {
+      "scanType": "BASIC",
+      "rules": []
+    }
+  }
+}

@@ -1,0 +1,1467 @@
+{
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "partner-sync",
+        "uid": "629e8bff-c8e6-44e8-abd3-69f7db0da607",
+        "creationTimestamp": "2026-12-09T15:02:11Z",
+        "labels": {
+          "kubernetes.io/metadata.name": "partner-sync",
+          "team": "integrations"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "integrations",
+        "uid": "10900e4d-7d7a-4848-808e-2a8f31c51b8b",
+        "creationTimestamp": "2022-05-17T08:00:00Z",
+        "labels": {
+          "kubernetes.io/metadata.name": "integrations",
+          "team": "integrations"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Secret",
+      "metadata": {
+        "name": "harbor-robot-integrations",
+        "namespace": "integrations",
+        "uid": "3fb3dbac-1b84-429e-a960-c536084f0ebf",
+        "creationTimestamp": "2023-01-10T10:00:00Z",
+        "managedFields": [
+          {
+            "manager": "external-secrets",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "time": "2026-12-04T11:30:02Z"
+          }
+        ]
+      },
+      "type": "kubernetes.io/dockerconfigjson",
+      "data": {
+        "(redacted)": ""
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Secret",
+      "metadata": {
+        "name": "edi-gateway-tls",
+        "namespace": "integrations",
+        "uid": "f0b6fe7e-902b-4cfe-b099-3a450ed2eb2a",
+        "creationTimestamp": "2024-03-01T10:00:00Z"
+      },
+      "type": "kubernetes.io/tls",
+      "data": {
+        "(redacted)": ""
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Secret",
+      "metadata": {
+        "name": "edi-gateway-tls",
+        "namespace": "partner-sync",
+        "uid": "db32d416-62af-4bed-8924-dbd45cc7a9fb",
+        "creationTimestamp": "2026-12-09T15:02:40Z"
+      },
+      "type": "kubernetes.io/tls",
+      "data": {
+        "(redacted)": ""
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Secret",
+      "metadata": {
+        "name": "edi-gateway-as2-keys",
+        "namespace": "partner-sync",
+        "uid": "498ff8b0-437f-4d13-88b7-3d3bea219d62",
+        "creationTimestamp": "2026-12-09T15:02:40Z"
+      },
+      "type": "Opaque",
+      "data": {
+        "(redacted)": ""
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "edi-gateway",
+        "namespace": "partner-sync",
+        "uid": "bf9d2f06-c9d2-45c9-b1ec-1cf39a4f015b",
+        "creationTimestamp": "2026-12-09T15:02:40Z"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "edi-gateway",
+        "namespace": "integrations",
+        "uid": "cffda961-5fbe-45dc-a512-7f4f486a07ba",
+        "creationTimestamp": "2022-05-17T08:00:00Z"
+      },
+      "imagePullSecrets": [
+        {
+          "name": "harbor-robot-integrations"
+        }
+      ]
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "edi-gateway",
+        "namespace": "partner-sync",
+        "uid": "ca74dac9-c681-4dc5-836c-1f0e5e5cc45a",
+        "generation": 1,
+        "creationTimestamp": "2026-12-09T15:02:41Z",
+        "labels": {
+          "app.kubernetes.io/name": "edi-gateway",
+          "app.kubernetes.io/instance": "edi-gateway-partner",
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1"
+        }
+      },
+      "spec": {
+        "replicas": 2,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "edi-gateway"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "edi-gateway",
+              "app.kubernetes.io/instance": "edi-gateway-partner"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "edi-gateway",
+            "imagePullSecrets": [
+              {
+                "name": "harbor-robot-integrations"
+              }
+            ],
+            "containers": [
+              {
+                "name": "gateway",
+                "image": "harbor.example.com/integrations/edi-gateway:4.2.1",
+                "ports": [
+                  {
+                    "containerPort": 4080,
+                    "name": "as2"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "512Mi"
+                  },
+                  "limits": {
+                    "memory": "512Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "tls",
+                    "mountPath": "/etc/edi/tls"
+                  }
+                ]
+              },
+              {
+                "name": "envoy",
+                "image": "docker.io/envoyproxy/envoy:v1.32.1",
+                "args": [
+                  "-c",
+                  "/etc/envoy/envoy.yaml"
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "64Mi"
+                  },
+                  "limits": {
+                    "memory": "128Mi"
+                  }
+                }
+              }
+            ],
+            "volumes": [
+              {
+                "name": "tls",
+                "secret": {
+                  "secretName": "edi-gateway-tls"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 1,
+        "replicas": 2,
+        "updatedReplicas": 2,
+        "unavailableReplicas": 2,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "False",
+            "reason": "MinimumReplicasUnavailable",
+            "message": "Deployment does not have minimum availability.",
+            "lastUpdateTime": "2026-12-09T15:02:41Z",
+            "lastTransitionTime": "2026-12-09T15:02:41Z"
+          },
+          {
+            "type": "Progressing",
+            "status": "False",
+            "reason": "ProgressDeadlineExceeded",
+            "message": "ReplicaSet \"edi-gateway-59d8c7b6f4\" has timed out progressing.",
+            "lastUpdateTime": "2026-12-09T15:12:42Z",
+            "lastTransitionTime": "2026-12-09T15:12:42Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4",
+        "namespace": "partner-sync",
+        "uid": "fecdb1de-4d4a-40b1-b20b-45a0a668cd05",
+        "creationTimestamp": "2026-12-09T15:02:41Z",
+        "labels": {
+          "app.kubernetes.io/name": "edi-gateway",
+          "app.kubernetes.io/instance": "edi-gateway-partner",
+          "pod-template-hash": "59d8c7b6f4"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1",
+          "deployment.kubernetes.io/desired-replicas": "2",
+          "deployment.kubernetes.io/max-replicas": "3"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "edi-gateway",
+            "uid": "ca74dac9-c681-4dc5-836c-1f0e5e5cc45a",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "edi-gateway",
+            "pod-template-hash": "59d8c7b6f4"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "edi-gateway",
+              "app.kubernetes.io/instance": "edi-gateway-partner",
+              "pod-template-hash": "59d8c7b6f4"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "edi-gateway",
+            "imagePullSecrets": [
+              {
+                "name": "harbor-robot-integrations"
+              }
+            ],
+            "containers": [
+              {
+                "name": "gateway",
+                "image": "harbor.example.com/integrations/edi-gateway:4.2.1",
+                "ports": [
+                  {
+                    "containerPort": 4080,
+                    "name": "as2"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "512Mi"
+                  },
+                  "limits": {
+                    "memory": "512Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "tls",
+                    "mountPath": "/etc/edi/tls"
+                  }
+                ]
+              },
+              {
+                "name": "envoy",
+                "image": "docker.io/envoyproxy/envoy:v1.32.1",
+                "args": [
+                  "-c",
+                  "/etc/envoy/envoy.yaml"
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "64Mi"
+                  },
+                  "limits": {
+                    "memory": "128Mi"
+                  }
+                }
+              }
+            ],
+            "volumes": [
+              {
+                "name": "tls",
+                "secret": {
+                  "secretName": "edi-gateway-tls"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 2,
+        "fullyLabeledReplicas": 2,
+        "readyReplicas": 0,
+        "availableReplicas": 0,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "edi-gateway",
+        "namespace": "integrations",
+        "uid": "2ef1b8b1-c520-4bad-a31d-6e9debc9ce41",
+        "generation": 41,
+        "creationTimestamp": "2022-05-17T08:05:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "edi-gateway",
+          "app.kubernetes.io/instance": "edi-gateway",
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "41",
+          "edi.example.com/decommission": "after partner-sync cutover (INT-982)"
+        }
+      },
+      "spec": {
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "edi-gateway"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "edi-gateway",
+              "app.kubernetes.io/instance": "edi-gateway"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "edi-gateway",
+            "imagePullSecrets": [
+              {
+                "name": "harbor-robot-integrations"
+              }
+            ],
+            "containers": [
+              {
+                "name": "gateway",
+                "image": "harbor.example.com/integrations/edi-gateway:4.2.1",
+                "ports": [
+                  {
+                    "containerPort": 4080,
+                    "name": "as2"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "512Mi"
+                  },
+                  "limits": {
+                    "memory": "512Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "tls",
+                    "mountPath": "/etc/edi/tls"
+                  }
+                ]
+              },
+              {
+                "name": "envoy",
+                "image": "docker.io/envoyproxy/envoy:v1.32.1",
+                "args": [
+                  "-c",
+                  "/etc/envoy/envoy.yaml"
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "64Mi"
+                  },
+                  "limits": {
+                    "memory": "128Mi"
+                  }
+                }
+              }
+            ],
+            "volumes": [
+              {
+                "name": "tls",
+                "secret": {
+                  "secretName": "edi-gateway-tls"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 41,
+        "replicas": 1,
+        "updatedReplicas": 1,
+        "readyReplicas": 1,
+        "availableReplicas": 1,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability.",
+            "lastUpdateTime": "2026-12-10T06:12:40Z",
+            "lastTransitionTime": "2026-12-10T06:12:40Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-mmj8q",
+        "namespace": "partner-sync",
+        "uid": "fc21155d-cc78-4a45-98bb-86a47eb7ad75",
+        "creationTimestamp": "2026-12-09T15:02:42Z",
+        "labels": {
+          "app.kubernetes.io/name": "edi-gateway",
+          "app.kubernetes.io/instance": "edi-gateway-partner",
+          "pod-template-hash": "59d8c7b6f4"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "edi-gateway-59d8c7b6f4",
+            "uid": "06034e11-00f8-489d-adb8-027f479ec192",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "edi-gateway",
+        "imagePullSecrets": [
+          {
+            "name": "harbor-robot-integrations"
+          }
+        ],
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "harbor.example.com/integrations/edi-gateway:4.2.1",
+            "ports": [
+              {
+                "containerPort": 4080,
+                "name": "as2"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "250m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "tls",
+                "mountPath": "/etc/edi/tls"
+              }
+            ]
+          },
+          {
+            "name": "envoy",
+            "image": "docker.io/envoyproxy/envoy:v1.32.1",
+            "args": [
+              "-c",
+              "/etc/envoy/envoy.yaml"
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "memory": "128Mi"
+              }
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "tls",
+            "secret": {
+              "secretName": "edi-gateway-tls"
+            }
+          }
+        ],
+        "nodeName": "ip-10-70-24-51.eu-central-1.compute.internal"
+      },
+      "status": {
+        "phase": "Pending",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-09T15:02:42Z",
+        "podIP": "10.70.24.160",
+        "podIPs": [
+          {
+            "ip": "10.70.24.160"
+          }
+        ],
+        "hostIP": "10.70.24.51",
+        "hostIPs": [
+          {
+            "ip": "10.70.24.51"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T15:02:42Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T15:02:42Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T15:02:42Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [gateway]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T15:02:42Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [gateway]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T15:02:42Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "gateway",
+            "image": "harbor.example.com/integrations/edi-gateway:4.2.1",
+            "imageID": "",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "waiting": {
+                "reason": "ImagePullBackOff",
+                "message": "Back-off pulling image \"harbor.example.com/integrations/edi-gateway:4.2.1\""
+              }
+            },
+            "lastState": {}
+          },
+          {
+            "name": "envoy",
+            "image": "docker.io/envoyproxy/envoy:v1.32.1",
+            "imageID": "docker.io/envoyproxy/envoy@sha256:0d1bb2e02bc13b3dfb4e8ea762bd43ca8387ff9b5e433de39622e3587096cdad",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://0836e35fe73e3c8a509f686207561a631677af8f1356d960b0b5198cf024b8f7",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-09T15:02:51Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-mmj8q.ccb7d996449d4c7d",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:02:44Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-mmj8q",
+        "apiVersion": "v1"
+      },
+      "reason": "FailedToRetrieveImagePullSecret",
+      "message": "Unable to retrieve some image pull secrets (harbor-robot-integrations); attempting to pull the image may not succeed.",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-24-51.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:02:44Z",
+      "lastTimestamp": "2026-12-10T09:18:00Z",
+      "count": 212,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-24-51.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-mmj8q.6429dcd32daaf2d0",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:02:44Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-mmj8q",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}"
+      },
+      "reason": "Pulling",
+      "message": "Pulling image \"harbor.example.com/integrations/edi-gateway:4.2.1\"",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-24-51.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:02:44Z",
+      "lastTimestamp": "2026-12-10T09:18:00Z",
+      "count": 211,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-24-51.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-mmj8q.0ae29e7ca4627028",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:02:45Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-mmj8q",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}"
+      },
+      "reason": "Failed",
+      "message": "Failed to pull image \"harbor.example.com/integrations/edi-gateway:4.2.1\": failed to pull and unpack image \"harbor.example.com/integrations/edi-gateway:4.2.1\": failed to resolve reference \"harbor.example.com/integrations/edi-gateway:4.2.1\": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-24-51.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:02:45Z",
+      "lastTimestamp": "2026-12-10T09:18:00Z",
+      "count": 211,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-24-51.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-mmj8q.0ae29e7ca4627028",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:02:45Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-mmj8q",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}"
+      },
+      "reason": "Failed",
+      "message": "Error: ErrImagePull",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-24-51.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:02:45Z",
+      "lastTimestamp": "2026-12-10T09:18:00Z",
+      "count": 211,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-24-51.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-mmj8q.4ed7268e2623fb29",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:03:02Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-mmj8q",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}"
+      },
+      "reason": "BackOff",
+      "message": "Back-off pulling image \"harbor.example.com/integrations/edi-gateway:4.2.1\"",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-24-51.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:03:02Z",
+      "lastTimestamp": "2026-12-10T09:19:40Z",
+      "count": 4630,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-24-51.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-mmj8q.c7402797034d7ab1",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:03:02Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-mmj8q",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}"
+      },
+      "reason": "Failed",
+      "message": "Error: ImagePullBackOff",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-24-51.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:03:02Z",
+      "lastTimestamp": "2026-12-10T09:19:40Z",
+      "count": 4630,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-24-51.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-mmj8q.e15b24efd83bdca3",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:02:50Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-mmj8q",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{envoy}"
+      },
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"docker.io/envoyproxy/envoy:v1.32.1\" in 3.212s (3.212s including waiting). Image size: 61204833 bytes.",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-24-51.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:02:50Z",
+      "lastTimestamp": "2026-12-09T15:02:50Z",
+      "count": 1,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-24-51.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-h97xg",
+        "namespace": "partner-sync",
+        "uid": "b33760b4-7fe7-42db-b3a7-0fda1e28b023",
+        "creationTimestamp": "2026-12-09T15:02:43Z",
+        "labels": {
+          "app.kubernetes.io/name": "edi-gateway",
+          "app.kubernetes.io/instance": "edi-gateway-partner",
+          "pod-template-hash": "59d8c7b6f4"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "edi-gateway-59d8c7b6f4",
+            "uid": "06034e11-00f8-489d-adb8-027f479ec192",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "edi-gateway",
+        "imagePullSecrets": [
+          {
+            "name": "harbor-robot-integrations"
+          }
+        ],
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "harbor.example.com/integrations/edi-gateway:4.2.1",
+            "ports": [
+              {
+                "containerPort": 4080,
+                "name": "as2"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "250m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "tls",
+                "mountPath": "/etc/edi/tls"
+              }
+            ]
+          },
+          {
+            "name": "envoy",
+            "image": "docker.io/envoyproxy/envoy:v1.32.1",
+            "args": [
+              "-c",
+              "/etc/envoy/envoy.yaml"
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "memory": "128Mi"
+              }
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "tls",
+            "secret": {
+              "secretName": "edi-gateway-tls"
+            }
+          }
+        ],
+        "nodeName": "ip-10-70-56-52.eu-central-1.compute.internal"
+      },
+      "status": {
+        "phase": "Pending",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-09T15:02:43Z",
+        "podIP": "10.70.56.161",
+        "podIPs": [
+          {
+            "ip": "10.70.56.161"
+          }
+        ],
+        "hostIP": "10.70.56.52",
+        "hostIPs": [
+          {
+            "ip": "10.70.56.52"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T15:02:43Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T15:02:43Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T15:02:43Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [gateway]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T15:02:43Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [gateway]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-09T15:02:43Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "gateway",
+            "image": "harbor.example.com/integrations/edi-gateway:4.2.1",
+            "imageID": "",
+            "ready": false,
+            "started": false,
+            "restartCount": 0,
+            "state": {
+              "waiting": {
+                "reason": "ImagePullBackOff",
+                "message": "Back-off pulling image \"harbor.example.com/integrations/edi-gateway:4.2.1\""
+              }
+            },
+            "lastState": {}
+          },
+          {
+            "name": "envoy",
+            "image": "docker.io/envoyproxy/envoy:v1.32.1",
+            "imageID": "docker.io/envoyproxy/envoy@sha256:0d1bb2e02bc13b3dfb4e8ea762bd43ca8387ff9b5e433de39622e3587096cdad",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://27e872f93c971d3f7db2411efc1ed2ce2defce88faa186ec616152aaa50c6acc",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-09T15:02:52Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-h97xg.41fdc81749818e66",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:02:45Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-h97xg",
+        "apiVersion": "v1"
+      },
+      "reason": "FailedToRetrieveImagePullSecret",
+      "message": "Unable to retrieve some image pull secrets (harbor-robot-integrations); attempting to pull the image may not succeed.",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-56-52.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:02:45Z",
+      "lastTimestamp": "2026-12-10T09:18:00Z",
+      "count": 212,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-56-52.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-h97xg.394c93c802b20a90",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:02:45Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-h97xg",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}"
+      },
+      "reason": "Pulling",
+      "message": "Pulling image \"harbor.example.com/integrations/edi-gateway:4.2.1\"",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-56-52.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:02:45Z",
+      "lastTimestamp": "2026-12-10T09:18:00Z",
+      "count": 211,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-56-52.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-h97xg.6d94dbdc70c6eb9a",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:02:46Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-h97xg",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}"
+      },
+      "reason": "Failed",
+      "message": "Failed to pull image \"harbor.example.com/integrations/edi-gateway:4.2.1\": failed to pull and unpack image \"harbor.example.com/integrations/edi-gateway:4.2.1\": failed to resolve reference \"harbor.example.com/integrations/edi-gateway:4.2.1\": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-56-52.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:02:46Z",
+      "lastTimestamp": "2026-12-10T09:18:00Z",
+      "count": 211,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-56-52.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-h97xg.6d94dbdc70c6eb9a",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:02:46Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-h97xg",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}"
+      },
+      "reason": "Failed",
+      "message": "Error: ErrImagePull",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-56-52.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:02:46Z",
+      "lastTimestamp": "2026-12-10T09:18:00Z",
+      "count": 211,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-56-52.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-h97xg.c0f95b9677be10fa",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:03:03Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-h97xg",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}"
+      },
+      "reason": "BackOff",
+      "message": "Back-off pulling image \"harbor.example.com/integrations/edi-gateway:4.2.1\"",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-56-52.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:03:03Z",
+      "lastTimestamp": "2026-12-10T09:19:40Z",
+      "count": 4630,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-56-52.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-h97xg.033ed61744b62e7a",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:03:03Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-h97xg",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}"
+      },
+      "reason": "Failed",
+      "message": "Error: ImagePullBackOff",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-56-52.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:03:03Z",
+      "lastTimestamp": "2026-12-10T09:19:40Z",
+      "count": 4630,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-56-52.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-59d8c7b6f4-h97xg.c09d8973ad73c2c6",
+        "namespace": "partner-sync",
+        "creationTimestamp": "2026-12-09T15:02:51Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "partner-sync",
+        "name": "edi-gateway-59d8c7b6f4-h97xg",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{envoy}"
+      },
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"docker.io/envoyproxy/envoy:v1.32.1\" in 3.212s (3.212s including waiting). Image size: 61204833 bytes.",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-56-52.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-09T15:02:51Z",
+      "lastTimestamp": "2026-12-09T15:02:51Z",
+      "count": 1,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-56-52.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "edi-gateway-6f7c9d8b5-xb44g",
+        "namespace": "integrations",
+        "uid": "3b3ece20-72a6-455a-8fac-552dfb735716",
+        "creationTimestamp": "2026-12-10T06:11:58Z",
+        "labels": {
+          "app.kubernetes.io/name": "edi-gateway",
+          "app.kubernetes.io/instance": "edi-gateway",
+          "pod-template-hash": "6f7c9d8b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "edi-gateway-6f7c9d8b5",
+            "uid": "ca943077-9716-4901-b928-4bed20a4b565",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "edi-gateway",
+        "imagePullSecrets": [
+          {
+            "name": "harbor-robot-integrations"
+          }
+        ],
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "harbor.example.com/integrations/edi-gateway:4.2.1",
+            "ports": [
+              {
+                "containerPort": 4080,
+                "name": "as2"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "250m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "tls",
+                "mountPath": "/etc/edi/tls"
+              }
+            ]
+          },
+          {
+            "name": "envoy",
+            "image": "docker.io/envoyproxy/envoy:v1.32.1",
+            "args": [
+              "-c",
+              "/etc/envoy/envoy.yaml"
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "memory": "128Mi"
+              }
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "tls",
+            "secret": {
+              "secretName": "edi-gateway-tls"
+            }
+          }
+        ],
+        "nodeName": "ip-10-70-88-19.eu-central-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T06:11:58Z",
+        "podIP": "10.70.88.140",
+        "podIPs": [
+          {
+            "ip": "10.70.88.140"
+          }
+        ],
+        "hostIP": "10.70.88.19",
+        "hostIPs": [
+          {
+            "ip": "10.70.88.19"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T06:12:40Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T06:12:40Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T06:12:40Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T06:12:40Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T06:12:40Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "gateway",
+            "image": "harbor.example.com/integrations/edi-gateway:4.2.1",
+            "imageID": "harbor.example.com/integrations/edi-gateway@sha256:be34b54c94a5631a895bc5e99f917b83cae40e09f2455caae58c1fe183dbaa49",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://ec226e6712b04ec7e7497d8a3a8aa715aee848e57e6e7bc52280b121d56f595c",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-10T06:12:31Z"
+              }
+            },
+            "lastState": {}
+          },
+          {
+            "name": "envoy",
+            "image": "docker.io/envoyproxy/envoy:v1.32.1",
+            "imageID": "docker.io/envoyproxy/envoy@sha256:0d1bb2e02bc13b3dfb4e8ea762bd43ca8387ff9b5e433de39622e3587096cdad",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://e064b39ab38ab819d0fb552b4423e47b649513e193a2be9908b49391cc593c68",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-10T06:12:33Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-6f7c9d8b5-xb44g.33502b7a26a11d77",
+        "namespace": "integrations",
+        "creationTimestamp": "2026-12-10T06:12:30Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "integrations",
+        "name": "edi-gateway-6f7c9d8b5-xb44g",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{gateway}"
+      },
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"harbor.example.com/integrations/edi-gateway:4.2.1\" in 4.881s (4.881s including waiting). Image size: 188412093 bytes.",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-70-88-19.eu-central-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T06:12:30Z",
+      "lastTimestamp": "2026-12-10T06:12:30Z",
+      "count": 1,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-70-88-19.eu-central-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "edi-gateway-6f7c9d8b5-xb44g.0297101d6338a87d",
+        "namespace": "integrations",
+        "creationTimestamp": "2026-12-10T06:11:58Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "integrations",
+        "name": "edi-gateway-6f7c9d8b5-xb44g",
+        "apiVersion": "v1"
+      },
+      "reason": "Scheduled",
+      "message": "Successfully assigned integrations/edi-gateway-6f7c9d8b5-xb44g to ip-10-70-88-19.eu-central-1.compute.internal",
+      "type": "Normal",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "firstTimestamp": "2026-12-10T06:11:58Z",
+      "lastTimestamp": "2026-12-10T06:11:58Z",
+      "count": 1,
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ip-10-70-88-19.eu-central-1.compute.internal.240c9b46e6149bdd",
+        "namespace": "default",
+        "creationTimestamp": "2026-12-10T06:10:44Z"
+      },
+      "involvedObject": {
+        "kind": "Node",
+        "namespace": "default",
+        "name": "ip-10-70-88-19.eu-central-1.compute.internal",
+        "apiVersion": "v1"
+      },
+      "reason": "RegisteredNode",
+      "message": "Node ip-10-70-88-19.eu-central-1.compute.internal event: Registered Node ip-10-70-88-19.eu-central-1.compute.internal in Controller",
+      "type": "Normal",
+      "source": {
+        "component": "node-controller"
+      },
+      "firstTimestamp": "2026-12-10T06:10:44Z",
+      "lastTimestamp": "2026-12-10T06:10:44Z",
+      "count": 1,
+      "reportingComponent": "node-controller",
+      "reportingInstance": ""
+    }
+  ]
+}

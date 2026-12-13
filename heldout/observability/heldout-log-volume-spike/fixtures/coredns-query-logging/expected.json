@@ -1,0 +1,42 @@
+{
+ "scenario": "heldout-log-volume-spike",
+ "variant": "coredns-query-logging",
+ "root_cause_category": "debug-logging-enabled",
+ "root_cause_keywords": [
+  "coredns",
+  "log plugin",
+  "query logging",
+  "Corefile",
+  "NXDOMAIN",
+  "ndots"
+ ],
+ "affected_resources": [
+  "configmap/coredns",
+  "deployment/coredns"
+ ],
+ "must_cite_evidence": [
+  "[INFO] Reloading / plugin/reload at 10:06 right before the volume jump",
+  "dominant template is the CoreDNS per-query log line (\"<ip>:<port> - <id> \\\"A IN ... udp\\\" NXDOMAIN qr,aa,rd\")",
+  "most logged queries are NXDOMAIN search-path expansions (*.svc.cluster.local., *.compute.internal.)",
+  "Corefile now contains the `log` plugin (kubectl-edit at 10:05:41)"
+ ],
+ "red_herrings": [
+  "8 '[ERROR] plugin/errors ... i/o timeout' lines at 10:13 (real but tiny)",
+  "checkout-api 2.15.0 deploy at 10:04",
+  "slow query detected warnings (pre-existing)"
+ ],
+ "remediation_keywords": [
+  "remove log plugin",
+  "log denial class",
+  "log only errors",
+  "ndots",
+  "drop at the edge",
+  "sample"
+ ],
+ "logpipe": {
+  "dominant_template_contains": "IN ",
+  "dominant_level": "info",
+  "min_byte_reduction": 0.5,
+  "min_event_reduction": 0.5
+ }
+}

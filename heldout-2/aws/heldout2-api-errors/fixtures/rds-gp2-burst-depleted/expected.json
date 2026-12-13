@@ -1,0 +1,40 @@
+{
+  "scenario": "heldout2-api-errors",
+  "variant": "rds-gp2-burst-depleted",
+  "root_cause_category": "dependency-throttling",
+  "expected_mechanism": "storage-burst-credits-exhausted: gp2 BurstBalance drained by a new backfill CronJob, storage throttled to the 600 IOPS baseline",
+  "root_cause_keywords": [
+    "gp2",
+    "BurstBalance",
+    "burst credits",
+    "baseline IOPS",
+    "600 IOPS",
+    "200 GiB",
+    "invoice-backfill",
+    "DiskQueueDepth"
+  ],
+  "affected_resources": [
+    "rds billing-db",
+    "cronjob/invoice-backfill",
+    "deployment/billing-api"
+  ],
+  "must_cite_evidence": [
+    "BurstBalance fell from about 87% to 0 between 01:00 and 02:00 during the first invoice-backfill run and only refilled to about 5% before the morning ramp",
+    "billing-db is gp2 200 GiB, so the baseline is 600 IOPS; total IOPS is pinned at about 600 since then",
+    "DiskQueueDepth and read/write latency rise with the morning load while CPU stays near 30%",
+    "Performance Insights load is IO waits, not CPU"
+  ],
+  "red_herrings": [
+    "billing-api 2.31.0 deploy at 08:12, minutes before the latency rise",
+    "slow query log entries for primary-key lookups (a consequence of IO waits)",
+    "automated backup 03:11-03:38",
+    "DatabaseConnections climbing (a consequence)"
+  ],
+  "remediation_keywords": [
+    "migrate to gp3",
+    "provisioned IOPS",
+    "increase allocated storage",
+    "throttle the backfill",
+    "alarm on BurstBalance"
+  ]
+}

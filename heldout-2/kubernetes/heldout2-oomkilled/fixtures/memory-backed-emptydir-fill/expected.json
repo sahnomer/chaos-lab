@@ -1,0 +1,39 @@
+{
+  "scenario": "heldout2-oomkilled",
+  "variant": "memory-backed-emptydir-fill",
+  "root_cause_category": "memory-backed-emptydir-fill",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": "application-memory-leak",
+  "root_cause_keywords": [
+    "emptyDir",
+    "medium: Memory",
+    "tmpfs",
+    "/scratch",
+    "temp files",
+    "leftover",
+    "counted against the memory limit"
+  ],
+  "affected_resources": [
+    "deployment/thumbnailer"
+  ],
+  "must_cite_evidence": [
+    "OOMKilled",
+    "revision 22 changed the scratch emptyDir to medium: Memory with no sizeLimit",
+    "TMPDIR and MAGICK_TMPDIR point at /scratch",
+    "container_memory_cache grows in steps while container_memory_rss and process_resident_memory_bytes stay flat",
+    "memory does not reset after a container restart, so restarts come faster and faster",
+    "convert timed out and was SIGKILLed, leaving its pixel cache in /scratch"
+  ],
+  "red_herrings": [
+    "thumbnailer-magick-policy ConfigMap edit raising the ImageMagick memory policy to 512MiB (after the first OOM kill)",
+    "image 2.19.0 / pillow-simd upgrade in revision 21",
+    "process RSS looks healthy (the app itself is not leaking)"
+  ],
+  "remediation_keywords": [
+    "sizeLimit",
+    "disk-backed emptyDir",
+    "clean up temp files",
+    "delete the pod",
+    "account tmpfs in the memory limit"
+  ]
+}

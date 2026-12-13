@@ -1,0 +1,1411 @@
+{
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "storefront",
+        "uid": "09c516f2-d82c-42dc-9346-8abb271f3422",
+        "creationTimestamp": "2023-04-02T09:00:00Z",
+        "labels": {
+          "kubernetes.io/metadata.name": "storefront",
+          "team": "web",
+          "security-baseline": "enforced",
+          "pod-security.kubernetes.io/warn": "restricted"
+        },
+        "managedFields": [
+          {
+            "manager": "argocd-controller",
+            "operation": "Apply",
+            "apiVersion": "v1",
+            "time": "2026-12-08T16:12:09Z"
+          }
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "kyverno.io/v1",
+      "kind": "ClusterPolicy",
+      "metadata": {
+        "name": "add-default-securitycontext",
+        "uid": "0b0553d6-9517-4d6a-845c-51a5ab3520c7",
+        "creationTimestamp": "2026-11-24T10:00:00Z",
+        "generation": 3,
+        "annotations": {
+          "policies.kyverno.io/title": "Add default securityContext",
+          "policies.kyverno.io/category": "Security baseline wave 2",
+          "policies.kyverno.io/description": "Adds a hardened container securityContext to Pods in namespaces labelled security-baseline=enforced when the workload does not set one."
+        },
+        "managedFields": [
+          {
+            "manager": "argocd-controller",
+            "operation": "Apply",
+            "apiVersion": "kyverno.io/v1",
+            "time": "2026-12-08T16:10:41Z"
+          }
+        ]
+      },
+      "spec": {
+        "background": false,
+        "rules": [
+          {
+            "name": "add-readonly-rootfs",
+            "match": {
+              "any": [
+                {
+                  "resources": {
+                    "kinds": [
+                      "Pod"
+                    ],
+                    "namespaceSelector": {
+                      "matchLabels": {
+                        "security-baseline": "enforced"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "mutate": {
+              "patchStrategicMerge": {
+                "spec": {
+                  "containers": [
+                    {
+                      "(name)": "*",
+                      "securityContext": {
+                        "+(allowPrivilegeEscalation)": false,
+                        "+(readOnlyRootFilesystem)": true,
+                        "+(capabilities)": {
+                          "drop": [
+                            "ALL"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "Succeeded",
+            "message": "Ready",
+            "lastTransitionTime": "2026-12-08T16:10:43Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "storefront-web",
+        "namespace": "storefront",
+        "uid": "8917156e-c337-41a3-a914-16f3ea1e6744",
+        "generation": 88,
+        "creationTimestamp": "2023-04-02T09:10:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "storefront-web",
+          "team": "web",
+          "app.kubernetes.io/managed-by": "argocd"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "88"
+        }
+      },
+      "spec": {
+        "replicas": 4,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "storefront-web"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "storefront-web",
+              "team": "web"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "nginx",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.2",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "name": "http"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  },
+                  "limits": {
+                    "memory": "256Mi"
+                  }
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5
+                },
+                "volumeMounts": [
+                  {
+                    "name": "nginx-conf",
+                    "mountPath": "/etc/nginx/conf.d"
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "nginx-conf",
+                "configMap": {
+                  "name": "storefront-nginx"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 88,
+        "replicas": 5,
+        "updatedReplicas": 2,
+        "readyReplicas": 3,
+        "availableReplicas": 3,
+        "unavailableReplicas": 2,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability.",
+            "lastUpdateTime": "2026-12-10T09:41:00Z",
+            "lastTransitionTime": "2026-12-10T09:41:00Z"
+          },
+          {
+            "type": "Progressing",
+            "status": "False",
+            "reason": "ProgressDeadlineExceeded",
+            "message": "ReplicaSet \"storefront-web-7c5d9f8b6\" has timed out progressing.",
+            "lastUpdateTime": "2026-12-10T09:50:40Z",
+            "lastTransitionTime": "2026-12-10T09:50:40Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "storefront-web-6b8c7d9f5",
+        "namespace": "storefront",
+        "uid": "4705f690-4a7e-47d4-8ad5-760c57c73aba",
+        "creationTimestamp": "2026-12-03T11:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "storefront-web",
+          "team": "web",
+          "pod-template-hash": "6b8c7d9f5"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "87",
+          "deployment.kubernetes.io/desired-replicas": "3",
+          "deployment.kubernetes.io/max-replicas": "4",
+          "kubernetes.io/change-cause": "argocd: storefront-web 2026.12.1"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "storefront-web",
+            "uid": "8917156e-c337-41a3-a914-16f3ea1e6744",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "storefront-web",
+            "pod-template-hash": "6b8c7d9f5"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "storefront-web",
+              "team": "web",
+              "pod-template-hash": "6b8c7d9f5"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "nginx",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.1",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "name": "http"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  },
+                  "limits": {
+                    "memory": "256Mi"
+                  }
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5
+                },
+                "volumeMounts": [
+                  {
+                    "name": "nginx-conf",
+                    "mountPath": "/etc/nginx/conf.d"
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "nginx-conf",
+                "configMap": {
+                  "name": "storefront-nginx"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 3,
+        "fullyLabeledReplicas": 3,
+        "readyReplicas": 3,
+        "availableReplicas": 3,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "storefront-web-7c5d9f8b6",
+        "namespace": "storefront",
+        "uid": "fe32ae9a-e4b7-453f-871b-2bb528ecff13",
+        "creationTimestamp": "2026-12-10T09:40:38Z",
+        "labels": {
+          "app.kubernetes.io/name": "storefront-web",
+          "team": "web",
+          "pod-template-hash": "7c5d9f8b6"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "88",
+          "deployment.kubernetes.io/desired-replicas": "2",
+          "deployment.kubernetes.io/max-replicas": "3",
+          "kubernetes.io/change-cause": "argocd: storefront-web 2026.12.2"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "storefront-web",
+            "uid": "8917156e-c337-41a3-a914-16f3ea1e6744",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "storefront-web",
+            "pod-template-hash": "7c5d9f8b6"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "storefront-web",
+              "team": "web",
+              "pod-template-hash": "7c5d9f8b6"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "nginx",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.2",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "name": "http"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  },
+                  "limits": {
+                    "memory": "256Mi"
+                  }
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5
+                },
+                "volumeMounts": [
+                  {
+                    "name": "nginx-conf",
+                    "mountPath": "/etc/nginx/conf.d"
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "nginx-conf",
+                "configMap": {
+                  "name": "storefront-nginx"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 2,
+        "fullyLabeledReplicas": 2,
+        "readyReplicas": 0,
+        "availableReplicas": 0,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "storefront-nginx",
+        "namespace": "storefront",
+        "uid": "a763bf67-405c-4173-8868-217783ce4acd",
+        "managedFields": [
+          {
+            "manager": "argocd-controller",
+            "operation": "Apply",
+            "apiVersion": "v1",
+            "time": "2026-12-10T09:40:37Z"
+          }
+        ]
+      },
+      "data": {
+        "default.conf": "server {\n  listen 8080;\n  http2 on;\n  root /usr/share/nginx/html;\n  gzip on;\n  gzip_types text/css application/javascript application/json image/svg+xml;\n  location /healthz { return 200 'ok'; }\n  location / { try_files $uri /index.html; }\n}\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "storefront-web-6b8c7d9f5-gb6cq",
+        "namespace": "storefront",
+        "uid": "4c8af080-62f4-41de-ab9f-f8849c08b2f8",
+        "creationTimestamp": "2026-12-03T11:00:20Z",
+        "labels": {
+          "app.kubernetes.io/name": "storefront-web",
+          "team": "web",
+          "pod-template-hash": "6b8c7d9f5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "storefront-web-6b8c7d9f5",
+            "uid": "ea3863f5-31ac-4b33-876d-79d39e1b47ab",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nginx",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.1",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz",
+                "port": "http"
+              },
+              "periodSeconds": 5
+            },
+            "volumeMounts": [
+              {
+                "name": "nginx-conf",
+                "mountPath": "/etc/nginx/conf.d"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "nginx-conf",
+            "configMap": {
+              "name": "storefront-nginx"
+            }
+          }
+        ],
+        "nodeName": "ip-10-60-20-11.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-03T11:00:20Z",
+        "podIP": "10.60.20.101",
+        "podIPs": [
+          {
+            "ip": "10.60.20.101"
+          }
+        ],
+        "hostIP": "10.60.20.11",
+        "hostIPs": [
+          {
+            "ip": "10.60.20.11"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:00:20Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:00:20Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:00:20Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:00:20Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:00:20Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "nginx",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.1",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.1@sha256:dcc649acf0908d966b696bad28459dd511ff3ed99d98d60defbb002be230d778",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://fb9bb79fc9aad260121403045e6b16e2efe3eeb495f66e3fadb14f47a1d74a42",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-03T11:00:20Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "storefront-web-6b8c7d9f5-99tr7",
+        "namespace": "storefront",
+        "uid": "ee20322b-0192-406f-bd7d-928e470c615c",
+        "creationTimestamp": "2026-12-03T11:00:50Z",
+        "labels": {
+          "app.kubernetes.io/name": "storefront-web",
+          "team": "web",
+          "pod-template-hash": "6b8c7d9f5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "storefront-web-6b8c7d9f5",
+            "uid": "ea3863f5-31ac-4b33-876d-79d39e1b47ab",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nginx",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.1",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz",
+                "port": "http"
+              },
+              "periodSeconds": 5
+            },
+            "volumeMounts": [
+              {
+                "name": "nginx-conf",
+                "mountPath": "/etc/nginx/conf.d"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "nginx-conf",
+            "configMap": {
+              "name": "storefront-nginx"
+            }
+          }
+        ],
+        "nodeName": "ip-10-60-52-12.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-03T11:00:50Z",
+        "podIP": "10.60.52.102",
+        "podIPs": [
+          {
+            "ip": "10.60.52.102"
+          }
+        ],
+        "hostIP": "10.60.52.12",
+        "hostIPs": [
+          {
+            "ip": "10.60.52.12"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:00:50Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:00:50Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:00:50Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:00:50Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:00:50Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "nginx",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.1",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.1@sha256:dcc649acf0908d966b696bad28459dd511ff3ed99d98d60defbb002be230d778",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://18a10dbcde34831a7406e2b3a91b14943d6bbbc598899f7211e8e46ffaea635e",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-03T11:00:50Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "storefront-web-6b8c7d9f5-2zr9v",
+        "namespace": "storefront",
+        "uid": "026f49a0-1f67-4a74-88c9-0a20deefa10d",
+        "creationTimestamp": "2026-12-03T11:01:20Z",
+        "labels": {
+          "app.kubernetes.io/name": "storefront-web",
+          "team": "web",
+          "pod-template-hash": "6b8c7d9f5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "storefront-web-6b8c7d9f5",
+            "uid": "ea3863f5-31ac-4b33-876d-79d39e1b47ab",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nginx",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.1",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz",
+                "port": "http"
+              },
+              "periodSeconds": 5
+            },
+            "volumeMounts": [
+              {
+                "name": "nginx-conf",
+                "mountPath": "/etc/nginx/conf.d"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "nginx-conf",
+            "configMap": {
+              "name": "storefront-nginx"
+            }
+          }
+        ],
+        "nodeName": "ip-10-60-84-13.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-03T11:01:20Z",
+        "podIP": "10.60.84.103",
+        "podIPs": [
+          {
+            "ip": "10.60.84.103"
+          }
+        ],
+        "hostIP": "10.60.84.13",
+        "hostIPs": [
+          {
+            "ip": "10.60.84.13"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:01:20Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:01:20Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:01:20Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:01:20Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-03T11:01:20Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "nginx",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.1",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.1@sha256:dcc649acf0908d966b696bad28459dd511ff3ed99d98d60defbb002be230d778",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://308bcf858e0e69734caa4c0df0bb32f6f927e10d6de0780dbdb4107a98a32145",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-03T11:01:20Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "storefront-web-7c5d9f8b6-hbw8v",
+        "namespace": "storefront",
+        "uid": "0e267f78-c049-4f0f-8600-5a3fefe6828c",
+        "creationTimestamp": "2026-12-10T09:40:39Z",
+        "labels": {
+          "app.kubernetes.io/name": "storefront-web",
+          "team": "web",
+          "pod-template-hash": "7c5d9f8b6"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "storefront-web-7c5d9f8b6",
+            "uid": "ac1e6190-f779-4665-aae7-f214ceefd8ea",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ],
+        "annotations": {
+          "policies.kyverno.io/last-applied-patches": "add-default-securitycontext.add-readonly-rootfs.kyverno.io: added /spec/containers/0/securityContext\n"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nginx",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.2",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz",
+                "port": "http"
+              },
+              "periodSeconds": 5
+            },
+            "volumeMounts": [
+              {
+                "name": "nginx-conf",
+                "mountPath": "/etc/nginx/conf.d"
+              }
+            ],
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "nginx-conf",
+            "configMap": {
+              "name": "storefront-nginx"
+            }
+          }
+        ],
+        "nodeName": "ip-10-60-52-41.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T09:40:39Z",
+        "podIP": "10.60.52.140",
+        "podIPs": [
+          {
+            "ip": "10.60.52.140"
+          }
+        ],
+        "hostIP": "10.60.52.41",
+        "hostIPs": [
+          {
+            "ip": "10.60.52.41"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:40:39Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:40:39Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:40:39Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [nginx]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:40:39Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [nginx]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:40:39Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "nginx",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.2",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.2@sha256:40f17d3cdaa013819ce76023285e47acf72b9b30a5757d1a4d8f41c1f5a3fad5",
+            "ready": false,
+            "started": false,
+            "restartCount": 9,
+            "state": {
+              "waiting": {
+                "reason": "CrashLoopBackOff",
+                "message": "back-off 5m0s restarting failed container=nginx pod=storefront-web-7c5d9f8b6-hbw8v_storefront(0e267f78-c049-4f0f-8600-5a3fefe6828c)"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "startedAt": "2026-12-10T10:16:20Z",
+                "finishedAt": "2026-12-10T10:16:21Z",
+                "containerID": "containerd://c2513bd6789f2968434bb71730762748900cc1a3696a9c3a15847e17db401d73"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "storefront-web-7c5d9f8b6-hbw8v.39e85490622fd33a",
+        "namespace": "storefront",
+        "creationTimestamp": "2026-12-10T09:40:59Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "storefront",
+        "name": "storefront-web-7c5d9f8b6-hbw8v",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{nginx}"
+      },
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container nginx in pod storefront-web-7c5d9f8b6-hbw8v_storefront(0e267f78-c049-4f0f-8600-5a3fefe6828c)",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-60-52-41.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T09:40:59Z",
+      "lastTimestamp": "2026-12-10T10:19:30Z",
+      "count": 41,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-60-52-41.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "storefront-web-7c5d9f8b6-hbw8v.e0dfe98a4b3b4d35",
+        "namespace": "storefront",
+        "creationTimestamp": "2026-12-10T09:40:42Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "storefront",
+        "name": "storefront-web-7c5d9f8b6-hbw8v",
+        "apiVersion": "v1"
+      },
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.2\" in 1.913s (1.913s including waiting). Image size: 21394411 bytes.",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-60-52-41.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T09:40:42Z",
+      "lastTimestamp": "2026-12-10T09:40:42Z",
+      "count": 1,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-60-52-41.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "storefront-web-7c5d9f8b6-hbw8v.789fd1b8dbdb4780",
+        "namespace": "storefront",
+        "creationTimestamp": "2026-12-10T09:40:43Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "storefront",
+        "name": "storefront-web-7c5d9f8b6-hbw8v",
+        "apiVersion": "v1"
+      },
+      "reason": "Created",
+      "message": "Created container: nginx",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-60-52-41.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T09:40:43Z",
+      "lastTimestamp": "2026-12-10T10:16:20Z",
+      "count": 10,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-60-52-41.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "storefront-web-7c5d9f8b6-njtmd",
+        "namespace": "storefront",
+        "uid": "2b68f936-0162-47d1-8bbc-4fe487f6fdca",
+        "creationTimestamp": "2026-12-10T09:41:04Z",
+        "labels": {
+          "app.kubernetes.io/name": "storefront-web",
+          "team": "web",
+          "pod-template-hash": "7c5d9f8b6"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "storefront-web-7c5d9f8b6",
+            "uid": "ac1e6190-f779-4665-aae7-f214ceefd8ea",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ],
+        "annotations": {
+          "policies.kyverno.io/last-applied-patches": "add-default-securitycontext.add-readonly-rootfs.kyverno.io: added /spec/containers/0/securityContext\n"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "nginx",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.2",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz",
+                "port": "http"
+              },
+              "periodSeconds": 5
+            },
+            "volumeMounts": [
+              {
+                "name": "nginx-conf",
+                "mountPath": "/etc/nginx/conf.d"
+              }
+            ],
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "nginx-conf",
+            "configMap": {
+              "name": "storefront-nginx"
+            }
+          }
+        ],
+        "nodeName": "ip-10-60-84-42.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T09:41:04Z",
+        "podIP": "10.60.84.141",
+        "podIPs": [
+          {
+            "ip": "10.60.84.141"
+          }
+        ],
+        "hostIP": "10.60.84.42",
+        "hostIPs": [
+          {
+            "ip": "10.60.84.42"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:41:04Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:41:04Z"
+          },
+          {
+            "type": "Ready",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:41:04Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [nginx]"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "False",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:41:04Z",
+            "reason": "ContainersNotReady",
+            "message": "containers with unready status: [nginx]"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:41:04Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "nginx",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.2",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.2@sha256:40f17d3cdaa013819ce76023285e47acf72b9b30a5757d1a4d8f41c1f5a3fad5",
+            "ready": false,
+            "started": false,
+            "restartCount": 8,
+            "state": {
+              "waiting": {
+                "reason": "CrashLoopBackOff",
+                "message": "back-off 5m0s restarting failed container=nginx pod=storefront-web-7c5d9f8b6-njtmd_storefront(2b68f936-0162-47d1-8bbc-4fe487f6fdca)"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 1,
+                "reason": "Error",
+                "startedAt": "2026-12-10T10:15:30Z",
+                "finishedAt": "2026-12-10T10:15:31Z",
+                "containerID": "containerd://97d0a7ba56c1e438fc490bdb2b0ab7da137cb2d9be117f3f0c8b059ce140132c"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "storefront-web-7c5d9f8b6-njtmd.41cb1a4a0ce488aa",
+        "namespace": "storefront",
+        "creationTimestamp": "2026-12-10T09:41:24Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "storefront",
+        "name": "storefront-web-7c5d9f8b6-njtmd",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{nginx}"
+      },
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container nginx in pod storefront-web-7c5d9f8b6-njtmd_storefront(2b68f936-0162-47d1-8bbc-4fe487f6fdca)",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-60-84-42.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T09:41:24Z",
+      "lastTimestamp": "2026-12-10T10:19:30Z",
+      "count": 41,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-60-84-42.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "storefront-web-7c5d9f8b6-njtmd.0fdfa2a8e7f31831",
+        "namespace": "storefront",
+        "creationTimestamp": "2026-12-10T09:41:07Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "storefront",
+        "name": "storefront-web-7c5d9f8b6-njtmd",
+        "apiVersion": "v1"
+      },
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/storefront-web:2026.12.2\" in 1.913s (1.913s including waiting). Image size: 21394411 bytes.",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-60-84-42.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T09:41:07Z",
+      "lastTimestamp": "2026-12-10T09:41:07Z",
+      "count": 1,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-60-84-42.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "storefront-web-7c5d9f8b6-njtmd.1631705741ff75f5",
+        "namespace": "storefront",
+        "creationTimestamp": "2026-12-10T09:41:08Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "storefront",
+        "name": "storefront-web-7c5d9f8b6-njtmd",
+        "apiVersion": "v1"
+      },
+      "reason": "Created",
+      "message": "Created container: nginx",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-60-84-42.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T09:41:08Z",
+      "lastTimestamp": "2026-12-10T10:16:20Z",
+      "count": 9,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-60-84-42.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "storefront-web.59d40245c655638f",
+        "namespace": "storefront",
+        "creationTimestamp": "2026-12-10T09:40:38Z"
+      },
+      "involvedObject": {
+        "kind": "Deployment",
+        "namespace": "storefront",
+        "name": "storefront-web",
+        "apiVersion": "apps/v1"
+      },
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up replica set storefront-web-7c5d9f8b6 from 0 to 1",
+      "type": "Normal",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "firstTimestamp": "2026-12-10T09:40:38Z",
+      "lastTimestamp": "2026-12-10T09:40:38Z",
+      "count": 1,
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "storefront-web.dfbc4c88ee4f3942",
+        "namespace": "storefront",
+        "creationTimestamp": "2026-12-10T09:40:39Z"
+      },
+      "involvedObject": {
+        "kind": "Deployment",
+        "namespace": "storefront",
+        "name": "storefront-web",
+        "apiVersion": "apps/v1"
+      },
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled down replica set storefront-web-6b8c7d9f5 from 4 to 3",
+      "type": "Normal",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "firstTimestamp": "2026-12-10T09:40:39Z",
+      "lastTimestamp": "2026-12-10T09:40:39Z",
+      "count": 1,
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "storefront-web.dfbc4c88ee4f3942",
+        "namespace": "storefront",
+        "creationTimestamp": "2026-12-10T09:40:39Z"
+      },
+      "involvedObject": {
+        "kind": "Deployment",
+        "namespace": "storefront",
+        "name": "storefront-web",
+        "apiVersion": "apps/v1"
+      },
+      "reason": "ScalingReplicaSet",
+      "message": "Scaled up replica set storefront-web-7c5d9f8b6 from 1 to 2",
+      "type": "Normal",
+      "source": {
+        "component": "deployment-controller"
+      },
+      "firstTimestamp": "2026-12-10T09:40:39Z",
+      "lastTimestamp": "2026-12-10T09:40:39Z",
+      "count": 1,
+      "reportingComponent": "deployment-controller",
+      "reportingInstance": ""
+    }
+  ]
+}

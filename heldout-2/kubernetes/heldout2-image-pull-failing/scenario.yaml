@@ -1,0 +1,40 @@
+id: heldout2-image-pull-failing
+title: "Held-out 2: ImagePullBackOff for images that exist and credentials that work elsewhere"
+category: kubernetes
+severity: high
+symptoms:
+  - Pods stuck in ErrImagePull / ImagePullBackOff
+  - The same image runs fine on other pods
+tags: [image-pull, ecr, kms, registry, heldout-2]
+consumers: [kdoctor, sre-agent]
+variants:
+  - id: pull-secret-in-other-namespace
+    summary: A workload moved to a new namespace still references an imagePullSecret that only exists in the old namespace
+    root_cause: The partner-sync namespace was split out of integrations; the Deployment kept imagePullSecrets harbor-robot-integrations, which was never created in partner-sync, so the kubelet pulls anonymously from a private Harbor project
+    distinguishing_evidence:
+      - "Event on the new pods: Unable to retrieve some image pull secrets (harbor-robot-integrations)"
+      - The secret exists in integrations only; the same image and secret work there today
+      - Harbor logs anonymous pull denials from the new pods' nodes
+    remediation:
+      - Create the pull secret (ExternalSecret) in partner-sync, or attach it to the service account through the chart
+    source:
+      - url: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
+        note: the pull secret must exist in the pod's namespace
+      - url: https://discuss.kubernetes.io/t/reference-single-imagepullsecrets-secret-from-multiple-namespaces/17115
+        note: users trying to reference a pull secret from another namespace
+      - url: https://access.redhat.com/solutions/7095522
+        note: FailedToRetrieveImagePullSecret event
+    fidelity: faithful to the documented cause
+  - id: ecr-kms-grant-revoked
+    summary: A KMS grant-hygiene job revoked the grants ECR uses on a customer managed key, so new nodes cannot pull images from CMK-encrypted repositories
+    root_cause: The kms-grant-hygiene Lambda revoked the four ECR grants on alias/ecr-prod-cmk at 02:00; ECR can no longer decrypt layers, and pulls fail on any node without the image cached
+    distinguishing_evidence:
+      - RevokeGrant events on the key, then kms Decrypt AccessDeniedException with an aws:ecr:arn encryption context
+      - 403 comes from the starport layer bucket after successful GetAuthorizationToken/BatchGetImage
+      - AES256 repositories pull fine on the same new nodes; old nodes with cached images keep running
+    remediation:
+      - Recreate the affected repositories (ECR docs) and re-push images, fix the hygiene allowlist; never revoke ECR grants
+    source:
+      - url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html
+        note: "'If you revoke the grant ... Amazon ECR cannot ... decrypt them when they are pulled'; to revoke access, delete the repository"
+    fidelity: faithful to the documented cause; the exact containerd and S3 error strings are best-effort

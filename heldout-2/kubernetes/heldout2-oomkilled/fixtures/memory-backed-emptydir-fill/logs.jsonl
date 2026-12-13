@@ -1,0 +1,546 @@
+{"ts":"2026-11-20T09:30:55Z","source":"ci/github-actions/thumbnailer-deploy","level":"info","message":"helm upgrade thumbnailer (revision 21): image 2.18.4 -> 2.19.0 (pillow-simd 10.4)"}
+{"ts":"2026-11-28T15:01:40Z","source":"ci/github-actions/thumbnailer-deploy","level":"info","message":"helm upgrade thumbnailer (revision 22): volumes.scratch.emptyDir {} -> {medium: Memory}; PR #418 'tmpfs scratch for 3x faster resizes'"}
+{"ts":"2026-12-04T00:13:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_ae11a5: done 4 sizes in 1957 ms"}
+{"ts":"2026-12-04T00:13:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_21ac78: done 4 sizes in 1957 ms"}
+{"ts":"2026-12-04T01:50:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_5143dd: done 4 sizes in 930 ms"}
+{"ts":"2026-12-04T01:50:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_bd0f19: done 4 sizes in 930 ms"}
+{"ts":"2026-12-04T03:27:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_3e2191: done 4 sizes in 611 ms"}
+{"ts":"2026-12-04T03:27:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_d8bfbb: done 4 sizes in 611 ms"}
+{"ts":"2026-12-04T05:04:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_ce39a1: done 4 sizes in 1354 ms"}
+{"ts":"2026-12-04T05:04:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_ad1c91: done 4 sizes in 1354 ms"}
+{"ts":"2026-12-04T06:41:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_7bb47f: done 4 sizes in 1346 ms"}
+{"ts":"2026-12-04T06:41:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_713bec: done 4 sizes in 1346 ms"}
+{"ts":"2026-12-04T08:18:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_bb5c52: done 4 sizes in 1426 ms"}
+{"ts":"2026-12-04T08:18:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_b42bad: done 4 sizes in 1426 ms"}
+{"ts":"2026-12-04T09:55:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_c16e48: done 4 sizes in 2730 ms"}
+{"ts":"2026-12-04T09:55:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_25dd63: done 4 sizes in 2730 ms"}
+{"ts":"2026-12-04T10:09:59Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_9f2c1e: converting s3://example-media-originals/acme-print/up_9f2c1e.tif (93.1 MB, 21600x14400) -> 4 sizes"}
+{"ts":"2026-12-04T10:11:59Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"error","message":"job up_9f2c1e: convert timed out after 120s, sent SIGKILL to pid 4270; message returned to queue (receive count 1)"}
+{"ts":"2026-12-04T10:12:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"warning","message":"job up_9f2c1e: convert-im6.q16: cache resources exhausted `/scratch/in-up_9f2c1e.tif' @ error/cache.c/OpenPixelCache/4095."}
+{"ts":"2026-12-04T11:32:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_c182c6: done 4 sizes in 1706 ms"}
+{"ts":"2026-12-04T11:32:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_9c2fef: done 4 sizes in 1706 ms"}
+{"ts":"2026-12-04T13:09:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_5cdc32: done 4 sizes in 1308 ms"}
+{"ts":"2026-12-04T13:09:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_af1800: done 4 sizes in 1308 ms"}
+{"ts":"2026-12-04T14:46:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_c69214: done 4 sizes in 2276 ms"}
+{"ts":"2026-12-04T14:46:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_9de22d: done 4 sizes in 2276 ms"}
+{"ts":"2026-12-04T16:23:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_414c21: done 4 sizes in 2720 ms"}
+{"ts":"2026-12-04T16:23:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_5608bc: done 4 sizes in 2720 ms"}
+{"ts":"2026-12-04T16:37:59Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_a1b9d0: converting s3://example-media-originals/acme-print/up_a1b9d0.tif (82.8 MB, 21600x14400) -> 4 sizes"}
+{"ts":"2026-12-04T16:39:59Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"error","message":"job up_a1b9d0: convert timed out after 120s, sent SIGKILL to pid 4240; message returned to queue (receive count 2)"}
+{"ts":"2026-12-04T16:40:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"warning","message":"job up_a1b9d0: convert-im6.q16: cache resources exhausted `/scratch/in-up_a1b9d0.tif' @ error/cache.c/OpenPixelCache/4095."}
+{"ts":"2026-12-04T18:00:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_3742a2: done 4 sizes in 2232 ms"}
+{"ts":"2026-12-04T18:00:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_e10f63: done 4 sizes in 2232 ms"}
+{"ts":"2026-12-04T19:37:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_74402b: done 4 sizes in 2323 ms"}
+{"ts":"2026-12-04T19:37:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_22e6e1: done 4 sizes in 2323 ms"}
+{"ts":"2026-12-04T21:14:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_784cd3: done 4 sizes in 1440 ms"}
+{"ts":"2026-12-04T21:14:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_121817: done 4 sizes in 1440 ms"}
+{"ts":"2026-12-04T22:51:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_6ccae2: done 4 sizes in 817 ms"}
+{"ts":"2026-12-04T22:51:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_c6bb80: done 4 sizes in 817 ms"}
+{"ts":"2026-12-05T00:28:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_1862e5: done 4 sizes in 1235 ms"}
+{"ts":"2026-12-05T00:28:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_5ebeeb: done 4 sizes in 1235 ms"}
+{"ts":"2026-12-05T02:05:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_9cec4d: done 4 sizes in 1860 ms"}
+{"ts":"2026-12-05T02:05:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_38ac28: done 4 sizes in 1860 ms"}
+{"ts":"2026-12-05T03:42:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_0ea548: done 4 sizes in 2518 ms"}
+{"ts":"2026-12-05T03:42:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_117781: done 4 sizes in 2518 ms"}
+{"ts":"2026-12-05T05:19:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_a0b30e: done 4 sizes in 1122 ms"}
+{"ts":"2026-12-05T05:19:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_fd061b: done 4 sizes in 1122 ms"}
+{"ts":"2026-12-05T06:56:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_643226: done 4 sizes in 557 ms"}
+{"ts":"2026-12-05T06:56:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_2fd5ad: done 4 sizes in 557 ms"}
+{"ts":"2026-12-05T08:33:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_0a8589: done 4 sizes in 999 ms"}
+{"ts":"2026-12-05T08:33:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_f6270f: done 4 sizes in 999 ms"}
+{"ts":"2026-12-05T09:02:59Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_c77e12: converting s3://example-media-originals/acme-print/up_c77e12.tif (76.2 MB, 21600x14400) -> 4 sizes"}
+{"ts":"2026-12-05T09:04:59Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"error","message":"job up_c77e12: convert timed out after 120s, sent SIGKILL to pid 4221; message returned to queue (receive count 3)"}
+{"ts":"2026-12-05T09:05:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"warning","message":"job up_c77e12: convert-im6.q16: cache resources exhausted `/scratch/in-up_c77e12.tif' @ error/cache.c/OpenPixelCache/4095."}
+{"ts":"2026-12-05T10:10:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_b74c3a: done 4 sizes in 1055 ms"}
+{"ts":"2026-12-05T10:10:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_35ae39: done 4 sizes in 1055 ms"}
+{"ts":"2026-12-05T11:17:59Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_1b2c3d: converting s3://example-media-originals/acme-print/up_1b2c3d.tif (109.7 MB, 21600x14400) -> 4 sizes"}
+{"ts":"2026-12-05T11:19:59Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"error","message":"job up_1b2c3d: convert timed out after 120s, sent SIGKILL to pid 4318; message returned to queue (receive count 1)"}
+{"ts":"2026-12-05T11:20:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"warning","message":"job up_1b2c3d: convert-im6.q16: cache resources exhausted `/scratch/in-up_1b2c3d.tif' @ error/cache.c/OpenPixelCache/4095."}
+{"ts":"2026-12-05T11:47:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_7ca7e5: done 4 sizes in 954 ms"}
+{"ts":"2026-12-05T11:47:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_8266c0: done 4 sizes in 954 ms"}
+{"ts":"2026-12-05T13:24:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_489b3f: done 4 sizes in 1567 ms"}
+{"ts":"2026-12-05T13:24:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_4b61d9: done 4 sizes in 1567 ms"}
+{"ts":"2026-12-05T13:47:59Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_d0e4a8: converting s3://example-media-originals/acme-print/up_d0e4a8.tif (88.3 MB, 21600x14400) -> 4 sizes"}
+{"ts":"2026-12-05T13:49:59Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"error","message":"job up_d0e4a8: convert timed out after 120s, sent SIGKILL to pid 4256; message returned to queue (receive count 1)"}
+{"ts":"2026-12-05T13:50:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"warning","message":"job up_d0e4a8: convert-im6.q16: cache resources exhausted `/scratch/in-up_d0e4a8.tif' @ error/cache.c/OpenPixelCache/4095."}
+{"ts":"2026-12-05T14:39:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-05T14:39:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-05T15:01:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_b8c5e0: done 4 sizes in 1948 ms"}
+{"ts":"2026-12-05T15:01:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_bfc65f: done 4 sizes in 1948 ms"}
+{"ts":"2026-12-05T16:38:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_3d6737: done 4 sizes in 1924 ms"}
+{"ts":"2026-12-05T16:38:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_23b399: done 4 sizes in 1924 ms"}
+{"ts":"2026-12-05T18:15:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_bb5944: done 4 sizes in 1210 ms"}
+{"ts":"2026-12-05T18:15:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_20e6c1: done 4 sizes in 1210 ms"}
+{"ts":"2026-12-05T19:15:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-05T19:15:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-05T19:52:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_6d6355: done 4 sizes in 2345 ms"}
+{"ts":"2026-12-05T19:52:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_085687: done 4 sizes in 2345 ms"}
+{"ts":"2026-12-05T21:29:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_a06a29: done 4 sizes in 842 ms"}
+{"ts":"2026-12-05T21:29:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_e9d337: done 4 sizes in 842 ms"}
+{"ts":"2026-12-05T22:08:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-05T22:08:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-05T23:06:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_7998d6: done 4 sizes in 2625 ms"}
+{"ts":"2026-12-05T23:06:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_63445d: done 4 sizes in 2625 ms"}
+{"ts":"2026-12-05T23:51:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-05T23:51:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T00:43:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_2ec43f: done 4 sizes in 2588 ms"}
+{"ts":"2026-12-06T00:43:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_cc159e: done 4 sizes in 2588 ms"}
+{"ts":"2026-12-06T01:10:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T01:10:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T02:20:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_a4c7cd: done 4 sizes in 430 ms"}
+{"ts":"2026-12-06T02:20:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_5cf8d4: done 4 sizes in 430 ms"}
+{"ts":"2026-12-06T03:57:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_432609: done 4 sizes in 697 ms"}
+{"ts":"2026-12-06T03:57:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_b78757: done 4 sizes in 697 ms"}
+{"ts":"2026-12-06T04:17:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T04:17:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T05:34:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_eb35c8: done 4 sizes in 2716 ms"}
+{"ts":"2026-12-06T05:34:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_3c0bb9: done 4 sizes in 2716 ms"}
+{"ts":"2026-12-06T06:50:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T06:50:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T07:11:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_faf785: done 4 sizes in 2546 ms"}
+{"ts":"2026-12-06T07:11:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_542990: done 4 sizes in 2546 ms"}
+{"ts":"2026-12-06T08:12:59Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_e5f310: converting s3://example-media-originals/acme-print/up_e5f310.tif (37.9 MB, 21600x14400) -> 4 sizes"}
+{"ts":"2026-12-06T08:13:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T08:13:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T08:14:59Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"error","message":"job up_e5f310: convert timed out after 120s, sent SIGKILL to pid 4110; message returned to queue (receive count 2)"}
+{"ts":"2026-12-06T08:15:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"warning","message":"job up_e5f310: convert-im6.q16: cache resources exhausted `/scratch/in-up_e5f310.tif' @ error/cache.c/OpenPixelCache/4095."}
+{"ts":"2026-12-06T08:19:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T08:19:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T08:28:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T08:28:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T08:48:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_c00627: done 4 sizes in 2627 ms"}
+{"ts":"2026-12-06T08:48:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_9541a2: done 4 sizes in 2627 ms"}
+{"ts":"2026-12-06T09:13:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T09:13:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T10:03:44Z","source":"audit/kubectl","level":"info","message":"kubectl edit configmap thumbnailer-magick-policy -n media by user sre-oncall@example.com: policy memory 256MiB -> 512MiB"}
+{"ts":"2026-12-06T10:06:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T10:06:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T10:25:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_2c48d1: done 4 sizes in 1726 ms"}
+{"ts":"2026-12-06T10:25:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_875aa7: done 4 sizes in 1726 ms"}
+{"ts":"2026-12-06T10:50:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T10:50:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T12:02:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_3066c0: done 4 sizes in 2869 ms"}
+{"ts":"2026-12-06T12:02:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_4206d8: done 4 sizes in 2869 ms"}
+{"ts":"2026-12-06T12:33:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T12:33:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T13:39:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_4b7f53: done 4 sizes in 2104 ms"}
+{"ts":"2026-12-06T13:39:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_38a245: done 4 sizes in 2104 ms"}
+{"ts":"2026-12-06T13:54:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T13:54:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T13:59:59Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_2c3d4e: converting s3://example-media-originals/acme-print/up_2c3d4e.tif (100.3 MB, 21600x14400) -> 4 sizes"}
+{"ts":"2026-12-06T14:01:59Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"error","message":"job up_2c3d4e: convert timed out after 120s, sent SIGKILL to pid 4291; message returned to queue (receive count 2)"}
+{"ts":"2026-12-06T14:02:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"warning","message":"job up_2c3d4e: convert-im6.q16: cache resources exhausted `/scratch/in-up_2c3d4e.tif' @ error/cache.c/OpenPixelCache/4095."}
+{"ts":"2026-12-06T14:09:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T14:09:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T14:23:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T14:23:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T14:31:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T14:31:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T14:42:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T14:42:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T15:16:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_a47de1: done 4 sizes in 1239 ms"}
+{"ts":"2026-12-06T15:16:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_1013c9: done 4 sizes in 1239 ms"}
+{"ts":"2026-12-06T15:50:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T15:50:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T16:05:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T16:05:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T16:49:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T16:49:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T16:53:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_8e4a32: done 4 sizes in 2258 ms"}
+{"ts":"2026-12-06T16:53:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_9c2d65: done 4 sizes in 2258 ms"}
+{"ts":"2026-12-06T17:03:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T17:03:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T17:36:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T17:36:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T18:24:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T18:24:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T18:30:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_5ac0d2: done 4 sizes in 1940 ms"}
+{"ts":"2026-12-06T18:30:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_119215: done 4 sizes in 1940 ms"}
+{"ts":"2026-12-06T18:58:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T18:58:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T19:18:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T19:18:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T19:30:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T19:30:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T19:56:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T19:56:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T20:07:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_9fc1a8: done 4 sizes in 836 ms"}
+{"ts":"2026-12-06T20:07:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_56f0f6: done 4 sizes in 836 ms"}
+{"ts":"2026-12-06T20:30:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T20:30:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T21:03:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T21:03:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T21:14:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T21:14:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T21:25:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T21:25:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T21:32:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T21:32:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T21:44:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_f39c9d: done 4 sizes in 537 ms"}
+{"ts":"2026-12-06T21:44:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_70595f: done 4 sizes in 537 ms"}
+{"ts":"2026-12-06T22:00:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T22:00:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T23:16:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T23:16:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T23:21:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_5a7701: done 4 sizes in 2053 ms"}
+{"ts":"2026-12-06T23:21:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_75e369: done 4 sizes in 2053 ms"}
+{"ts":"2026-12-06T23:26:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T23:26:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-06T23:40:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-06T23:40:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T00:11:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T00:11:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T00:44:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T00:44:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T00:58:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_762529: done 4 sizes in 1493 ms"}
+{"ts":"2026-12-07T00:58:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_e7ae81: done 4 sizes in 1493 ms"}
+{"ts":"2026-12-07T02:19:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T02:19:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T02:35:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_da6739: done 4 sizes in 692 ms"}
+{"ts":"2026-12-07T02:35:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_c1d487: done 4 sizes in 692 ms"}
+{"ts":"2026-12-07T02:36:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T02:36:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T03:09:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T03:09:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T03:43:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T03:43:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T04:10:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T04:10:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T04:12:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_63ccce: done 4 sizes in 1821 ms"}
+{"ts":"2026-12-07T04:12:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_c24200: done 4 sizes in 1821 ms"}
+{"ts":"2026-12-07T05:07:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T05:07:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T05:49:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_149a6a: done 4 sizes in 2625 ms"}
+{"ts":"2026-12-07T05:49:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_2ddeda: done 4 sizes in 2625 ms"}
+{"ts":"2026-12-07T06:49:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T06:49:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T07:26:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_fb9d24: done 4 sizes in 653 ms"}
+{"ts":"2026-12-07T07:26:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_55f446: done 4 sizes in 653 ms"}
+{"ts":"2026-12-07T07:32:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T07:32:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T09:03:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_5725e4: done 4 sizes in 2417 ms"}
+{"ts":"2026-12-07T09:03:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_645707: done 4 sizes in 2417 ms"}
+{"ts":"2026-12-07T09:39:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T09:39:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T09:41:59Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_3d4e5f: converting s3://example-media-originals/acme-print/up_3d4e5f.tif (95.2 MB, 21600x14400) -> 4 sizes"}
+{"ts":"2026-12-07T09:43:59Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"error","message":"job up_3d4e5f: convert timed out after 120s, sent SIGKILL to pid 4276; message returned to queue (receive count 3)"}
+{"ts":"2026-12-07T09:44:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"warning","message":"job up_3d4e5f: convert-im6.q16: cache resources exhausted `/scratch/in-up_3d4e5f.tif' @ error/cache.c/OpenPixelCache/4095."}
+{"ts":"2026-12-07T10:40:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_266430: done 4 sizes in 1377 ms"}
+{"ts":"2026-12-07T10:40:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_caeeda: done 4 sizes in 1377 ms"}
+{"ts":"2026-12-07T11:37:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T11:37:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T12:17:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_678834: done 4 sizes in 1479 ms"}
+{"ts":"2026-12-07T12:17:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_24c309: done 4 sizes in 1479 ms"}
+{"ts":"2026-12-07T12:39:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T12:39:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T12:49:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T12:49:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T13:18:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T13:18:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T13:54:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_53fc98: done 4 sizes in 1264 ms"}
+{"ts":"2026-12-07T13:54:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_237596: done 4 sizes in 1264 ms"}
+{"ts":"2026-12-07T14:07:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T14:07:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T14:19:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T14:19:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T15:01:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T15:01:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T15:09:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T15:09:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T15:28:59Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_f61b77: converting s3://example-media-originals/acme-print/up_f61b77.tif (70.7 MB, 21600x14400) -> 4 sizes"}
+{"ts":"2026-12-07T15:30:59Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"error","message":"job up_f61b77: convert timed out after 120s, sent SIGKILL to pid 4205; message returned to queue (receive count 3)"}
+{"ts":"2026-12-07T15:31:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"warning","message":"job up_f61b77: convert-im6.q16: cache resources exhausted `/scratch/in-up_f61b77.tif' @ error/cache.c/OpenPixelCache/4095."}
+{"ts":"2026-12-07T15:31:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_b039d2: done 4 sizes in 943 ms"}
+{"ts":"2026-12-07T15:31:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_7d1d4a: done 4 sizes in 943 ms"}
+{"ts":"2026-12-07T15:32:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T15:32:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T15:37:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T15:37:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T15:42:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T15:42:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T15:46:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T15:46:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T15:52:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T15:52:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T15:59:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T15:59:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T16:05:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T16:05:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T16:14:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T16:14:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T16:23:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T16:23:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T16:32:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T16:32:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T16:42:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T16:42:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T16:49:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T16:49:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T16:54:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T16:54:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T17:01:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T17:01:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T17:08:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_1db762: done 4 sizes in 750 ms"}
+{"ts":"2026-12-07T17:08:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_f8bc1d: done 4 sizes in 750 ms"}
+{"ts":"2026-12-07T17:10:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T17:10:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T17:19:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T17:19:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T17:28:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T17:28:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T17:33:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T17:33:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T17:41:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T17:41:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T17:50:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T17:50:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T17:59:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T17:59:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T18:06:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T18:06:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T18:15:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T18:15:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T18:24:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T18:24:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T18:33:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T18:33:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T18:42:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T18:42:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T18:45:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_959124: done 4 sizes in 2672 ms"}
+{"ts":"2026-12-07T18:45:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_bc65e7: done 4 sizes in 2672 ms"}
+{"ts":"2026-12-07T18:49:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T18:49:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T18:57:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T18:57:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T19:05:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T19:05:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T19:14:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T19:14:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T19:23:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T19:23:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T19:32:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T19:32:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T19:41:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T19:41:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T19:51:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T19:51:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T20:00:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T20:00:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T20:09:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T20:09:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T20:18:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T20:18:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T20:22:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_aeb80b: done 4 sizes in 554 ms"}
+{"ts":"2026-12-07T20:22:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_1afffd: done 4 sizes in 554 ms"}
+{"ts":"2026-12-07T20:26:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T20:26:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T20:35:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T20:35:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T20:44:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T20:44:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T20:49:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T20:49:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T20:57:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T20:57:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T21:05:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T21:05:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T21:13:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T21:13:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T21:22:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T21:22:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T21:31:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T21:31:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T21:40:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T21:40:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T21:49:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T21:49:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T21:58:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T21:58:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T21:59:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_d8c51b: done 4 sizes in 2758 ms"}
+{"ts":"2026-12-07T21:59:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_0e7003: done 4 sizes in 2758 ms"}
+{"ts":"2026-12-07T22:08:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T22:08:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T22:17:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T22:17:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T22:26:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T22:26:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T22:32:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T22:32:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T22:41:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T22:41:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T22:49:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T22:49:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T22:58:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T22:58:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T23:07:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T23:07:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T23:17:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T23:17:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T23:26:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T23:26:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T23:35:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T23:35:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T23:36:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"job up_3f5cb9: done 4 sizes in 1298 ms"}
+{"ts":"2026-12-07T23:36:00Z","source":"media/thumbnailer-5c8d9f7b6-p2xvd/app","level":"info","message":"job up_ca3148: done 4 sizes in 1298 ms"}
+{"ts":"2026-12-07T23:44:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T23:44:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T23:53:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T23:53:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-07T23:59:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-07T23:59:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T00:05:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T00:05:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T00:14:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T00:14:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T00:23:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T00:23:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T00:30:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T00:30:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T00:39:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T00:39:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T00:48:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T00:48:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T00:57:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T00:57:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T01:06:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T01:06:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T01:15:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T01:15:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T01:24:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T01:24:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T01:33:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T01:33:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T01:42:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T01:42:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T01:51:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T01:51:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T01:58:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T01:58:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T02:07:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T02:07:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T02:16:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T02:16:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T02:25:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T02:25:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T02:33:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T02:33:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T02:39:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T02:39:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T02:48:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T02:48:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T02:57:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T02:57:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T03:06:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T03:06:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T03:13:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T03:13:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T03:22:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T03:22:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T03:30:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T03:30:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T03:39:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T03:39:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T03:48:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T03:48:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T03:56:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T03:56:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T04:05:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T04:05:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T04:14:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T04:14:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T04:23:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T04:23:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T04:31:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T04:31:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T04:37:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T04:37:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T04:46:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T04:46:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T04:54:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T04:54:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T05:03:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T05:03:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T05:12:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T05:12:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T05:21:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T05:21:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T05:30:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T05:30:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T05:39:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T05:39:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T05:48:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T05:48:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T05:55:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T05:55:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T06:04:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T06:04:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T06:13:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T06:13:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T06:22:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T06:22:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T06:28:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T06:28:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T06:37:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T06:37:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T06:46:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T06:46:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T06:54:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T06:54:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T07:01:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T07:01:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T07:10:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T07:10:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T07:19:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T07:19:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T07:28:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T07:28:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T07:37:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T07:37:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T07:46:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T07:46:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T07:55:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T07:55:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T08:02:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T08:02:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T08:10:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T08:10:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T08:19:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T08:19:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T08:28:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T08:28:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T08:33:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T08:33:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T08:41:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T08:41:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T08:50:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T08:50:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T08:59:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T08:59:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T09:04:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T09:04:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T09:13:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T09:13:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T09:22:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T09:22:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T09:31:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T09:31:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T09:40:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T09:40:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T09:45:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T09:45:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T09:55:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T09:55:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T10:03:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T10:03:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T10:12:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T10:12:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T10:20:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T10:20:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T10:28:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T10:28:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T10:36:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T10:36:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T10:44:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T10:44:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}
+{"ts":"2026-12-08T10:53:00Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"thumbnailer worker starting: TMPDIR=/scratch MAGICK_TMPDIR=/scratch convert_timeout=120s queue=media-thumbnails"}
+{"ts":"2026-12-08T10:53:02Z","source":"media/thumbnailer-5c8d9f7b6-h7wqk/app","level":"info","message":"connected to SQS queue media-thumbnails, prefetch=4"}

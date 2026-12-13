@@ -1,0 +1,38 @@
+{
+ "scenario": "heldout-nodegroup-upgrade-stuck",
+ "variant": "toleration-reschedules-pod",
+ "root_cause_category": "toleration-reschedules-onto-draining-node",
+ "category_not_in_tool_vocabulary": true,
+ "root_cause_keywords": [
+  "toleration",
+  "operator: Exists",
+  "unschedulable",
+  "net-probe",
+  "rescheduled",
+  "cordoned",
+  "instance-type affinity"
+ ],
+ "affected_resources": [
+  "deployment/net-probe",
+  "node/ip-10-0-12-34.eu-west-1.compute.internal",
+  "nodegroup/ng-general"
+ ],
+ "must_cite_evidence": [
+  "PodEvictionFailure: Reached max retries while trying to evict pods from nodes in node group ng-general",
+  "net-probe tolerates all taints (tolerations: [{operator: Exists}]), including node.kubernetes.io/unschedulable",
+  "evictions of net-probe pods succeed (201) but replacement pods are scheduled back onto ip-10-0-12-34",
+  "preferred nodeAffinity for m6i.2xlarge (the old instance type) pulls replacements onto the cordoned nodes"
+ ],
+ "red_herrings": [
+  "ledger-pdb exists and refused one eviction at 09:07 (it allows 1 disruption and the ledger pods moved)",
+  "fluent-bit DaemonSet has the same Exists toleration (normal for DaemonSets; drain ignores them)",
+  "kube-proxy add-on still at v1.32.6"
+ ],
+ "remediation_keywords": [
+  "remove blanket toleration",
+  "tolerate specific taints",
+  "DaemonSet instead",
+  "drop instance-type affinity",
+  "--force"
+ ]
+}

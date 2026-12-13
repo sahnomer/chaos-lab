@@ -1,0 +1,41 @@
+{
+  "scenario": "heldout2-image-pull-failing",
+  "variant": "ecr-kms-grant-revoked",
+  "root_cause_category": "ecr-kms-grant-revoked",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": "registry-auth-failure",
+  "root_cause_keywords": [
+    "KMS",
+    "grant",
+    "RevokeGrant",
+    "ECR",
+    "customer managed key",
+    "Decrypt",
+    "kms-grant-hygiene"
+  ],
+  "affected_resources": [
+    "deployment/payments-api",
+    "kms key alias/ecr-prod-cmk",
+    "ecr repository payments-api",
+    "ecr repository ledger-worker"
+  ],
+  "must_cite_evidence": [
+    "RevokeGrant on the ECR repository key at 02:00 by kms-grant-hygiene",
+    "kms Decrypt AccessDeniedException with encryptionContext aws:ecr:arn",
+    "403 Forbidden from the starport layer bucket, not from the registry",
+    "only repositories encrypted with the customer managed key fail; checkout-web (AES256) pulls fine on the same new node",
+    "pods on old nodes with the image cached keep running"
+  ],
+  "red_herrings": [
+    "PutKeyPolicy on the same key the day before (only added key administrators; root and ViaService statements unchanged)",
+    "HPA scale-up to 9 replicas during the morning ramp (the trigger that needed new nodes)",
+    "ECR GetAuthorizationToken and BatchGetImage succeed (node IAM permissions are fine)"
+  ],
+  "remediation_keywords": [
+    "recreate the repository",
+    "do not revoke ECR grants",
+    "allowlist ecr grantee",
+    "push images to a new repository",
+    "fix the hygiene lambda"
+  ]
+}

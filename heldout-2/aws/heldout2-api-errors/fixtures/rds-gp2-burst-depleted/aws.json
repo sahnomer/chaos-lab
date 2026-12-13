@@ -1,0 +1,105 @@
+{
+  "rds:DescribeDBInstances": {
+    "DBInstances": [
+      {
+        "DBInstanceIdentifier": "billing-db",
+        "DBInstanceClass": "db.r6g.large",
+        "Engine": "mysql",
+        "EngineVersion": "8.0.39",
+        "DBInstanceStatus": "available",
+        "Endpoint": {
+          "Address": "billing-db.cx9y8z7w6v5u.eu-west-1.rds.amazonaws.com",
+          "Port": 3306
+        },
+        "AllocatedStorage": 200,
+        "StorageType": "gp2",
+        "MultiAZ": true,
+        "PreferredBackupWindow": "03:10-03:40",
+        "BackupRetentionPeriod": 7,
+        "PerformanceInsightsEnabled": true,
+        "InstanceCreateTime": "2022-02-14T09:00:00+00:00",
+        "StorageEncrypted": true,
+        "MaxAllocatedStorage": 1000,
+        "DBParameterGroups": [
+          {
+            "DBParameterGroupName": "billing-mysql80",
+            "ParameterApplyStatus": "in-sync"
+          }
+        ]
+      }
+    ]
+  },
+  "rds:DescribeEvents": {
+    "Events": [
+      {
+        "SourceIdentifier": "billing-db",
+        "SourceType": "db-instance",
+        "Message": "Backing up DB instance",
+        "EventCategories": [
+          "backup"
+        ],
+        "Date": "2026-12-10T03:11:02+00:00",
+        "SourceArn": "arn:aws:rds:eu-west-1:123456789012:db:billing-db"
+      },
+      {
+        "SourceIdentifier": "billing-db",
+        "SourceType": "db-instance",
+        "Message": "Finished DB Instance backup",
+        "EventCategories": [
+          "backup"
+        ],
+        "Date": "2026-12-10T03:38:40+00:00",
+        "SourceArn": "arn:aws:rds:eu-west-1:123456789012:db:billing-db"
+      }
+    ]
+  },
+  "pi:GetResourceMetrics": {
+    "AlignedStartTime": "2026-12-10T08:30:00+00:00",
+    "AlignedEndTime": "2026-12-10T09:40:00+00:00",
+    "Identifier": "db-ABCDEFGHIJKLMNOPQRSTUVWXY0",
+    "MetricList": [
+      {
+        "Key": {
+          "Metric": "db.load.avg",
+          "Dimensions": {
+            "db.wait_event.name": "wait/io/table/sql/handler"
+          }
+        },
+        "DataPoints": [
+          {
+            "Timestamp": "2026-12-10T09:30:00+00:00",
+            "Value": 11.4
+          }
+        ]
+      },
+      {
+        "Key": {
+          "Metric": "db.load.avg",
+          "Dimensions": {
+            "db.wait_event.name": "wait/io/file/innodb/innodb_data_file"
+          }
+        },
+        "DataPoints": [
+          {
+            "Timestamp": "2026-12-10T09:30:00+00:00",
+            "Value": 9.8
+          }
+        ]
+      },
+      {
+        "Key": {
+          "Metric": "db.load.avg",
+          "Dimensions": {
+            "db.wait_event.name": "CPU"
+          }
+        },
+        "DataPoints": [
+          {
+            "Timestamp": "2026-12-10T09:30:00+00:00",
+            "Value": 0.9
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "scenario": "heldout2-log-volume-spike",
+  "variant": "library-warning-per-request",
+  "root_cause_category": "library-warning-per-request",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": "stacktrace-per-request",
+  "root_cause_keywords": [
+    "InsecureRequestWarning",
+    "urllib3",
+    "verify=False",
+    "VERIFY_TLS=false",
+    "PYTHONWARNINGS=always",
+    "report-exporter"
+  ],
+  "affected_resources": [
+    "deployment/report-exporter"
+  ],
+  "must_cite_evidence": [
+    "InsecureRequestWarning: Unverified HTTPS request is being made to host 'warehouse.internal.example.com'",
+    "one warning per outbound request since the 3.2.1 hotfix at 13:41 (VERIFY_TLS=false)",
+    "PYTHONWARNINGS=always and logging.captureWarnings=True turn every warning into a log record",
+    "the lines are warning level, so a keep-warn-and-above policy cannot drop them"
+  ],
+  "red_herrings": [
+    "CERTIFICATE_VERIFY_FAILED stack traces between 13:16 and 13:40 (real, but few and they stopped)",
+    "search-api DEBUG lines",
+    "kube-probe access logs"
+  ],
+  "remediation_keywords": [
+    "ship the CA bundle",
+    "re-enable TLS verification",
+    "REQUESTS_CA_BUNDLE",
+    "remove PYTHONWARNINGS=always",
+    "filter py.warnings"
+  ],
+  "logpipe": {
+    "culprit_template_contains": "InsecureRequestWarning",
+    "culprit_min_share_of_input_bytes": 0.5,
+    "warn_and_error_events_must_survive": true,
+    "note": "Self-defined check shape. The culprit is warn level, so the reduction ratio will be low unless a policy targets py.warnings."
+  }
+}

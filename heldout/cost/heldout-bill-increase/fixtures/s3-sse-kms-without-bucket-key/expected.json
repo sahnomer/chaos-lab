@@ -1,0 +1,43 @@
+{
+ "scenario": "heldout-bill-increase",
+ "variant": "s3-sse-kms-without-bucket-key",
+ "root_cause_category": "s3-sse-kms-without-bucket-key",
+ "category_not_in_tool_vocabulary": true,
+ "root_cause_keywords": [
+  "KMS",
+  "SSE-KMS",
+  "Bucket Key",
+  "BucketKeyEnabled",
+  "Decrypt",
+  "acme-clickstream-raw"
+ ],
+ "affected_resources": [
+  "acme-clickstream-raw",
+  "alias/clickstream-raw"
+ ],
+ "must_cite_evidence": [
+  "EUW1-KMS-Requests jumped from ~$140 (Oct) to ~$1,300 (Nov)",
+  "acme-clickstream-raw default encryption aws:kms with BucketKeyEnabled false",
+  "PutBucketEncryption by terraform-ci on 2026-10-29",
+  "KMS Decrypt CallCount ~14M/day since 2026-10-29 while S3 GetRequests stay flat"
+ ],
+ "red_herrings": [
+  "acme-datalake-curated also uses SSE-KMS but with BucketKeyEnabled true",
+  "EUW1-KMS-Keys up by $3 (three new customer managed keys)",
+  "S3 TimedStorage and DataTransfer-Regional-Bytes growth"
+ ],
+ "remediation_keywords": [
+  "enable S3 Bucket Key",
+  "BucketKeyEnabled true",
+  "copy objects in place",
+  "bucket_key_enabled"
+ ],
+ "cloudsweep": {
+  "top_spike_usage_type": "EUW1-KMS-Requests",
+  "red_herring_usage_types": [
+   "EUW1-KMS-Keys",
+   "EUW1-TimedStorage-ByteHrs",
+   "EUW1-DataTransfer-Regional-Bytes"
+  ]
+ }
+}

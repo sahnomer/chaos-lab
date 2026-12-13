@@ -1,0 +1,33 @@
+{
+  "scenario": "heldout2-image-pull-failing",
+  "variant": "pull-secret-in-other-namespace",
+  "root_cause_category": "registry-auth-failure",
+  "root_cause_keywords": [
+    "imagePullSecrets",
+    "harbor-robot-integrations",
+    "namespace",
+    "partner-sync",
+    "not found",
+    "anonymous pull"
+  ],
+  "affected_resources": [
+    "deployment/edi-gateway"
+  ],
+  "must_cite_evidence": [
+    "Unable to retrieve some image pull secrets (harbor-robot-integrations)",
+    "secret harbor-robot-integrations exists only in namespace integrations, not in partner-sync",
+    "pull access denied ... insufficient_scope: authorization failed",
+    "the same image pulls fine in namespace integrations with the robot account (06:12 today)"
+  ],
+  "red_herrings": [
+    "Harbor robot secret rotated on 2026-12-04 (the rotated secret works in integrations)",
+    "'repository does not exist' wording in the pull error (the repository and tag exist)",
+    "envoy sidecar pulls fine from Docker Hub"
+  ],
+  "remediation_keywords": [
+    "copy the pull secret into partner-sync",
+    "ExternalSecret in the new namespace",
+    "service account imagePullSecrets",
+    "chart creates the secret"
+  ]
+}

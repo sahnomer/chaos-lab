@@ -1,0 +1,1166 @@
+{
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "ledger-stream",
+        "namespace": "ledger",
+        "uid": "6288a2ac-5699-4770-92b2-a357db4729a8",
+        "generation": 14,
+        "creationTimestamp": "2025-06-02T08:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "ledger-stream",
+          "app.kubernetes.io/part-of": "ledger",
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "14",
+          "meta.helm.sh/release-name": "ledger-stream",
+          "meta.helm.sh/release-namespace": "ledger"
+        }
+      },
+      "spec": {
+        "replicas": 3,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "ledger-stream"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": 1,
+            "maxUnavailable": 0
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "ledger-stream",
+              "app.kubernetes.io/part-of": "ledger"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "ledger-stream",
+            "terminationGracePeriodSeconds": 60,
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream:5.8.2",
+                "env": [
+                  {
+                    "name": "JAVA_TOOL_OPTIONS",
+                    "value": "-Xms1792m -Xmx1792m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Xlog:gc*:stdout:time,level,tags"
+                  },
+                  {
+                    "name": "KAFKA_BOOTSTRAP",
+                    "value": "b-1.ledger-msk.example.kafka.eu-west-1.amazonaws.com:9098"
+                  },
+                  {
+                    "name": "STATE_DIR",
+                    "value": "/var/lib/kafka-streams"
+                  }
+                ],
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "ledger-stream-config"
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "name": "metrics",
+                    "containerPort": 9404,
+                    "protocol": "TCP"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "1",
+                    "memory": "2Gi"
+                  },
+                  "limits": {
+                    "memory": "2Gi"
+                  }
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health/ready",
+                    "port": 8080
+                  },
+                  "periodSeconds": 10,
+                  "failureThreshold": 3
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/health/live",
+                    "port": 8080
+                  },
+                  "periodSeconds": 20,
+                  "failureThreshold": 6,
+                  "initialDelaySeconds": 90
+                },
+                "volumeMounts": [
+                  {
+                    "name": "state",
+                    "mountPath": "/var/lib/kafka-streams"
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "state",
+                "emptyDir": {
+                  "sizeLimit": "20Gi"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 14,
+        "replicas": 3,
+        "updatedReplicas": 3,
+        "readyReplicas": 3,
+        "availableReplicas": 3,
+        "conditions": [
+          {
+            "type": "Progressing",
+            "status": "True",
+            "reason": "NewReplicaSetAvailable",
+            "message": "ReplicaSet \"ledger-stream-6d9c7b8f5d\" has successfully progressed.",
+            "lastUpdateTime": "2026-12-03T10:24:41Z",
+            "lastTransitionTime": "2026-12-03T10:20:00Z"
+          },
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability.",
+            "lastUpdateTime": "2026-12-03T10:24:41Z",
+            "lastTransitionTime": "2026-12-03T10:24:41Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "ledger-stream-7f6b9d4c8",
+        "namespace": "ledger",
+        "uid": "99828c23-ad60-4012-9198-e47ba1ff7536",
+        "creationTimestamp": "2026-11-12T13:41:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "ledger-stream",
+          "app.kubernetes.io/part-of": "ledger",
+          "pod-template-hash": "7f6b9d4c8"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "13",
+          "deployment.kubernetes.io/desired-replicas": "1",
+          "deployment.kubernetes.io/max-replicas": "2",
+          "kubernetes.io/change-cause": "helm upgrade ledger-stream 5.8.2"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "ledger-stream",
+            "uid": "6288a2ac-5699-4770-92b2-a357db4729a8",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 0,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "ledger-stream",
+            "pod-template-hash": "7f6b9d4c8"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "ledger-stream",
+              "app.kubernetes.io/part-of": "ledger",
+              "pod-template-hash": "7f6b9d4c8"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "ledger-stream",
+            "terminationGracePeriodSeconds": 60,
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream:5.8.2",
+                "env": [
+                  {
+                    "name": "JAVA_TOOL_OPTIONS",
+                    "value": "-XX:MaxRAMPercentage=60.0 -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Xlog:gc*:stdout:time,level,tags"
+                  },
+                  {
+                    "name": "KAFKA_BOOTSTRAP",
+                    "value": "b-1.ledger-msk.example.kafka.eu-west-1.amazonaws.com:9098"
+                  },
+                  {
+                    "name": "STATE_DIR",
+                    "value": "/var/lib/kafka-streams"
+                  }
+                ],
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "ledger-stream-config"
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "name": "metrics",
+                    "containerPort": 9404,
+                    "protocol": "TCP"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "1",
+                    "memory": "2Gi"
+                  },
+                  "limits": {
+                    "memory": "2Gi"
+                  }
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health/ready",
+                    "port": 8080
+                  },
+                  "periodSeconds": 10,
+                  "failureThreshold": 3
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/health/live",
+                    "port": 8080
+                  },
+                  "periodSeconds": 20,
+                  "failureThreshold": 6,
+                  "initialDelaySeconds": 90
+                },
+                "volumeMounts": [
+                  {
+                    "name": "state",
+                    "mountPath": "/var/lib/kafka-streams"
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "state",
+                "emptyDir": {
+                  "sizeLimit": "20Gi"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 0,
+        "fullyLabeledReplicas": 0,
+        "readyReplicas": 0,
+        "availableReplicas": 0,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "ledger-stream-6d9c7b8f5d",
+        "namespace": "ledger",
+        "uid": "67ef4acf-e12e-43e7-87ea-907c8bf23a67",
+        "creationTimestamp": "2026-12-03T10:20:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "ledger-stream",
+          "app.kubernetes.io/part-of": "ledger",
+          "pod-template-hash": "6d9c7b8f5d"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "14",
+          "deployment.kubernetes.io/desired-replicas": "3",
+          "deployment.kubernetes.io/max-replicas": "4",
+          "kubernetes.io/change-cause": "helm upgrade ledger-stream: tune heap - pin Xms=Xmx to stop heap resizing (LEDG-412)"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "ledger-stream",
+            "uid": "6288a2ac-5699-4770-92b2-a357db4729a8",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "ledger-stream",
+            "pod-template-hash": "6d9c7b8f5d"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "ledger-stream",
+              "app.kubernetes.io/part-of": "ledger",
+              "pod-template-hash": "6d9c7b8f5d"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "ledger-stream",
+            "terminationGracePeriodSeconds": 60,
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream:5.8.2",
+                "env": [
+                  {
+                    "name": "JAVA_TOOL_OPTIONS",
+                    "value": "-Xms1792m -Xmx1792m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Xlog:gc*:stdout:time,level,tags"
+                  },
+                  {
+                    "name": "KAFKA_BOOTSTRAP",
+                    "value": "b-1.ledger-msk.example.kafka.eu-west-1.amazonaws.com:9098"
+                  },
+                  {
+                    "name": "STATE_DIR",
+                    "value": "/var/lib/kafka-streams"
+                  }
+                ],
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "ledger-stream-config"
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "name": "metrics",
+                    "containerPort": 9404,
+                    "protocol": "TCP"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "1",
+                    "memory": "2Gi"
+                  },
+                  "limits": {
+                    "memory": "2Gi"
+                  }
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health/ready",
+                    "port": 8080
+                  },
+                  "periodSeconds": 10,
+                  "failureThreshold": 3
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/health/live",
+                    "port": 8080
+                  },
+                  "periodSeconds": 20,
+                  "failureThreshold": 6,
+                  "initialDelaySeconds": 90
+                },
+                "volumeMounts": [
+                  {
+                    "name": "state",
+                    "mountPath": "/var/lib/kafka-streams"
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "state",
+                "emptyDir": {
+                  "sizeLimit": "20Gi"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 3,
+        "fullyLabeledReplicas": 3,
+        "readyReplicas": 3,
+        "availableReplicas": 3,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "ledger-stream-6d9c7b8f5d-x8kqv",
+        "namespace": "ledger",
+        "uid": "20b09b42-152e-4254-9553-021fa829bffc",
+        "creationTimestamp": "2026-12-03T10:20:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "ledger-stream",
+          "app.kubernetes.io/part-of": "ledger",
+          "pod-template-hash": "6d9c7b8f5d"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "ledger-stream-6d9c7b8f5d",
+            "uid": "3f5b0f9a-a270-46d8-af5c-ca2e514911ae",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "ledger-stream",
+        "terminationGracePeriodSeconds": 60,
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream:5.8.2",
+            "env": [
+              {
+                "name": "JAVA_TOOL_OPTIONS",
+                "value": "-Xms1792m -Xmx1792m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Xlog:gc*:stdout:time,level,tags"
+              },
+              {
+                "name": "KAFKA_BOOTSTRAP",
+                "value": "b-1.ledger-msk.example.kafka.eu-west-1.amazonaws.com:9098"
+              },
+              {
+                "name": "STATE_DIR",
+                "value": "/var/lib/kafka-streams"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "ledger-stream-config"
+                }
+              }
+            ],
+            "ports": [
+              {
+                "name": "metrics",
+                "containerPort": 9404,
+                "protocol": "TCP"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "2Gi"
+              },
+              "limits": {
+                "memory": "2Gi"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/health/ready",
+                "port": 8080
+              },
+              "periodSeconds": 10,
+              "failureThreshold": 3
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health/live",
+                "port": 8080
+              },
+              "periodSeconds": 20,
+              "failureThreshold": 6,
+              "initialDelaySeconds": 90
+            },
+            "volumeMounts": [
+              {
+                "name": "state",
+                "mountPath": "/var/lib/kafka-streams"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "state",
+            "emptyDir": {
+              "sizeLimit": "20Gi"
+            }
+          }
+        ],
+        "nodeName": "ip-10-40-11-23.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-03T10:20:00Z",
+        "podIP": "10.40.11.87",
+        "podIPs": [
+          {
+            "ip": "10.40.11.87"
+          }
+        ],
+        "hostIP": "10.40.11.23",
+        "hostIPs": [
+          {
+            "ip": "10.40.11.23"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:28:20Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:28:20Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:28:20Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:28:20Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:28:20Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream:5.8.2",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream@sha256:3adf73add2e359e9f21c66e536f8ba971cbf1b800ae84a9d8b02e2bdd93ea166",
+            "ready": true,
+            "started": true,
+            "restartCount": 4,
+            "containerID": "containerd://61d09dea9dc3bd0b3b1349991c8542edb28f7820e948c1e866ece65e83d5e527",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-07T08:28:20Z"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 137,
+                "reason": "OOMKilled",
+                "startedAt": "2026-12-04T17:26:51Z",
+                "finishedAt": "2026-12-07T08:28:18Z",
+                "containerID": "containerd://b532275795a823c3863c86153620b52b7aace9be43abcd7e09001cbbab6ec664"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "ledger-stream-6d9c7b8f5d-m2tzn",
+        "namespace": "ledger",
+        "uid": "7934b8c0-43a7-4295-82ed-926772c9d16b",
+        "creationTimestamp": "2026-12-03T10:21:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "ledger-stream",
+          "app.kubernetes.io/part-of": "ledger",
+          "pod-template-hash": "6d9c7b8f5d"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "ledger-stream-6d9c7b8f5d",
+            "uid": "3f5b0f9a-a270-46d8-af5c-ca2e514911ae",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "ledger-stream",
+        "terminationGracePeriodSeconds": 60,
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream:5.8.2",
+            "env": [
+              {
+                "name": "JAVA_TOOL_OPTIONS",
+                "value": "-Xms1792m -Xmx1792m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Xlog:gc*:stdout:time,level,tags"
+              },
+              {
+                "name": "KAFKA_BOOTSTRAP",
+                "value": "b-1.ledger-msk.example.kafka.eu-west-1.amazonaws.com:9098"
+              },
+              {
+                "name": "STATE_DIR",
+                "value": "/var/lib/kafka-streams"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "ledger-stream-config"
+                }
+              }
+            ],
+            "ports": [
+              {
+                "name": "metrics",
+                "containerPort": 9404,
+                "protocol": "TCP"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "2Gi"
+              },
+              "limits": {
+                "memory": "2Gi"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/health/ready",
+                "port": 8080
+              },
+              "periodSeconds": 10,
+              "failureThreshold": 3
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health/live",
+                "port": 8080
+              },
+              "periodSeconds": 20,
+              "failureThreshold": 6,
+              "initialDelaySeconds": 90
+            },
+            "volumeMounts": [
+              {
+                "name": "state",
+                "mountPath": "/var/lib/kafka-streams"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "state",
+            "emptyDir": {
+              "sizeLimit": "20Gi"
+            }
+          }
+        ],
+        "nodeName": "ip-10-40-42-170.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-03T10:21:00Z",
+        "podIP": "10.40.42.15",
+        "podIPs": [
+          {
+            "ip": "10.40.42.15"
+          }
+        ],
+        "hostIP": "10.40.42.170",
+        "hostIPs": [
+          {
+            "ip": "10.40.42.170"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T09:05:20Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T09:05:20Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T09:05:20Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T09:05:20Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T09:05:20Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream:5.8.2",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream@sha256:3adf73add2e359e9f21c66e536f8ba971cbf1b800ae84a9d8b02e2bdd93ea166",
+            "ready": true,
+            "started": true,
+            "restartCount": 3,
+            "containerID": "containerd://b9d6024e8450a3349f3f4bfeb64c726d4c923e27a88d055353b60aa0a4c45a4f",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-07T09:05:20Z"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 137,
+                "reason": "OOMKilled",
+                "startedAt": "2026-12-04T17:38:49Z",
+                "finishedAt": "2026-12-07T09:05:18Z",
+                "containerID": "containerd://2a699634f49ed1135199de8b42613d93c4a9b15afe3ab430b9e1f6d0de393425"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "ledger-stream-6d9c7b8f5d-qd7wl",
+        "namespace": "ledger",
+        "uid": "08a7ae5a-c3a2-4984-a69e-e3f8d23a27d1",
+        "creationTimestamp": "2026-12-03T10:22:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "ledger-stream",
+          "app.kubernetes.io/part-of": "ledger",
+          "pod-template-hash": "6d9c7b8f5d"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "ledger-stream-6d9c7b8f5d",
+            "uid": "3f5b0f9a-a270-46d8-af5c-ca2e514911ae",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "ledger-stream",
+        "terminationGracePeriodSeconds": 60,
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream:5.8.2",
+            "env": [
+              {
+                "name": "JAVA_TOOL_OPTIONS",
+                "value": "-Xms1792m -Xmx1792m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Xlog:gc*:stdout:time,level,tags"
+              },
+              {
+                "name": "KAFKA_BOOTSTRAP",
+                "value": "b-1.ledger-msk.example.kafka.eu-west-1.amazonaws.com:9098"
+              },
+              {
+                "name": "STATE_DIR",
+                "value": "/var/lib/kafka-streams"
+              }
+            ],
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "ledger-stream-config"
+                }
+              }
+            ],
+            "ports": [
+              {
+                "name": "metrics",
+                "containerPort": 9404,
+                "protocol": "TCP"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "2Gi"
+              },
+              "limits": {
+                "memory": "2Gi"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/health/ready",
+                "port": 8080
+              },
+              "periodSeconds": 10,
+              "failureThreshold": 3
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health/live",
+                "port": 8080
+              },
+              "periodSeconds": 20,
+              "failureThreshold": 6,
+              "initialDelaySeconds": 90
+            },
+            "volumeMounts": [
+              {
+                "name": "state",
+                "mountPath": "/var/lib/kafka-streams"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "state",
+            "emptyDir": {
+              "sizeLimit": "20Gi"
+            }
+          }
+        ],
+        "nodeName": "ip-10-40-73-9.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-03T10:22:00Z",
+        "podIP": "10.40.73.201",
+        "podIPs": [
+          {
+            "ip": "10.40.73.201"
+          }
+        ],
+        "hostIP": "10.40.73.9",
+        "hostIPs": [
+          {
+            "ip": "10.40.73.9"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:37:20Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:37:20Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:37:20Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:37:20Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:37:20Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream:5.8.2",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream@sha256:3adf73add2e359e9f21c66e536f8ba971cbf1b800ae84a9d8b02e2bdd93ea166",
+            "ready": true,
+            "started": true,
+            "restartCount": 4,
+            "containerID": "containerd://32ac3ee111dca4a80e9cdedfe4cd86f8e77c46707c9e55843fb3ca16b799922e",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-07T08:37:20Z"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 137,
+                "reason": "OOMKilled",
+                "startedAt": "2026-12-04T17:29:49Z",
+                "finishedAt": "2026-12-07T08:37:18Z",
+                "containerID": "containerd://4151dd924a2131596978b55415f3ca2593cbd9d81e137b01fe2684b39ddbcb2c"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "ledger-stream-config",
+        "namespace": "ledger",
+        "uid": "7e2c5fb5-2d25-4af7-a535-c98bca52d76c",
+        "creationTimestamp": "2025-06-02T08:00:00Z",
+        "resourceVersion": "882193311",
+        "annotations": {
+          "meta.helm.sh/release-name": "ledger-stream"
+        },
+        "managedFields": [
+          {
+            "manager": "helm",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "time": "2026-12-05T13:02:10Z"
+          }
+        ]
+      },
+      "data": {
+        "COMMIT_INTERVAL_MS": "1000",
+        "NUM_STREAM_THREADS": "4",
+        "CACHE_MAX_BYTES_BUFFERING": "67108864",
+        "ROCKSDB_BLOCK_CACHE_MB": "64",
+        "TOPIC_IN": "ledger.postings.v3",
+        "TOPIC_OUT": "ledger.balances.v3"
+      }
+    },
+    {
+      "apiVersion": "autoscaling/v2",
+      "kind": "HorizontalPodAutoscaler",
+      "metadata": {
+        "name": "ledger-stream",
+        "namespace": "ledger",
+        "uid": "fb20640d-1a93-443a-9746-81b60e81a226",
+        "creationTimestamp": "2025-06-02T08:00:00Z"
+      },
+      "spec": {
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "ledger-stream"
+        },
+        "minReplicas": 3,
+        "maxReplicas": 3,
+        "metrics": [
+          {
+            "type": "Resource",
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "type": "Utilization",
+                "averageUtilization": 70
+              }
+            }
+          }
+        ]
+      },
+      "status": {
+        "currentReplicas": 3,
+        "desiredReplicas": 3,
+        "currentMetrics": [
+          {
+            "type": "Resource",
+            "resource": {
+              "name": "cpu",
+              "current": {
+                "averageUtilization": 41,
+                "averageValue": "412m"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ledger-stream-6d9c7b8f5d-x8kqv.800537d34c632d3b",
+        "namespace": "ledger",
+        "creationTimestamp": "2026-12-07T08:28:30Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "ledger",
+        "name": "ledger-stream-6d9c7b8f5d-x8kqv",
+        "apiVersion": "v1"
+      },
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: Get \"http://10.40.11.87:8080/health/ready\": dial tcp 10.40.11.87:8080: connect: connection refused",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-40-11-23.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-07T08:28:30Z",
+      "lastTimestamp": "2026-12-07T08:29:10Z",
+      "count": 5,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-40-11-23.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ledger-stream-6d9c7b8f5d-x8kqv.b07c58bc1648d233",
+        "namespace": "ledger",
+        "creationTimestamp": "2026-12-07T08:28:19Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "ledger",
+        "name": "ledger-stream-6d9c7b8f5d-x8kqv",
+        "apiVersion": "v1"
+      },
+      "reason": "Pulled",
+      "message": "Container image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/ledger-stream:5.8.2\" already present on machine",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-40-11-23.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-07T08:28:19Z",
+      "lastTimestamp": "2026-12-07T08:28:19Z",
+      "count": 1,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-40-11-23.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ledger-stream-6d9c7b8f5d-x8kqv.29db4f4f514e9fdd",
+        "namespace": "ledger",
+        "creationTimestamp": "2026-12-07T08:28:19Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "ledger",
+        "name": "ledger-stream-6d9c7b8f5d-x8kqv",
+        "apiVersion": "v1"
+      },
+      "reason": "Created",
+      "message": "Created container: app",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-40-11-23.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-07T08:28:19Z",
+      "lastTimestamp": "2026-12-07T08:28:19Z",
+      "count": 1,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-40-11-23.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ledger-stream-6d9c7b8f5d-x8kqv.702c3c59ddb460f6",
+        "namespace": "ledger",
+        "creationTimestamp": "2026-12-07T08:28:20Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "ledger",
+        "name": "ledger-stream-6d9c7b8f5d-x8kqv",
+        "apiVersion": "v1"
+      },
+      "reason": "Started",
+      "message": "Started container app",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-40-11-23.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-07T08:28:20Z",
+      "lastTimestamp": "2026-12-07T08:28:20Z",
+      "count": 1,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-40-11-23.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ledger-stream-6d9c7b8f5d-m2tzn.4a9c4cd68fbebda8",
+        "namespace": "ledger",
+        "creationTimestamp": "2026-12-07T09:05:33Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "ledger",
+        "name": "ledger-stream-6d9c7b8f5d-m2tzn",
+        "apiVersion": "v1"
+      },
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-40-42-170.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-07T09:05:33Z",
+      "lastTimestamp": "2026-12-07T09:06:03Z",
+      "count": 4,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-40-42-170.eu-west-1.compute.internal"
+    }
+  ]
+}

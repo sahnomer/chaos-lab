@@ -1,0 +1,47 @@
+id: heldout-latency-timeouts
+title: "Held-out: p99 latency spikes and client timeouts, no restarts"
+category: kubernetes
+severity: high
+symptoms:
+  - p99 latency jumps from <100 ms to seconds while p50 barely moves
+  - Callers log timeouts; readiness probes time out intermittently
+  - No pod restarts, no OOMKills; average CPU looks fine
+tags: [latency, cpu, cfs, throttling, dns, coredns, ndots, eks, heldout]
+consumers: [kdoctor, sre-agent]
+# Held-out (blind) case: written without reading any tool source. Fixtures: heldout/_tools/gen_k8s_latency.py
+source:
+  - variant: cpu-cfs-throttling
+    fidelity: "inspired by (CFS quota throttling at low average utilisation; Go GOMAXPROCS = node cores under a small limit)"
+    urls:
+      - https://github.com/kubernetes/kubernetes/issues/67577
+      - https://erickhun.com/posts/kubernetes-faster-services-no-cpu-limits/
+      - https://www.uber.com/blog/avoiding-cpu-throttling-in-a-containerized-environment/
+      - https://aws.amazon.com/blogs/containers/using-prometheus-to-avoid-disasters-with-kubernetes-cpu-limits
+  - variant: dns-ndots-resolver-throttling
+    fidelity: "composite (Zalando ndots:5 DNS postmortem + AWS VPC resolver 1024 pps/ENI limit seen as linklocal_allowance_exceeded)"
+    urls:
+      - https://github.com/zalando-incubator/kubernetes-on-aws/blob/dev/docs/postmortems/jan-2019-dns-outage.md
+      - https://aws.amazon.com/blogs/mt/monitoring-coredns-for-dns-throttling-issues-using-aws-open-source-monitoring-services
+      - https://docs.aws.amazon.com/eks/latest/best-practices/monitoring_eks_workloads_for_network_performance_issues.html
+      - https://builder.aws.com/content/3MSC7LXBLEFOFkScsFjcTBo6SPC/intermittent-dns-failures-in-eks-it-was-ndots-and-conntrack-exhaustion-not-coredns
+variants:
+  - id: cpu-cfs-throttling
+    summary: search-api (Go, GOMAXPROCS=16 on 16-vCPU nodes) has a 1-core CPU limit; at peak traffic CFS throttles 55-70% of periods while average usage is ~0.5 core
+    root_cause: CPU limit + runtime parallelism burn the 100 ms CFS quota in bursts; requests stall until the next period, inflating tail latency
+    distinguishing_evidence:
+      - container_cpu_cfs_throttled_periods_total / container_cpu_cfs_periods_total > 50% during the spike
+      - container_cpu_usage_cores ~0.5 vs a limit of 1; node CPU ~30% (no contention)
+      - p99 rises with traffic, p50 flat; HPA (70% of request) never fires
+    remediation:
+      - Remove or raise the CPU limit (keep the request); set GOMAXPROCS from the quota (automaxprocs)
+      - Alert on throttled-period ratio, not just CPU utilisation
+  - id: dns-ndots-resolver-throttling
+    summary: Karpenter consolidation put both CoreDNS replicas on one node; ndots:5 search-path expansion multiplies upstream queries and the node's ENI exceeds the VPC resolver's link-local packet allowance
+    root_cause: DNS queries dropped at the per-ENI 1024 pps link-local limit (linklocal_allowance_exceeded), amplified by ndots:5 and missing CoreDNS spreading
+    distinguishing_evidence:
+      - '"lookup <aws endpoint> on 172.20.0.10:53: i/o timeout" in checkout-api; CoreDNS forward i/o timeouts to 10.0.0.2:53'
+      - linklocal_allowance_exceeded increases only on the node hosting both CoreDNS pods, from 09:18
+      - ~78% NXDOMAIN responses; p99 pinned at ~5 s (resolver timeout); CoreDNS CPU low
+    remediation:
+      - Spread CoreDNS (required anti-affinity / topologySpreadConstraints), scale it, or deploy NodeLocal DNSCache
+      - Cut search-path amplification (ndots:2 or FQDNs with a trailing dot)

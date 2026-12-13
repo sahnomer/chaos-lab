@@ -1,0 +1,40 @@
+id: heldout2-pods-pending
+title: "Held-out 2: pods stay Pending while the cluster has spare capacity elsewhere"
+category: kubernetes
+severity: high
+symptoms:
+  - New pods stay Pending with FailedScheduling events
+  - Rollout or scale-out does not finish
+tags: [scheduling, pending, karpenter, heldout-2]
+consumers: [kdoctor, sre-agent]
+variants:
+  - id: anti-affinity-selector-too-broad
+    summary: A required pod anti-affinity that selects a shared part-of label repels a newly co-located workload, so a fixed node pool has no eligible node
+    root_cause: search-api's requiredDuringScheduling anti-affinity matches app.kubernetes.io/part-of=search; the new search-ingest pods carry the same label and took the two free nodes of the fixed 6-node pool
+    distinguishing_evidence:
+      - "'6 node(s) didn't match pod anti-affinity rules' on exactly the search pool"
+      - search-ingest (part-of=search) was installed the day before onto the search pool
+      - The pool is a fixed managed node group; Karpenter reports it cannot provision for pool=search
+    remediation:
+      - Select on app.kubernetes.io/name, or use preferred anti-affinity / topologySpreadConstraints; move search-ingest or grow the pool
+    source:
+      - url: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity
+        note: required anti-affinity is enforced symmetrically against any pod matching the selector
+      - url: https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints
+        note: the recommended alternative for spreading replicas
+    fidelity: inspired by documented scheduler behaviour (no single public postmortem)
+  - id: karpenter-nodepool-limit
+    summary: Karpenter refuses to launch nodes because the NodePool cpu limit, set when the cluster was small, is nearly reached
+    root_cause: NodePool default has limits.cpu 400 from 2025; organic growth brought usage to 368 vCPU, so no 16-vCPU instance fits when KEDA scales order-workers to 60
+    distinguishing_evidence:
+      - "Karpenter: 'all available instance types exceed limits for nodepool' on the pending pods"
+      - NodePool status.resources cpu 368 against limits cpu 400
+      - The earlier InsufficientInstanceCapacity was resolved by launching another instance type
+    remediation:
+      - Raise the NodePool limit or add a second NodePool; alert on karpenter_nodepools_usage vs limit; cap KEDA maxReplicaCount to what the pool allows
+    source:
+      - url: https://karpenter.sh/docs/concepts/nodepools/
+        note: limits stop Karpenter from creating new instances once exceeded
+      - url: https://karpenter.sh/docs/troubleshooting/
+        note: troubleshooting provisioning failures
+    fidelity: faithful to the documented behaviour; Karpenter log and event wording is best-effort

@@ -1,0 +1,287 @@
+{
+  "elbv2:DescribeLoadBalancers": {
+    "LoadBalancers": [
+      {
+        "LoadBalancerArn": "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/net/k8s-edge-gateway-4f1c2a9b7e/0a1b2c3d4e5f6789",
+        "DNSName": "k8s-edge-gateway-4f1c2a9b7e-0a1b2c3d4e5f6789.elb.us-west-2.amazonaws.com",
+        "LoadBalancerName": "k8s-edge-gateway-4f1c2a9b7e",
+        "Scheme": "internet-facing",
+        "VpcId": "vpc-0123456789abcdef0",
+        "State": {
+          "Code": "active"
+        },
+        "Type": "network",
+        "IpAddressType": "ipv4",
+        "SecurityGroups": [
+          "sg-0d4c3b2a1f0e9d8c7"
+        ],
+        "AvailabilityZones": [
+          {
+            "ZoneName": "us-west-2a",
+            "SubnetId": "subnet-0puba1234567890"
+          },
+          {
+            "ZoneName": "us-west-2b",
+            "SubnetId": "subnet-0pubb1234567890"
+          },
+          {
+            "ZoneName": "us-west-2c",
+            "SubnetId": "subnet-0pubc1234567890"
+          }
+        ]
+      }
+    ]
+  },
+  "elbv2:DescribeTargetGroups": {
+    "TargetGroups": [
+      {
+        "TargetGroupArn": "arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/k8s-edge-gateway-5e2a7c1d9b/0f1e2d3c4b5a6978",
+        "TargetGroupName": "k8s-edge-gateway-5e2a7c1d9b",
+        "Protocol": "TCP",
+        "Port": 31443,
+        "VpcId": "vpc-0123456789abcdef0",
+        "HealthCheckProtocol": "HTTP",
+        "HealthCheckPort": "32118",
+        "HealthCheckEnabled": true,
+        "HealthCheckIntervalSeconds": 10,
+        "HealthCheckTimeoutSeconds": 6,
+        "HealthyThresholdCount": 2,
+        "UnhealthyThresholdCount": 2,
+        "HealthCheckPath": "/healthz",
+        "Matcher": {
+          "HttpCode": "200-399"
+        },
+        "LoadBalancerArns": [
+          "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/net/k8s-edge-gateway-4f1c2a9b7e/0a1b2c3d4e5f6789"
+        ],
+        "TargetType": "instance",
+        "IpAddressType": "ipv4"
+      }
+    ]
+  },
+  "elbv2:DescribeTargetHealth": {
+    "TargetHealthDescriptions": [
+      {
+        "Target": {
+          "Id": "i-098a8fa9665039ec9",
+          "Port": 31443
+        },
+        "HealthCheckPort": "32118",
+        "TargetHealth": {
+          "State": "unhealthy",
+          "Reason": "Target.FailedHealthChecks",
+          "Description": "Health checks failed"
+        }
+      },
+      {
+        "Target": {
+          "Id": "i-065c78d2e4fd8f53e",
+          "Port": 31443
+        },
+        "HealthCheckPort": "32118",
+        "TargetHealth": {
+          "State": "unhealthy",
+          "Reason": "Target.FailedHealthChecks",
+          "Description": "Health checks failed"
+        }
+      },
+      {
+        "Target": {
+          "Id": "i-0c633e19afd7fa77a",
+          "Port": 31443
+        },
+        "HealthCheckPort": "32118",
+        "TargetHealth": {
+          "State": "unhealthy",
+          "Reason": "Target.FailedHealthChecks",
+          "Description": "Health checks failed"
+        }
+      },
+      {
+        "Target": {
+          "Id": "i-0454cd4c70e0a168b",
+          "Port": 31443
+        },
+        "HealthCheckPort": "32118",
+        "TargetHealth": {
+          "State": "unhealthy",
+          "Reason": "Target.FailedHealthChecks",
+          "Description": "Health checks failed"
+        }
+      },
+      {
+        "Target": {
+          "Id": "i-044f7e8b073935ef9",
+          "Port": 31443
+        },
+        "HealthCheckPort": "32118",
+        "TargetHealth": {
+          "State": "unhealthy",
+          "Reason": "Target.FailedHealthChecks",
+          "Description": "Health checks failed"
+        }
+      },
+      {
+        "Target": {
+          "Id": "i-0d46a56bca219aaac",
+          "Port": 31443
+        },
+        "HealthCheckPort": "32118",
+        "TargetHealth": {
+          "State": "unhealthy",
+          "Reason": "Target.FailedHealthChecks",
+          "Description": "Health checks failed"
+        }
+      },
+      {
+        "Target": {
+          "Id": "i-01b1308825f7af580",
+          "Port": 31443
+        },
+        "HealthCheckPort": "32118",
+        "TargetHealth": {
+          "State": "unhealthy",
+          "Reason": "Target.FailedHealthChecks",
+          "Description": "Health checks failed"
+        }
+      },
+      {
+        "Target": {
+          "Id": "i-076a64acc3665cc73",
+          "Port": 31443
+        },
+        "HealthCheckPort": "32118",
+        "TargetHealth": {
+          "State": "unhealthy",
+          "Reason": "Target.FailedHealthChecks",
+          "Description": "Health checks failed"
+        }
+      },
+      {
+        "Target": {
+          "Id": "i-00e22486b431511c4",
+          "Port": 31443
+        },
+        "HealthCheckPort": "32118",
+        "TargetHealth": {
+          "State": "unhealthy",
+          "Reason": "Target.FailedHealthChecks",
+          "Description": "Health checks failed"
+        }
+      }
+    ]
+  },
+  "elbv2:DescribeTargetGroupAttributes": {
+    "Attributes": [
+      {
+        "Key": "preserve_client_ip.enabled",
+        "Value": "true"
+      },
+      {
+        "Key": "deregistration_delay.timeout_seconds",
+        "Value": "300"
+      },
+      {
+        "Key": "target_health_state.unhealthy.connection_termination.enabled",
+        "Value": "true"
+      },
+      {
+        "Key": "load_balancing.cross_zone.enabled",
+        "Value": "false"
+      }
+    ]
+  },
+  "ec2:DescribeSecurityGroups": {
+    "SecurityGroups": [
+      {
+        "GroupId": "sg-0b1a2c3d4e5f60718",
+        "GroupName": "eks-edge-usw2-node",
+        "Description": "EKS edge node group",
+        "VpcId": "vpc-0123456789abcdef0",
+        "OwnerId": "123456789012",
+        "IpPermissions": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 31443,
+            "ToPort": 31443,
+            "IpRanges": [
+              {
+                "CidrIp": "0.0.0.0/0",
+                "Description": "gateway NodePort (NLB, client IP preserved)"
+              }
+            ],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": []
+          },
+          {
+            "IpProtocol": "-1",
+            "IpRanges": [],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": [
+              {
+                "GroupId": "sg-0b1a2c3d4e5f60718",
+                "UserId": "123456789012",
+                "Description": "node to node"
+              }
+            ]
+          },
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 10250,
+            "ToPort": 10250,
+            "IpRanges": [],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": [
+              {
+                "GroupId": "sg-0c0c0c0c0c0c0c0c0",
+                "UserId": "123456789012",
+                "Description": "control plane"
+              }
+            ]
+          },
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 443,
+            "ToPort": 443,
+            "IpRanges": [],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": [
+              {
+                "GroupId": "sg-0c0c0c0c0c0c0c0c0",
+                "UserId": "123456789012",
+                "Description": "control plane"
+              }
+            ]
+          }
+        ],
+        "IpPermissionsEgress": [
+          {
+            "IpProtocol": "-1",
+            "IpRanges": [
+              {
+                "CidrIp": "0.0.0.0/0"
+              }
+            ],
+            "Ipv6Ranges": [],
+            "PrefixListIds": [],
+            "UserIdGroupPairs": []
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "eks-edge-usw2-node"
+          },
+          {
+            "Key": "managed-by",
+            "Value": "terraform"
+          }
+        ]
+      }
+    ]
+  }
+}

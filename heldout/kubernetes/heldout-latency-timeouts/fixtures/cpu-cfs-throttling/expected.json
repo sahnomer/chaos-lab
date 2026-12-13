@@ -1,0 +1,36 @@
+{
+ "scenario": "heldout-latency-timeouts",
+ "variant": "cpu-cfs-throttling",
+ "root_cause_category": "cpu-cfs-throttling",
+ "category_not_in_tool_vocabulary": true,
+ "root_cause_keywords": [
+  "throttl",
+  "CFS",
+  "cpu limit",
+  "quota",
+  "GOMAXPROCS"
+ ],
+ "affected_resources": [
+  "deployment/search-api"
+ ],
+ "must_cite_evidence": [
+  "container_cpu_cfs_throttled_periods_total / container_cpu_cfs_periods_total above 50% during the latency spike",
+  "average CPU usage ~0.5 cores, well below the 1-core limit",
+  "p99 latency rises while p50 stays flat",
+  "go_sched_gomaxprocs_threads 16 on 16-vCPU nodes with a 1-core CPU limit",
+  "HPA stays at 4 replicas because average utilisation (~51%) is under the 70% target"
+ ],
+ "red_herrings": [
+  "configmap/search-api-synonyms edited at 12:14 (an hour before the spike)",
+  "coredns pod restart at 10:41 with one upstream i/o timeout",
+  "slow query warnings from catalog-db (pre-existing baseline rate)"
+ ],
+ "remediation_keywords": [
+  "remove cpu limit",
+  "raise cpu limit",
+  "GOMAXPROCS",
+  "automaxprocs",
+  "throttling alert",
+  "HPA"
+ ]
+}

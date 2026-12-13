@@ -1,0 +1,308 @@
+{
+  "items": [
+    {
+      "apiVersion": "batch/v1",
+      "kind": "CronJob",
+      "metadata": {
+        "name": "invoice-backfill",
+        "namespace": "billing",
+        "uid": "9ed5b39c-04ce-42a3-ae5b-8f851fcbfcef",
+        "creationTimestamp": "2026-12-09T16:04:00Z",
+        "labels": {
+          "team": "billing-data"
+        },
+        "annotations": {
+          "description": "one-off backfill of tax_code for 2019-2025 invoices (BILL-1844), nightly window until done"
+        }
+      },
+      "spec": {
+        "schedule": "0 1 * * *",
+        "concurrencyPolicy": "Forbid",
+        "jobTemplate": {
+          "spec": {
+            "template": {
+              "spec": {
+                "containers": [
+                  {
+                    "name": "backfill",
+                    "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/invoice-tools:0.9.0",
+                    "args": [
+                      "backfill-tax-codes",
+                      "--batch-size=5000",
+                      "--no-throttle"
+                    ]
+                  }
+                ],
+                "restartPolicy": "Never"
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "lastScheduleTime": "2026-12-10T01:00:00Z",
+        "lastSuccessfulTime": "2026-12-10T06:02:11Z"
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "invoice-backfill-29421180",
+        "namespace": "billing",
+        "uid": "b075bbde-550d-4007-85b6-9a8362edb34b",
+        "creationTimestamp": "2026-12-10T01:00:00Z",
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "kind": "CronJob",
+            "name": "invoice-backfill",
+            "uid": "9ed5b39c-04ce-42a3-ae5b-8f851fcbfcef",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "template": {
+          "spec": {
+            "containers": [
+              {
+                "name": "backfill",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/invoice-tools:0.9.0",
+                "args": [
+                  "backfill-tax-codes",
+                  "--batch-size=5000",
+                  "--no-throttle"
+                ]
+              }
+            ],
+            "restartPolicy": "Never"
+          }
+        },
+        "backoffLimit": 1
+      },
+      "status": {
+        "startTime": "2026-12-10T01:00:02Z",
+        "completionTime": "2026-12-10T06:02:11Z",
+        "succeeded": 1,
+        "conditions": [
+          {
+            "type": "Complete",
+            "status": "True",
+            "lastProbeTime": "2026-12-10T06:02:11Z",
+            "lastTransitionTime": "2026-12-10T06:02:11Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "billing-api",
+        "namespace": "billing",
+        "uid": "beb946ad-4ee7-4406-bb9b-6ec6c82422fe",
+        "generation": 140,
+        "creationTimestamp": "2022-02-14T09:30:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "billing-api",
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "140"
+        }
+      },
+      "spec": {
+        "replicas": 6,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "billing-api"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "billing-api"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-api:2.31.0",
+                "env": [
+                  {
+                    "name": "DB_STATEMENT_TIMEOUT_MS",
+                    "value": "5000"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 140,
+        "replicas": 6,
+        "updatedReplicas": 6,
+        "readyReplicas": 6,
+        "availableReplicas": 6,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability.",
+            "lastUpdateTime": "2026-12-10T08:15:00Z",
+            "lastTransitionTime": "2026-12-10T08:15:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "billing-api-6d7c8b9f5",
+        "namespace": "billing",
+        "uid": "7f9cb1ea-448e-4226-8b9d-6863b3dbdc76",
+        "creationTimestamp": "2026-12-04T10:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "billing-api",
+          "pod-template-hash": "6d7c8b9f5"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "139",
+          "deployment.kubernetes.io/desired-replicas": "1",
+          "deployment.kubernetes.io/max-replicas": "2",
+          "kubernetes.io/change-cause": "billing-api 2.30.4"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "billing-api",
+            "uid": "beb946ad-4ee7-4406-bb9b-6ec6c82422fe",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 0,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "billing-api",
+            "pod-template-hash": "6d7c8b9f5"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "billing-api",
+              "pod-template-hash": "6d7c8b9f5"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-api:2.30.4",
+                "env": [
+                  {
+                    "name": "DB_STATEMENT_TIMEOUT_MS",
+                    "value": "5000"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 0,
+        "fullyLabeledReplicas": 0,
+        "readyReplicas": 0,
+        "availableReplicas": 0,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "billing-api-8f9e7d6c5",
+        "namespace": "billing",
+        "uid": "e5667bfe-3a8c-4721-a94e-e896661680b9",
+        "creationTimestamp": "2026-12-10T08:12:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "billing-api",
+          "pod-template-hash": "8f9e7d6c5"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "140",
+          "deployment.kubernetes.io/desired-replicas": "6",
+          "deployment.kubernetes.io/max-replicas": "7",
+          "kubernetes.io/change-cause": "billing-api 2.31.0: PDF invoice footer localisation"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "billing-api",
+            "uid": "beb946ad-4ee7-4406-bb9b-6ec6c82422fe",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 6,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "billing-api",
+            "pod-template-hash": "8f9e7d6c5"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "billing-api",
+              "pod-template-hash": "8f9e7d6c5"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-api:2.31.0",
+                "env": [
+                  {
+                    "name": "DB_STATEMENT_TIMEOUT_MS",
+                    "value": "5000"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 6,
+        "fullyLabeledReplicas": 6,
+        "readyReplicas": 6,
+        "availableReplicas": 6,
+        "observedGeneration": 1
+      }
+    }
+  ]
+}

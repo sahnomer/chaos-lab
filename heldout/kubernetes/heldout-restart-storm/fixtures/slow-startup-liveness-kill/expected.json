@@ -1,0 +1,36 @@
+{
+ "scenario": "heldout-restart-storm",
+ "variant": "slow-startup-liveness-kill",
+ "root_cause_category": "liveness-probe-too-aggressive",
+ "root_cause_keywords": [
+  "liveness",
+  "startup",
+  "warm-up",
+  "startupProbe",
+  "initialDelaySeconds",
+  "TARIFF_CACHE_PRELOAD"
+ ],
+ "affected_resources": [
+  "deployment/billing-worker"
+ ],
+ "must_cite_evidence": [
+  "Container billing-worker failed liveness probe, will be restarted",
+  "liveness initialDelaySeconds 20 + 3 x 10s => killed ~50s after start; no startupProbe",
+  "tariff cache warm-up reaches only ~44% before SIGTERM on every attempt",
+  "revision 22 adds TARIFF_CACHE_PRELOAD=full; old ReplicaSet (6.4.3) pods are healthy",
+  "ProgressDeadlineExceeded on billing-worker-7b5c9d6f4"
+ ],
+ "red_herrings": [
+  "new Secret billing-worker-sftp mounted in the same rollout (it exists and mounts fine)",
+  "slow tariff_rules SELECT warnings on billing-db (caused by the warm-up itself)",
+  "SFTP connection reset warnings on the old pods"
+ ],
+ "remediation_keywords": [
+  "startupProbe",
+  "failureThreshold",
+  "increase initialDelaySeconds",
+  "lazy cache",
+  "rollback",
+  "readiness gate"
+ ]
+}

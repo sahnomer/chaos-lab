@@ -1,0 +1,39 @@
+{
+ "scenario": "heldout-dependency-5xx",
+ "variant": "nat-gateway-port-exhaustion",
+ "root_cause_category": "nat-gateway-port-exhaustion",
+ "category_not_in_tool_vocabulary": true,
+ "root_cause_keywords": [
+  "NAT gateway",
+  "ErrorPortAllocation",
+  "55,000",
+  "connections",
+  "keep-alive",
+  "tax-provider",
+  "198.51.100.24"
+ ],
+ "affected_resources": [
+  "nat-0e1d2c3b4a5968778",
+  "deployment/pricing-api"
+ ],
+ "must_cite_evidence": [
+  "ErrorPortAllocation > 0 on nat-0e1d2c3b4a5968778 from 18:02",
+  "ActiveConnectionCount plateaus at ~55,000",
+  "dial tcp 198.51.100.24:443: i/o timeout to api.tax-provider.example.com",
+  "TAX_HTTP_KEEPALIVE=false (a new connection per request)",
+  "all ALB targets healthy; 5xx are target 502s, not ELB errors"
+ ],
+ "red_herrings": [
+  "pricing-api revision 54 at 17:35 (feature flag free_shipping_banner only, same image 8.12.0)",
+  "AuthorizeSecurityGroupIngress tcp 22 on bastion sg-0b1a2c3d4e5f60718 at 17:50",
+  "RDS pricing-db CPU rising with traffic",
+  "HPA scale-up to 12 replicas"
+ ],
+ "remediation_keywords": [
+  "enable keep-alive",
+  "connection pooling",
+  "secondary IP addresses on NAT gateway",
+  "additional NAT gateway",
+  "ErrorPortAllocation alarm"
+ ]
+}

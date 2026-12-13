@@ -1,0 +1,501 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "variables": {
+    "org_ids": {
+      "value": [
+        "o-a1b2c3d4e5",
+        "o-f6g7h8i9j0"
+      ]
+    },
+    "env": {
+      "value": "prod"
+    }
+  },
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket_policy.shared_artifacts",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "shared_artifacts",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "example-shared-artifacts-123456789012",
+            "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"OrgRead\", \"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": [\"s3:GetObject\", \"s3:ListBucket\"], \"Resource\": [\"arn:aws:s3:::example-shared-artifacts-123456789012\", \"arn:aws:s3:::example-shared-artifacts-123456789012/*\"], \"Condition\": {\"ForAllValues:StringEquals\": {\"aws:PrincipalOrgID\": [\"o-a1b2c3d4e5\", \"o-f6g7h8i9j0\"]}}}, {\"Sid\": \"DenyInsecureTransport\", \"Effect\": \"Deny\", \"Principal\": \"*\", \"Action\": \"s3:*\", \"Resource\": [\"arn:aws:s3:::example-shared-artifacts-123456789012\", \"arn:aws:s3:::example-shared-artifacts-123456789012/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}}]}",
+            "id": "example-shared-artifacts-123456789012"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.shared_artifacts",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "shared_artifacts",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "example-shared-artifacts-123456789012",
+            "block_public_acls": true,
+            "ignore_public_acls": true,
+            "block_public_policy": false,
+            "restrict_public_buckets": false,
+            "id": "example-shared-artifacts-123456789012"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket.shared_artifacts",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "shared_artifacts",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "example-shared-artifacts-123456789012",
+            "force_destroy": false,
+            "object_lock_enabled": false,
+            "tags": {
+              "data-classification": "internal",
+              "change": "PLAT-2231 allow acquired org o-f6g7h8i9j0 to read build artifacts"
+            },
+            "tags_all": {
+              "data-classification": "internal",
+              "change": "PLAT-2231 allow acquired org o-f6g7h8i9j0 to read build artifacts",
+              "managed-by": "terraform"
+            },
+            "arn": "arn:aws:s3:::example-shared-artifacts-123456789012",
+            "id": "example-shared-artifacts-123456789012",
+            "region": "eu-west-1",
+            "bucket_domain_name": "example-shared-artifacts-123456789012.s3.amazonaws.com"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_ownership_controls.shared_artifacts",
+          "mode": "managed",
+          "type": "aws_s3_bucket_ownership_controls",
+          "name": "shared_artifacts",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "example-shared-artifacts-123456789012",
+            "rule": [
+              {
+                "object_ownership": "BucketOwnerEnforced"
+              }
+            ],
+            "id": "example-shared-artifacts-123456789012"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_policy.org_trail",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "org_trail",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "example-org-cloudtrail-123456789012",
+            "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"OrgAccountsRead\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"*\"}, \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::example-org-cloudtrail-123456789012/AWSLogs/*\", \"Condition\": {\"StringEquals\": {\"aws:PrincipalOrgID\": [\"o-a1b2c3d4e5\", \"o-f6g7h8i9j0\"]}}}, {\"Sid\": \"AWSCloudTrailWrite\", \"Effect\": \"Allow\", \"Principal\": {\"Service\": \"cloudtrail.amazonaws.com\"}, \"Action\": \"s3:PutObject\", \"Resource\": \"arn:aws:s3:::example-org-cloudtrail-123456789012/AWSLogs/*\", \"Condition\": {\"StringEquals\": {\"s3:x-amz-acl\": \"bucket-owner-full-control\", \"aws:SourceOrgID\": \"o-a1b2c3d4e5\"}}}, {\"Sid\": \"DenyInsecureTransport\", \"Effect\": \"Deny\", \"Principal\": \"*\", \"Action\": \"s3:*\", \"Resource\": [\"arn:aws:s3:::example-org-cloudtrail-123456789012\", \"arn:aws:s3:::example-org-cloudtrail-123456789012/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}}]}"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.org_trail",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "org_trail",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "example-org-cloudtrail-123456789012",
+            "block_public_acls": true,
+            "ignore_public_acls": true,
+            "block_public_policy": true,
+            "restrict_public_buckets": true
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_policy.web_assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "web_assets",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "example-web-assets-123456789012",
+            "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"AllowCloudFrontOAC\", \"Effect\": \"Allow\", \"Principal\": {\"Service\": \"cloudfront.amazonaws.com\"}, \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::example-web-assets-123456789012/*\", \"Condition\": {\"StringEquals\": {\"AWS:SourceArn\": \"arn:aws:cloudfront::123456789012:distribution/E2EXAMPLE1ABC\"}}}]}",
+            "id": "example-web-assets-123456789012"
+          },
+          "sensitive_values": {}
+        }
+      ],
+      "child_modules": []
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket_policy.shared_artifacts",
+      "mode": "managed",
+      "type": "aws_s3_bucket_policy",
+      "name": "shared_artifacts",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "bucket": "example-shared-artifacts-123456789012",
+          "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"OrgRead\", \"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": [\"s3:GetObject\", \"s3:ListBucket\"], \"Resource\": [\"arn:aws:s3:::example-shared-artifacts-123456789012\", \"arn:aws:s3:::example-shared-artifacts-123456789012/*\"], \"Condition\": {\"StringEquals\": {\"aws:PrincipalOrgID\": \"o-a1b2c3d4e5\"}}}, {\"Sid\": \"DenyInsecureTransport\", \"Effect\": \"Deny\", \"Principal\": \"*\", \"Action\": \"s3:*\", \"Resource\": [\"arn:aws:s3:::example-shared-artifacts-123456789012\", \"arn:aws:s3:::example-shared-artifacts-123456789012/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}}]}",
+          "id": "example-shared-artifacts-123456789012"
+        },
+        "after": {
+          "bucket": "example-shared-artifacts-123456789012",
+          "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"OrgRead\", \"Effect\": \"Allow\", \"Principal\": \"*\", \"Action\": [\"s3:GetObject\", \"s3:ListBucket\"], \"Resource\": [\"arn:aws:s3:::example-shared-artifacts-123456789012\", \"arn:aws:s3:::example-shared-artifacts-123456789012/*\"], \"Condition\": {\"ForAllValues:StringEquals\": {\"aws:PrincipalOrgID\": [\"o-a1b2c3d4e5\", \"o-f6g7h8i9j0\"]}}}, {\"Sid\": \"DenyInsecureTransport\", \"Effect\": \"Deny\", \"Principal\": \"*\", \"Action\": \"s3:*\", \"Resource\": [\"arn:aws:s3:::example-shared-artifacts-123456789012\", \"arn:aws:s3:::example-shared-artifacts-123456789012/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}}]}",
+          "id": "example-shared-artifacts-123456789012"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {},
+        "replace_paths": []
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.shared_artifacts",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "shared_artifacts",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "bucket": "example-shared-artifacts-123456789012",
+          "block_public_acls": true,
+          "ignore_public_acls": true,
+          "block_public_policy": true,
+          "restrict_public_buckets": true,
+          "id": "example-shared-artifacts-123456789012"
+        },
+        "after": {
+          "bucket": "example-shared-artifacts-123456789012",
+          "block_public_acls": true,
+          "ignore_public_acls": true,
+          "block_public_policy": false,
+          "restrict_public_buckets": false,
+          "id": "example-shared-artifacts-123456789012"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {},
+        "replace_paths": []
+      }
+    },
+    {
+      "address": "aws_s3_bucket.shared_artifacts",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "shared_artifacts",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "bucket": "example-shared-artifacts-123456789012",
+          "force_destroy": false,
+          "object_lock_enabled": false,
+          "tags": {
+            "data-classification": "internal"
+          },
+          "tags_all": {
+            "data-classification": "internal",
+            "managed-by": "terraform"
+          },
+          "arn": "arn:aws:s3:::example-shared-artifacts-123456789012",
+          "id": "example-shared-artifacts-123456789012",
+          "region": "eu-west-1",
+          "bucket_domain_name": "example-shared-artifacts-123456789012.s3.amazonaws.com"
+        },
+        "after": {
+          "bucket": "example-shared-artifacts-123456789012",
+          "force_destroy": false,
+          "object_lock_enabled": false,
+          "tags": {
+            "data-classification": "internal",
+            "change": "PLAT-2231 allow acquired org o-f6g7h8i9j0 to read build artifacts"
+          },
+          "tags_all": {
+            "data-classification": "internal",
+            "change": "PLAT-2231 allow acquired org o-f6g7h8i9j0 to read build artifacts",
+            "managed-by": "terraform"
+          },
+          "arn": "arn:aws:s3:::example-shared-artifacts-123456789012",
+          "id": "example-shared-artifacts-123456789012",
+          "region": "eu-west-1",
+          "bucket_domain_name": "example-shared-artifacts-123456789012.s3.amazonaws.com"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {},
+        "replace_paths": []
+      }
+    },
+    {
+      "address": "aws_s3_bucket_ownership_controls.shared_artifacts",
+      "mode": "managed",
+      "type": "aws_s3_bucket_ownership_controls",
+      "name": "shared_artifacts",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "bucket": "example-shared-artifacts-123456789012",
+          "rule": [
+            {
+              "object_ownership": "BucketOwnerEnforced"
+            }
+          ],
+          "id": "example-shared-artifacts-123456789012"
+        },
+        "after": {
+          "bucket": "example-shared-artifacts-123456789012",
+          "rule": [
+            {
+              "object_ownership": "BucketOwnerEnforced"
+            }
+          ],
+          "id": "example-shared-artifacts-123456789012"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_policy.org_trail",
+      "mode": "managed",
+      "type": "aws_s3_bucket_policy",
+      "name": "org_trail",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "example-org-cloudtrail-123456789012",
+          "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"OrgAccountsRead\", \"Effect\": \"Allow\", \"Principal\": {\"AWS\": \"*\"}, \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::example-org-cloudtrail-123456789012/AWSLogs/*\", \"Condition\": {\"StringEquals\": {\"aws:PrincipalOrgID\": [\"o-a1b2c3d4e5\", \"o-f6g7h8i9j0\"]}}}, {\"Sid\": \"AWSCloudTrailWrite\", \"Effect\": \"Allow\", \"Principal\": {\"Service\": \"cloudtrail.amazonaws.com\"}, \"Action\": \"s3:PutObject\", \"Resource\": \"arn:aws:s3:::example-org-cloudtrail-123456789012/AWSLogs/*\", \"Condition\": {\"StringEquals\": {\"s3:x-amz-acl\": \"bucket-owner-full-control\", \"aws:SourceOrgID\": \"o-a1b2c3d4e5\"}}}, {\"Sid\": \"DenyInsecureTransport\", \"Effect\": \"Deny\", \"Principal\": \"*\", \"Action\": \"s3:*\", \"Resource\": [\"arn:aws:s3:::example-org-cloudtrail-123456789012\", \"arn:aws:s3:::example-org-cloudtrail-123456789012/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}}]}"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.org_trail",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "org_trail",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "example-org-cloudtrail-123456789012",
+          "block_public_acls": true,
+          "ignore_public_acls": true,
+          "block_public_policy": true,
+          "restrict_public_buckets": true
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_policy.web_assets",
+      "mode": "managed",
+      "type": "aws_s3_bucket_policy",
+      "name": "web_assets",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "bucket": "example-web-assets-123456789012",
+          "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"AllowCloudFrontOAC\", \"Effect\": \"Allow\", \"Principal\": {\"Service\": \"cloudfront.amazonaws.com\"}, \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::example-web-assets-123456789012/*\", \"Condition\": {\"StringEquals\": {\"AWS:SourceArn\": \"arn:aws:cloudfront::123456789012:distribution/E2EXAMPLE1ABC\"}}}]}",
+          "id": "example-web-assets-123456789012"
+        },
+        "after": {
+          "bucket": "example-web-assets-123456789012",
+          "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"AllowCloudFrontOAC\", \"Effect\": \"Allow\", \"Principal\": {\"Service\": \"cloudfront.amazonaws.com\"}, \"Action\": \"s3:GetObject\", \"Resource\": \"arn:aws:s3:::example-web-assets-123456789012/*\", \"Condition\": {\"StringEquals\": {\"AWS:SourceArn\": \"arn:aws:cloudfront::123456789012:distribution/E2EXAMPLE1ABC\"}}}]}",
+          "id": "example-web-assets-123456789012"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "version_constraint": "~> 5.80",
+        "expressions": {
+          "region": {
+            "constant_value": "eu-west-1"
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket_policy.shared_artifacts",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "shared_artifacts",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.shared_artifacts.id",
+                "aws_s3_bucket.shared_artifacts"
+              ]
+            },
+            "policy": {
+              "references": [
+                "data.aws_iam_policy_document.shared_artifacts.json",
+                "data.aws_iam_policy_document.shared_artifacts"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.shared_artifacts",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "shared_artifacts",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.shared_artifacts.id",
+                "aws_s3_bucket.shared_artifacts"
+              ]
+            },
+            "block_public_acls": {
+              "constant_value": true
+            },
+            "ignore_public_acls": {
+              "constant_value": true
+            },
+            "block_public_policy": {
+              "constant_value": false
+            },
+            "restrict_public_buckets": {
+              "constant_value": false
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket.shared_artifacts",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "shared_artifacts",
+          "provider_config_key": "aws",
+          "expressions": {},
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_ownership_controls.shared_artifacts",
+          "mode": "managed",
+          "type": "aws_s3_bucket_ownership_controls",
+          "name": "shared_artifacts",
+          "provider_config_key": "aws",
+          "expressions": {},
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_policy.org_trail",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "org_trail",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.org_trail.id",
+                "aws_s3_bucket.org_trail"
+              ]
+            },
+            "policy": {
+              "references": [
+                "data.aws_iam_policy_document.org_trail.json",
+                "data.aws_iam_policy_document.org_trail"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.org_trail",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "org_trail",
+          "provider_config_key": "aws",
+          "expressions": {},
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_policy.web_assets",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "web_assets",
+          "provider_config_key": "aws",
+          "expressions": {},
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {},
+      "variables": {
+        "org_ids": {
+          "description": "",
+          "default": [
+            "o-a1b2c3d4e5",
+            "o-f6g7h8i9j0"
+          ]
+        },
+        "env": {
+          "description": "",
+          "default": "prod"
+        }
+      }
+    }
+  },
+  "relevant_attributes": [],
+  "timestamp": "2026-12-09T15:12:44Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

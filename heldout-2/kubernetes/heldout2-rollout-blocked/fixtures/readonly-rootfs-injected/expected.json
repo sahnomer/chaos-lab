@@ -1,0 +1,39 @@
+{
+  "scenario": "heldout2-rollout-blocked",
+  "variant": "readonly-rootfs-injected",
+  "root_cause_category": "readonly-rootfs-injected-by-policy",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": "application-crash",
+  "root_cause_keywords": [
+    "readOnlyRootFilesystem",
+    "kyverno",
+    "mutate",
+    "add-default-securitycontext",
+    "/var/cache/nginx",
+    "Read-only file system",
+    "security-baseline"
+  ],
+  "affected_resources": [
+    "deployment/storefront-web",
+    "clusterpolicy/add-default-securitycontext"
+  ],
+  "must_cite_evidence": [
+    "mkdir() \"/var/cache/nginx/client_temp\" failed (30: Read-only file system)",
+    "the new pods have securityContext.readOnlyRootFilesystem true but the Deployment and ReplicaSet templates do not",
+    "policies.kyverno.io/last-applied-patches: add-default-securitycontext.add-readonly-rootfs",
+    "namespace storefront labelled security-baseline=enforced on 2026-12-08, after the old pods were created",
+    "old ReplicaSet pods (created 2026-12-03, before the policy) keep running"
+  ],
+  "red_herrings": [
+    "image bump 2026.12.1 -> 2026.12.2 in the same sync",
+    "ConfigMap storefront-nginx gzip_types change in the same sync",
+    "nginx 'listen ... http2 directive is deprecated' warning (present in healthy pods too)"
+  ],
+  "remediation_keywords": [
+    "emptyDir for /var/cache/nginx",
+    "writable /tmp and /run",
+    "nginx-unprivileged",
+    "policy exclusion",
+    "test mutating policies against workloads"
+  ]
+}

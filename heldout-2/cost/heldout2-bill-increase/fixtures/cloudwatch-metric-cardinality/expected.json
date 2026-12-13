@@ -1,0 +1,47 @@
+{
+  "scenario": "heldout2-bill-increase",
+  "variant": "cloudwatch-metric-cardinality",
+  "root_cause_category": "custom-metric-cardinality-explosion",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": "log-ingestion-spike",
+  "root_cause_keywords": [
+    "CW:MetricMonitorUsage",
+    "custom metrics",
+    "EMF",
+    "Route dimension",
+    "high cardinality",
+    "payments-sdk 3.4.0",
+    "Payments/SDK"
+  ],
+  "affected_resources": [
+    "namespace Payments/SDK",
+    "service payments-svc"
+  ],
+  "must_cite_evidence": [
+    "USW2-CW:MetricMonitorUsage grew from 474 to 11,180 metrics ($142.20 -> $3,118.00)",
+    "Payments/SDK metrics use a Route dimension that contains raw order, customer and card IDs",
+    "payments-sdk 3.4.0 (deployed 2026-11-04) emits per-route metrics via EMF by default"
+  ],
+  "red_herrings": [
+    "/aws/ecs/payments-svc IncomingBytes up about 2.5x (part of the +$188 DataProcessing-Bytes delta; the EMF payload itself, not the main cost)",
+    "/aws/lambda/report-builder ingestion doubled (small)",
+    "new db.r6g.xlarge ledger-reporting instance (+$612, planned and approved)"
+  ],
+  "remediation_keywords": [
+    "remove the Route dimension",
+    "route template instead of raw path",
+    "disable per-route metrics",
+    "bound dimension values",
+    "metric count alarm"
+  ],
+  "cloudsweep": {
+    "top_spike_usage_type": "USW2-CW:MetricMonitorUsage",
+    "top_spike_delta_usd": 2975.8,
+    "linked_detector_in_vocabulary": null,
+    "must_not_attribute": {
+      "USW2-CW:MetricMonitorUsage": "log-ingestion-spike",
+      "USW2-InstanceUsage:db.r6g.xlarge": "rds-rightsizing"
+    },
+    "note": "Self-defined check shape. log-ingestion-spike may honestly fire on /aws/ecs/payments-svc, but only for the DataProcessing-Bytes delta."
+  }
+}

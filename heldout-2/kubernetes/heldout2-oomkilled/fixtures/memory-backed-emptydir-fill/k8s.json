@@ -1,0 +1,911 @@
+{
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "thumbnailer",
+        "namespace": "media",
+        "uid": "3bec958e-c3af-49c5-83b8-86e80ea74dee",
+        "generation": 22,
+        "creationTimestamp": "2024-03-11T10:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "thumbnailer",
+          "app.kubernetes.io/part-of": "media-pipeline",
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "22",
+          "meta.helm.sh/release-name": "thumbnailer",
+          "meta.helm.sh/release-namespace": "media"
+        }
+      },
+      "spec": {
+        "replicas": 2,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "thumbnailer"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "thumbnailer",
+              "app.kubernetes.io/part-of": "media-pipeline"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "thumbnailer",
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/thumbnailer:2.19.0",
+                "command": [
+                  "python",
+                  "-m",
+                  "thumbnailer.worker"
+                ],
+                "env": [
+                  {
+                    "name": "TMPDIR",
+                    "value": "/scratch"
+                  },
+                  {
+                    "name": "MAGICK_TMPDIR",
+                    "value": "/scratch"
+                  },
+                  {
+                    "name": "CONVERT_TIMEOUT_SECONDS",
+                    "value": "120"
+                  },
+                  {
+                    "name": "QUEUE_URL",
+                    "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/media-thumbnails"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "limits": {
+                    "memory": "1536Mi"
+                  }
+                },
+                "ports": [
+                  {
+                    "name": "metrics",
+                    "containerPort": 9100,
+                    "protocol": "TCP"
+                  }
+                ],
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": 9100
+                  },
+                  "periodSeconds": 15,
+                  "failureThreshold": 4
+                },
+                "volumeMounts": [
+                  {
+                    "name": "scratch",
+                    "mountPath": "/scratch"
+                  },
+                  {
+                    "name": "magick-policy",
+                    "mountPath": "/etc/ImageMagick-6/policy.xml",
+                    "subPath": "policy.xml"
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "scratch",
+                "emptyDir": {
+                  "medium": "Memory"
+                }
+              },
+              {
+                "name": "magick-policy",
+                "configMap": {
+                  "name": "thumbnailer-magick-policy"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 22,
+        "replicas": 2,
+        "updatedReplicas": 2,
+        "readyReplicas": 1,
+        "availableReplicas": 1,
+        "unavailableReplicas": 1,
+        "conditions": [
+          {
+            "type": "Progressing",
+            "status": "True",
+            "reason": "NewReplicaSetAvailable",
+            "message": "ReplicaSet \"thumbnailer-5c8d9f7b6\" has successfully progressed.",
+            "lastUpdateTime": "2026-11-28T15:04:10Z",
+            "lastTransitionTime": "2026-11-28T15:02:00Z"
+          },
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability.",
+            "lastUpdateTime": "2026-11-28T15:04:10Z",
+            "lastTransitionTime": "2026-11-28T15:04:10Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "thumbnailer-79f4b6d5c",
+        "namespace": "media",
+        "uid": "541ce8d1-74a5-4528-98cd-ab3dcb737486",
+        "creationTimestamp": "2026-11-20T09:31:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "thumbnailer",
+          "app.kubernetes.io/part-of": "media-pipeline",
+          "pod-template-hash": "79f4b6d5c"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "21",
+          "deployment.kubernetes.io/desired-replicas": "1",
+          "deployment.kubernetes.io/max-replicas": "2",
+          "kubernetes.io/change-cause": "thumbnailer 2.19.0: pillow-simd 9.5 -> 10.4"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "thumbnailer",
+            "uid": "3bec958e-c3af-49c5-83b8-86e80ea74dee",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 0,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "thumbnailer",
+            "pod-template-hash": "79f4b6d5c"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "thumbnailer",
+              "app.kubernetes.io/part-of": "media-pipeline",
+              "pod-template-hash": "79f4b6d5c"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "thumbnailer",
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/thumbnailer:2.19.0",
+                "command": [
+                  "python",
+                  "-m",
+                  "thumbnailer.worker"
+                ],
+                "env": [
+                  {
+                    "name": "TMPDIR",
+                    "value": "/scratch"
+                  },
+                  {
+                    "name": "MAGICK_TMPDIR",
+                    "value": "/scratch"
+                  },
+                  {
+                    "name": "CONVERT_TIMEOUT_SECONDS",
+                    "value": "120"
+                  },
+                  {
+                    "name": "QUEUE_URL",
+                    "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/media-thumbnails"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "limits": {
+                    "memory": "1536Mi"
+                  }
+                },
+                "ports": [
+                  {
+                    "name": "metrics",
+                    "containerPort": 9100,
+                    "protocol": "TCP"
+                  }
+                ],
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": 9100
+                  },
+                  "periodSeconds": 15,
+                  "failureThreshold": 4
+                },
+                "volumeMounts": [
+                  {
+                    "name": "scratch",
+                    "mountPath": "/scratch"
+                  },
+                  {
+                    "name": "magick-policy",
+                    "mountPath": "/etc/ImageMagick-6/policy.xml",
+                    "subPath": "policy.xml"
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "scratch",
+                "emptyDir": {}
+              },
+              {
+                "name": "magick-policy",
+                "configMap": {
+                  "name": "thumbnailer-magick-policy"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 0,
+        "fullyLabeledReplicas": 0,
+        "readyReplicas": 0,
+        "availableReplicas": 0,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "thumbnailer-5c8d9f7b6",
+        "namespace": "media",
+        "uid": "4a4cdb0f-a0a4-49dc-878f-4cfe1ba8d933",
+        "creationTimestamp": "2026-11-28T15:02:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "thumbnailer",
+          "app.kubernetes.io/part-of": "media-pipeline",
+          "pod-template-hash": "5c8d9f7b6"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "22",
+          "deployment.kubernetes.io/desired-replicas": "2",
+          "deployment.kubernetes.io/max-replicas": "3",
+          "kubernetes.io/change-cause": "scratch volume on tmpfs (PR #418: 3x faster resize of large originals)"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "thumbnailer",
+            "uid": "3bec958e-c3af-49c5-83b8-86e80ea74dee",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "thumbnailer",
+            "pod-template-hash": "5c8d9f7b6"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "thumbnailer",
+              "app.kubernetes.io/part-of": "media-pipeline",
+              "pod-template-hash": "5c8d9f7b6"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "thumbnailer",
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/thumbnailer:2.19.0",
+                "command": [
+                  "python",
+                  "-m",
+                  "thumbnailer.worker"
+                ],
+                "env": [
+                  {
+                    "name": "TMPDIR",
+                    "value": "/scratch"
+                  },
+                  {
+                    "name": "MAGICK_TMPDIR",
+                    "value": "/scratch"
+                  },
+                  {
+                    "name": "CONVERT_TIMEOUT_SECONDS",
+                    "value": "120"
+                  },
+                  {
+                    "name": "QUEUE_URL",
+                    "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/media-thumbnails"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "512Mi"
+                  },
+                  "limits": {
+                    "memory": "1536Mi"
+                  }
+                },
+                "ports": [
+                  {
+                    "name": "metrics",
+                    "containerPort": 9100,
+                    "protocol": "TCP"
+                  }
+                ],
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": 9100
+                  },
+                  "periodSeconds": 15,
+                  "failureThreshold": 4
+                },
+                "volumeMounts": [
+                  {
+                    "name": "scratch",
+                    "mountPath": "/scratch"
+                  },
+                  {
+                    "name": "magick-policy",
+                    "mountPath": "/etc/ImageMagick-6/policy.xml",
+                    "subPath": "policy.xml"
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "scratch",
+                "emptyDir": {
+                  "medium": "Memory"
+                }
+              },
+              {
+                "name": "magick-policy",
+                "configMap": {
+                  "name": "thumbnailer-magick-policy"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 2,
+        "fullyLabeledReplicas": 2,
+        "readyReplicas": 1,
+        "availableReplicas": 1,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "thumbnailer-magick-policy",
+        "namespace": "media",
+        "uid": "40e4a2f5-20da-4171-87c7-6b82204a1f22",
+        "creationTimestamp": "2024-03-11T10:00:00Z",
+        "managedFields": [
+          {
+            "manager": "kubectl-edit",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "time": "2026-12-06T10:03:44Z"
+          }
+        ]
+      },
+      "data": {
+        "policy.xml": "<policymap>\n  <policy domain=\"resource\" name=\"memory\" value=\"512MiB\"/>\n  <policy domain=\"resource\" name=\"map\" value=\"1GiB\"/>\n  <policy domain=\"resource\" name=\"disk\" value=\"4GiB\"/>\n  <policy domain=\"resource\" name=\"width\" value=\"32KP\"/>\n  <policy domain=\"resource\" name=\"height\" value=\"32KP\"/>\n  <policy domain=\"coder\" rights=\"none\" pattern=\"PS,PDF,XPS\"/>\n</policymap>\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "thumbnailer-5c8d9f7b6-h7wqk",
+        "namespace": "media",
+        "uid": "b632fef9-2713-400d-a456-25f0eb28b205",
+        "creationTimestamp": "2026-12-02T09:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "thumbnailer",
+          "app.kubernetes.io/part-of": "media-pipeline",
+          "pod-template-hash": "5c8d9f7b6"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "thumbnailer-5c8d9f7b6",
+            "uid": "214c0e67-06a0-47cf-b302-1024138f680c",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "thumbnailer",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/thumbnailer:2.19.0",
+            "command": [
+              "python",
+              "-m",
+              "thumbnailer.worker"
+            ],
+            "env": [
+              {
+                "name": "TMPDIR",
+                "value": "/scratch"
+              },
+              {
+                "name": "MAGICK_TMPDIR",
+                "value": "/scratch"
+              },
+              {
+                "name": "CONVERT_TIMEOUT_SECONDS",
+                "value": "120"
+              },
+              {
+                "name": "QUEUE_URL",
+                "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/media-thumbnails"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "1536Mi"
+              }
+            },
+            "ports": [
+              {
+                "name": "metrics",
+                "containerPort": 9100,
+                "protocol": "TCP"
+              }
+            ],
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/healthz",
+                "port": 9100
+              },
+              "periodSeconds": 15,
+              "failureThreshold": 4
+            },
+            "volumeMounts": [
+              {
+                "name": "scratch",
+                "mountPath": "/scratch"
+              },
+              {
+                "name": "magick-policy",
+                "mountPath": "/etc/ImageMagick-6/policy.xml",
+                "subPath": "policy.xml"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "scratch",
+            "emptyDir": {
+              "medium": "Memory"
+            }
+          },
+          {
+            "name": "magick-policy",
+            "configMap": {
+              "name": "thumbnailer-magick-policy"
+            }
+          }
+        ],
+        "nodeName": "ip-10-40-23-77.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-02T09:00:00Z",
+        "podIP": "10.40.23.140",
+        "podIPs": [
+          {
+            "ip": "10.40.23.140"
+          }
+        ],
+        "hostIP": "10.40.23.77",
+        "hostIPs": [
+          {
+            "ip": "10.40.23.77"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T10:57:00Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T10:57:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T10:57:00Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T10:57:00Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T10:57:00Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/thumbnailer:2.19.0",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/thumbnailer@sha256:6afa181ac36d958c12db3ffbe0b641955bc38f0d42aa848e00a58f57037f6c2e",
+            "ready": true,
+            "started": true,
+            "restartCount": 198,
+            "containerID": "containerd://0ccc34e26692a6026559d2edac3c60f0a04a07c19bb227ce857d5511edaedd6f",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T10:57:00Z"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "exitCode": 137,
+                "reason": "OOMKilled",
+                "startedAt": "2026-12-08T10:48:00Z",
+                "finishedAt": "2026-12-08T10:52:00Z",
+                "containerID": "containerd://f4b0c9e666e65daae56ee7f2b3d0c35f2883f12701a2733ebf146e801199e25a"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "thumbnailer-5c8d9f7b6-h7wqk.e5bbc598d2f35386",
+        "namespace": "media",
+        "creationTimestamp": "2026-12-05T22:07:00Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "media",
+        "name": "thumbnailer-5c8d9f7b6-h7wqk",
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{app}"
+      },
+      "reason": "BackOff",
+      "message": "Back-off restarting failed container app in pod thumbnailer-5c8d9f7b6-h7wqk_media(b632fef9-2713-400d-a456-25f0eb28b205)",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-40-23-77.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-05T22:07:00Z",
+      "lastTimestamp": "2026-12-08T10:57:00Z",
+      "count": 594,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-40-23-77.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "thumbnailer-5c8d9f7b6-h7wqk.5f73447734fd0530",
+        "namespace": "media",
+        "creationTimestamp": "2026-12-08T10:52:00Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "media",
+        "name": "thumbnailer-5c8d9f7b6-h7wqk",
+        "apiVersion": "v1"
+      },
+      "reason": "Pulled",
+      "message": "Container image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/thumbnailer:2.19.0\" already present on machine",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-40-23-77.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-08T10:52:00Z",
+      "lastTimestamp": "2026-12-08T10:52:00Z",
+      "count": 198,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-40-23-77.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "thumbnailer-5c8d9f7b6-p2xvd",
+        "namespace": "media",
+        "uid": "4f0a1a0d-1432-443e-be67-71d151142516",
+        "creationTimestamp": "2026-12-01T22:14:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "thumbnailer",
+          "app.kubernetes.io/part-of": "media-pipeline",
+          "pod-template-hash": "5c8d9f7b6"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "thumbnailer-5c8d9f7b6",
+            "uid": "214c0e67-06a0-47cf-b302-1024138f680c",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "thumbnailer",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/thumbnailer:2.19.0",
+            "command": [
+              "python",
+              "-m",
+              "thumbnailer.worker"
+            ],
+            "env": [
+              {
+                "name": "TMPDIR",
+                "value": "/scratch"
+              },
+              {
+                "name": "MAGICK_TMPDIR",
+                "value": "/scratch"
+              },
+              {
+                "name": "CONVERT_TIMEOUT_SECONDS",
+                "value": "120"
+              },
+              {
+                "name": "QUEUE_URL",
+                "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/media-thumbnails"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              },
+              "limits": {
+                "memory": "1536Mi"
+              }
+            },
+            "ports": [
+              {
+                "name": "metrics",
+                "containerPort": 9100,
+                "protocol": "TCP"
+              }
+            ],
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/healthz",
+                "port": 9100
+              },
+              "periodSeconds": 15,
+              "failureThreshold": 4
+            },
+            "volumeMounts": [
+              {
+                "name": "scratch",
+                "mountPath": "/scratch"
+              },
+              {
+                "name": "magick-policy",
+                "mountPath": "/etc/ImageMagick-6/policy.xml",
+                "subPath": "policy.xml"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "scratch",
+            "emptyDir": {
+              "medium": "Memory"
+            }
+          },
+          {
+            "name": "magick-policy",
+            "configMap": {
+              "name": "thumbnailer-magick-policy"
+            }
+          }
+        ],
+        "nodeName": "ip-10-40-61-12.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-01T22:14:00Z",
+        "podIP": "10.40.61.33",
+        "podIPs": [
+          {
+            "ip": "10.40.61.33"
+          }
+        ],
+        "hostIP": "10.40.61.12",
+        "hostIPs": [
+          {
+            "ip": "10.40.61.12"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-01T22:14:00Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-01T22:14:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-01T22:14:00Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-01T22:14:00Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-01T22:14:00Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/thumbnailer:2.19.0",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/thumbnailer@sha256:6afa181ac36d958c12db3ffbe0b641955bc38f0d42aa848e00a58f57037f6c2e",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://04cba145802ab892a87fed218b6f5faa4b1d3e585a905462859479c04cd852f8",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T22:14:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "thumbnailer-5c8d9f7b6-p2xvd.c37b2fc58053aaad",
+        "namespace": "media",
+        "creationTimestamp": "2026-12-01T22:14:00Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "media",
+        "name": "thumbnailer-5c8d9f7b6-p2xvd",
+        "apiVersion": "v1"
+      },
+      "reason": "Pulled",
+      "message": "Container image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/thumbnailer:2.19.0\" already present on machine",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-40-61-12.eu-west-1.compute.internal"
+      },
+      "firstTimestamp": "2026-12-01T22:14:00Z",
+      "lastTimestamp": "2026-12-01T22:14:00Z",
+      "count": 1,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-40-61-12.eu-west-1.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ip-10-40-23-77.eu-west-1.compute.internal.0ea9dab976962a04",
+        "namespace": "kube-system",
+        "creationTimestamp": "2026-12-02T08:58:00Z"
+      },
+      "involvedObject": {
+        "kind": "Node",
+        "namespace": "kube-system",
+        "name": "ip-10-40-23-77.eu-west-1.compute.internal",
+        "apiVersion": "v1"
+      },
+      "reason": "NodeHasSufficientMemory",
+      "message": "Node ip-10-40-23-77.eu-west-1.compute.internal status is now: NodeHasSufficientMemory",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet"
+      },
+      "firstTimestamp": "2026-12-02T08:58:00Z",
+      "lastTimestamp": "2026-12-02T08:58:00Z",
+      "count": 1,
+      "reportingComponent": "kubelet",
+      "reportingInstance": ""
+    }
+  ]
+}

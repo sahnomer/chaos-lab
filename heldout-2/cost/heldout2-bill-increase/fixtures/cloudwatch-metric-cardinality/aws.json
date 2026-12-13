@@ -1,0 +1,3042 @@
+{
+  "ce:GetCostAndUsage": {
+    "GroupDefinitions": [
+      {
+        "Type": "DIMENSION",
+        "Key": "USAGE_TYPE"
+      }
+    ],
+    "ResultsByTime": [
+      {
+        "TimePeriod": {
+          "Start": "2026-10-01",
+          "End": "2026-11-01"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "USW2-CW:MetricMonitorUsage"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "142.20",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "474.0000",
+                "Unit": "Metrics"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-CW:Requests"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "3.10",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "310000.0000",
+                "Unit": "Requests"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-DataProcessing-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "402.50",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "805.0000",
+                "Unit": "GB"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "61.20",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "2040.0000",
+                "Unit": "GB-Mo"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-CW:AlarmMonitorUsage"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "28.40",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "284.0000",
+                "Unit": "Alarms"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-InstanceUsage:db.r6g.xlarge"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "0.00",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "0.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-BoxUsage:c6i.2xlarge"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "2390.00",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "7022.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-NatGateway-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "301.00",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "6688.0000",
+                "Unit": "GB"
+              }
+            }
+          }
+        ],
+        "Estimated": false
+      },
+      {
+        "TimePeriod": {
+          "Start": "2026-11-01",
+          "End": "2026-12-01"
+        },
+        "Total": {},
+        "Groups": [
+          {
+            "Keys": [
+              "USW2-CW:MetricMonitorUsage"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "3118.00",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "11180.0000",
+                "Unit": "Metrics"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-CW:Requests"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "3.42",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "342000.0000",
+                "Unit": "Requests"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-DataProcessing-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "591.00",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "1182.0000",
+                "Unit": "GB"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-TimedStorage-ByteHrs"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "66.90",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "2230.0000",
+                "Unit": "GB-Mo"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-CW:AlarmMonitorUsage"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "28.90",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "289.0000",
+                "Unit": "Alarms"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-InstanceUsage:db.r6g.xlarge"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "612.00",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "720.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-BoxUsage:c6i.2xlarge"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "2412.50",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "7088.0000",
+                "Unit": "Hrs"
+              }
+            }
+          },
+          {
+            "Keys": [
+              "USW2-NatGateway-Bytes"
+            ],
+            "Metrics": {
+              "UnblendedCost": {
+                "Amount": "309.40",
+                "Unit": "USD"
+              },
+              "UsageQuantity": {
+                "Amount": "6875.0000",
+                "Unit": "GB"
+              }
+            }
+          }
+        ],
+        "Estimated": false
+      }
+    ],
+    "DimensionValueAttributes": []
+  },
+  "cloudwatch:ListMetrics": {
+    "Metrics": [
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_28e69e99/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_28e69e99/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_819b41fc/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_819b41fc/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_2a54be78/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_2a54be78/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_d58eb32d/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_d58eb32d/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_d6dd483e/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_d6dd483e/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_16769297/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_16769297/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_99c66284/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_99c66284/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_e6aa0f5f/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_e6aa0f5f/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_ddc02f6d/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_ddc02f6d/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_beb759e9/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_beb759e9/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_c0195197/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_c0195197/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_f3fcfdc0/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_f3fcfdc0/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_833e463a/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_833e463a/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_f3be6d5e/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_f3be6d5e/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_7252de4d/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_7252de4d/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_4254a01c/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_4254a01c/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_533ba8b6/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_533ba8b6/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_e0672869/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_e0672869/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_325e5ae6/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_325e5ae6/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_4bc546d5/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_4bc546d5/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_a2874585/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_a2874585/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_3c7e4022/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_3c7e4022/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_f5754fca/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_f5754fca/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_8fca2c00/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_8fca2c00/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_22b6032e/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_22b6032e/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_8b6689c6/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_8b6689c6/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_44d2dc17/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_44d2dc17/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_944f5203/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_944f5203/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_d5fe00e3/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_d5fe00e3/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_55e10eb0/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/orders/ord_55e10eb0/refund"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_7049dd49/cards/card_9a5d7e"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_7049dd49/cards/card_9a5d7e"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_904583a7/cards/card_34b698"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_904583a7/cards/card_34b698"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_456feba6/cards/card_688694"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_456feba6/cards/card_688694"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_3eccc203/cards/card_10fabc"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_3eccc203/cards/card_10fabc"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_0abad7a3/cards/card_6403bc"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_0abad7a3/cards/card_6403bc"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_410ce498/cards/card_0b37c6"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_410ce498/cards/card_0b37c6"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_4772c2e5/cards/card_279724"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_4772c2e5/cards/card_279724"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_ec7540c0/cards/card_73f885"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_ec7540c0/cards/card_73f885"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_678de2dc/cards/card_834a1a"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_678de2dc/cards/card_834a1a"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_0d3bcafa/cards/card_90229b"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_0d3bcafa/cards/card_90229b"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_0555d191/cards/card_9fac90"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_0555d191/cards/card_9fac90"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_374c6190/cards/card_db8322"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_374c6190/cards/card_db8322"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_6ddfff14/cards/card_44f7f6"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_6ddfff14/cards/card_44f7f6"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_d03cbf98/cards/card_a6fca9"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_d03cbf98/cards/card_a6fca9"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_e550e790/cards/card_80799e"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_e550e790/cards/card_80799e"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_b89bc52c/cards/card_61ee0b"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_b89bc52c/cards/card_61ee0b"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_a3eb9f66/cards/card_fb1aaa"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_a3eb9f66/cards/card_fb1aaa"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_767ac232/cards/card_33b959"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_767ac232/cards/card_33b959"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_dd0b8878/cards/card_96140d"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "enterprise"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_dd0b8878/cards/card_96140d"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_222ab2de/cards/card_51c8ce"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_222ab2de/cards/card_51c8ce"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_d32cf997/cards/card_a3232c"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_d32cf997/cards/card_a3232c"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_dc283eee/cards/card_4f29f8"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_dc283eee/cards/card_4f29f8"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_50175301/cards/card_3fb568"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_50175301/cards/card_3fb568"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "free"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_7c5c19b1/cards/card_b8b0e3"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_7c5c19b1/cards/card_b8b0e3"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_35f75faf/cards/card_09ee65"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "error_count",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "GET"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/customers/cus_35f75faf/cards/card_09ee65"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      },
+      {
+        "Namespace": "Payments/SDK",
+        "MetricName": "latency_ms",
+        "Dimensions": [
+          {
+            "Name": "Service",
+            "Value": "payments-svc"
+          },
+          {
+            "Name": "Operation",
+            "Value": "POST"
+          },
+          {
+            "Name": "Route",
+            "Value": "/v1/charges"
+          },
+          {
+            "Name": "CustomerTier",
+            "Value": "pro"
+          }
+        ]
+      }
+    ],
+    "NextToken": "AQEBAHjIHf4Xc2Fd1o... (page 1 of many; ~11k metrics in Payments/SDK)"
+  },
+  "logs:DescribeLogGroups": {
+    "logGroups": [
+      {
+        "logGroupName": "/aws/ecs/payments-svc",
+        "creationTime": 1680000000000,
+        "retentionInDays": 30,
+        "metricFilterCount": 0,
+        "arn": "arn:aws:logs:us-west-2:123456789012:log-group:/aws/ecs/payments-svc:*",
+        "storedBytes": 318002291102,
+        "logGroupClass": "STANDARD"
+      },
+      {
+        "logGroupName": "/aws/lambda/report-builder",
+        "creationTime": 1690000000000,
+        "metricFilterCount": 0,
+        "arn": "arn:aws:logs:us-west-2:123456789012:log-group:/aws/lambda/report-builder:*",
+        "storedBytes": 90112003311,
+        "logGroupClass": "STANDARD"
+      },
+      {
+        "logGroupName": "/aws/ecs/orders-svc",
+        "creationTime": 1680000000000,
+        "retentionInDays": 30,
+        "metricFilterCount": 2,
+        "arn": "arn:aws:logs:us-west-2:123456789012:log-group:/aws/ecs/orders-svc:*",
+        "storedBytes": 120004411002,
+        "logGroupClass": "STANDARD"
+      }
+    ]
+  },
+  "cloudwatch:GetMetricData": {
+    "MetricDataResults": [
+      {
+        "Id": "inc_payments",
+        "Label": "AWS/Logs IncomingBytes LogGroupName=/aws/ecs/payments-svc (Sum, 1d)",
+        "StatusCode": "Complete",
+        "Timestamps": [
+          "2026-10-01T00:00:00Z",
+          "2026-10-02T00:00:00Z",
+          "2026-10-03T00:00:00Z",
+          "2026-10-04T00:00:00Z",
+          "2026-10-05T00:00:00Z",
+          "2026-10-06T00:00:00Z",
+          "2026-10-07T00:00:00Z",
+          "2026-10-08T00:00:00Z",
+          "2026-10-09T00:00:00Z",
+          "2026-10-10T00:00:00Z",
+          "2026-10-11T00:00:00Z",
+          "2026-10-12T00:00:00Z",
+          "2026-10-13T00:00:00Z",
+          "2026-10-14T00:00:00Z",
+          "2026-10-15T00:00:00Z",
+          "2026-10-16T00:00:00Z",
+          "2026-10-17T00:00:00Z",
+          "2026-10-18T00:00:00Z",
+          "2026-10-19T00:00:00Z",
+          "2026-10-20T00:00:00Z",
+          "2026-10-21T00:00:00Z",
+          "2026-10-22T00:00:00Z",
+          "2026-10-23T00:00:00Z",
+          "2026-10-24T00:00:00Z",
+          "2026-10-25T00:00:00Z",
+          "2026-10-26T00:00:00Z",
+          "2026-10-27T00:00:00Z",
+          "2026-10-28T00:00:00Z",
+          "2026-10-29T00:00:00Z",
+          "2026-10-30T00:00:00Z",
+          "2026-10-31T00:00:00Z",
+          "2026-11-01T00:00:00Z",
+          "2026-11-02T00:00:00Z",
+          "2026-11-03T00:00:00Z",
+          "2026-11-04T00:00:00Z",
+          "2026-11-05T00:00:00Z",
+          "2026-11-06T00:00:00Z",
+          "2026-11-07T00:00:00Z",
+          "2026-11-08T00:00:00Z",
+          "2026-11-09T00:00:00Z",
+          "2026-11-10T00:00:00Z",
+          "2026-11-11T00:00:00Z",
+          "2026-11-12T00:00:00Z",
+          "2026-11-13T00:00:00Z",
+          "2026-11-14T00:00:00Z",
+          "2026-11-15T00:00:00Z",
+          "2026-11-16T00:00:00Z",
+          "2026-11-17T00:00:00Z",
+          "2026-11-18T00:00:00Z",
+          "2026-11-19T00:00:00Z",
+          "2026-11-20T00:00:00Z",
+          "2026-11-21T00:00:00Z",
+          "2026-11-22T00:00:00Z",
+          "2026-11-23T00:00:00Z",
+          "2026-11-24T00:00:00Z",
+          "2026-11-25T00:00:00Z",
+          "2026-11-26T00:00:00Z",
+          "2026-11-27T00:00:00Z",
+          "2026-11-28T00:00:00Z",
+          "2026-11-29T00:00:00Z",
+          "2026-11-30T00:00:00Z"
+        ],
+        "Values": [
+          4300589724,
+          4334880630,
+          3905150594,
+          4037758366,
+          3899708992,
+          4197902855,
+          4384907317,
+          3921084955,
+          4259884844,
+          3980026852,
+          3807930576,
+          4258578900,
+          4005089555,
+          3902094212,
+          4061364379,
+          3939031554,
+          4046060587,
+          4067632020,
+          4050776928,
+          4153105231,
+          3973246579,
+          3857067032,
+          3851153524,
+          3863914045,
+          4112566719,
+          4016098335,
+          4284619893,
+          4102953977,
+          4224906406,
+          4388042938,
+          3837784342,
+          3810165312,
+          3884234422,
+          4031799774,
+          10488405279,
+          10692502325,
+          10221733114,
+          10957954517,
+          9803528219,
+          10802814136,
+          10052098331,
+          10850215020,
+          9839745759,
+          10958195384,
+          10711253483,
+          10988551847,
+          10496009468,
+          10013357642,
+          10963842530,
+          10329828648,
+          9900025763,
+          10526482125,
+          10396649660,
+          10367825292,
+          9985423375,
+          9946426422,
+          10496883792,
+          10343227029,
+          9951742235,
+          10327380367,
+          10670629061
+        ]
+      },
+      {
+        "Id": "inc_reportbuilder",
+        "Label": "AWS/Logs IncomingBytes LogGroupName=/aws/lambda/report-builder (Sum, 1d)",
+        "StatusCode": "Complete",
+        "Timestamps": [
+          "2026-10-01T00:00:00Z",
+          "2026-10-02T00:00:00Z",
+          "2026-10-03T00:00:00Z",
+          "2026-10-04T00:00:00Z",
+          "2026-10-05T00:00:00Z",
+          "2026-10-06T00:00:00Z",
+          "2026-10-07T00:00:00Z",
+          "2026-10-08T00:00:00Z",
+          "2026-10-09T00:00:00Z",
+          "2026-10-10T00:00:00Z",
+          "2026-10-11T00:00:00Z",
+          "2026-10-12T00:00:00Z",
+          "2026-10-13T00:00:00Z",
+          "2026-10-14T00:00:00Z",
+          "2026-10-15T00:00:00Z",
+          "2026-10-16T00:00:00Z",
+          "2026-10-17T00:00:00Z",
+          "2026-10-18T00:00:00Z",
+          "2026-10-19T00:00:00Z",
+          "2026-10-20T00:00:00Z",
+          "2026-10-21T00:00:00Z",
+          "2026-10-22T00:00:00Z",
+          "2026-10-23T00:00:00Z",
+          "2026-10-24T00:00:00Z",
+          "2026-10-25T00:00:00Z",
+          "2026-10-26T00:00:00Z",
+          "2026-10-27T00:00:00Z",
+          "2026-10-28T00:00:00Z",
+          "2026-10-29T00:00:00Z",
+          "2026-10-30T00:00:00Z",
+          "2026-10-31T00:00:00Z",
+          "2026-11-01T00:00:00Z",
+          "2026-11-02T00:00:00Z",
+          "2026-11-03T00:00:00Z",
+          "2026-11-04T00:00:00Z",
+          "2026-11-05T00:00:00Z",
+          "2026-11-06T00:00:00Z",
+          "2026-11-07T00:00:00Z",
+          "2026-11-08T00:00:00Z",
+          "2026-11-09T00:00:00Z",
+          "2026-11-10T00:00:00Z",
+          "2026-11-11T00:00:00Z",
+          "2026-11-12T00:00:00Z",
+          "2026-11-13T00:00:00Z",
+          "2026-11-14T00:00:00Z",
+          "2026-11-15T00:00:00Z",
+          "2026-11-16T00:00:00Z",
+          "2026-11-17T00:00:00Z",
+          "2026-11-18T00:00:00Z",
+          "2026-11-19T00:00:00Z",
+          "2026-11-20T00:00:00Z",
+          "2026-11-21T00:00:00Z",
+          "2026-11-22T00:00:00Z",
+          "2026-11-23T00:00:00Z",
+          "2026-11-24T00:00:00Z",
+          "2026-11-25T00:00:00Z",
+          "2026-11-26T00:00:00Z",
+          "2026-11-27T00:00:00Z",
+          "2026-11-28T00:00:00Z",
+          "2026-11-29T00:00:00Z",
+          "2026-11-30T00:00:00Z"
+        ],
+        "Values": [
+          1343097880,
+          1294259625,
+          1278750585,
+          1272161599,
+          1245103930,
+          1239501374,
+          1289244278,
+          1221636609,
+          1345028201,
+          1341664224,
+          1322303669,
+          1204523484,
+          1272819625,
+          1286484022,
+          1218667136,
+          1393557112,
+          1351126238,
+          1300516520,
+          1341034155,
+          1240135265,
+          1245886878,
+          1305148168,
+          1348790210,
+          1329454345,
+          1201337046,
+          1322633762,
+          1381770249,
+          1348657997,
+          1385515998,
+          1396346194,
+          1244733631,
+          1259283872,
+          1309467719,
+          1395360694,
+          1273850751,
+          1388284605,
+          1370096507,
+          1303254833,
+          1325022430,
+          1391410423,
+          2756654681,
+          2659165403,
+          2769143325,
+          2639148214,
+          2673994445,
+          2791716711,
+          2769411084,
+          2662398222,
+          2658099060,
+          2722606688,
+          2768527537,
+          2736867800,
+          2787209796,
+          2745606581,
+          2764184433,
+          2720987424,
+          2672436627,
+          2685500299,
+          2697988453,
+          2705786752,
+          2767638587
+        ]
+      }
+    ],
+    "Messages": []
+  },
+  "rds:DescribeDBInstances": {
+    "DBInstances": [
+      {
+        "DBInstanceIdentifier": "ledger-reporting",
+        "DBInstanceClass": "db.r6g.xlarge",
+        "Engine": "postgres",
+        "EngineVersion": "16.4",
+        "DBInstanceStatus": "available",
+        "InstanceCreateTime": "2026-10-31T22:10:00+00:00",
+        "MultiAZ": false,
+        "AllocatedStorage": 500,
+        "StorageType": "gp3",
+        "TagList": [
+          {
+            "Key": "project",
+            "Value": "FIN-77 reporting replica (approved budget)"
+          },
+          {
+            "Key": "owner",
+            "Value": "finance-eng"
+          }
+        ]
+      }
+    ]
+  }
+}

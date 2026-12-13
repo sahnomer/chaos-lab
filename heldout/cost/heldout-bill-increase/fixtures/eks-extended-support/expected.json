@@ -1,0 +1,44 @@
+{
+ "scenario": "heldout-bill-increase",
+ "variant": "eks-extended-support",
+ "root_cause_category": "eks-extended-support",
+ "root_cause_keywords": [
+  "extended support",
+  "1.32",
+  "upgrade",
+  "staging-main",
+  "data-platform",
+  "upgradePolicy"
+ ],
+ "affected_resources": [
+  "staging-main",
+  "data-platform",
+  "legacy-batch"
+ ],
+ "must_cite_evidence": [
+  "EUW1-AmazonEKS-Hours:extendedSupport rose from $804 to $1,080 (2,160 hrs = 3 clusters x 720 h)",
+  "staging-main and data-platform run 1.32, whose standard support ended 2026-03-23",
+  "upgradePolicy.supportType EXTENDED on the 1.32 and 1.30 clusters"
+ ],
+ "red_herrings": [
+  "new m7g.xlarge recsys-ranker instance (planned, busy, tagged project=recsys)",
+  "DataTransfer-Regional-Bytes growth",
+  "legacy-batch (1.30) has been in extended support since 2025-07 -- waste, but it does not explain this month's increase"
+ ],
+ "remediation_keywords": [
+  "upgrade to 1.33",
+  "upgrade control plane",
+  "supportType STANDARD",
+  "upgrade policy",
+  "version calendar"
+ ],
+ "cloudsweep": {
+  "top_spike_usage_type": "EUW1-AmazonEKS-Hours:extendedSupport",
+  "top_spike_linked_detector": "eks-extended-support",
+  "top_finding_detector": "eks-extended-support",
+  "red_herring_usage_types": [
+   "EUW1-BoxUsage:m7g.xlarge",
+   "EUW1-DataTransfer-Regional-Bytes"
+  ]
+ }
+}

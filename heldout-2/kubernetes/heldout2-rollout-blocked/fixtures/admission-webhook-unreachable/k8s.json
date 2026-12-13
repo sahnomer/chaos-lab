@@ -1,0 +1,2477 @@
+{
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-50-16-140.eu-west-1.compute.internal",
+        "uid": "e041c1d1-8e47-4303-a579-02db9b029fbf",
+        "creationTimestamp": "2026-12-10T08:41:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-50-16-140.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m7i.large",
+          "topology.kubernetes.io/zone": "eu-west-1a",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1a",
+          "karpenter.sh/nodepool": "system",
+          "karpenter.sh/capacity-type": "on-demand",
+          "node-role": "system"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1a/i-0458f473131ac466d",
+        "taints": [
+          {
+            "key": "CriticalAddonsOnly",
+            "value": "true",
+            "effect": "NoSchedule"
+          }
+        ]
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-10T08:41:00Z",
+            "lastTransitionTime": "2026-12-10T08:41:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-10T08:41:00Z",
+            "lastTransitionTime": "2026-12-10T08:41:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-10T08:41:00Z",
+            "lastTransitionTime": "2026-12-10T08:41:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-10T08:41:00Z",
+            "lastTransitionTime": "2026-12-10T08:41:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.50.16.140"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-50-16-140.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-50-48-141.eu-west-1.compute.internal",
+        "uid": "922163de-3253-4d68-8196-a41ff324b50d",
+        "creationTimestamp": "2026-12-10T08:52:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-50-48-141.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m7i.large",
+          "topology.kubernetes.io/zone": "eu-west-1b",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1b",
+          "karpenter.sh/nodepool": "system",
+          "karpenter.sh/capacity-type": "on-demand",
+          "node-role": "system"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1b/i-086978615237ee283",
+        "taints": [
+          {
+            "key": "CriticalAddonsOnly",
+            "value": "true",
+            "effect": "NoSchedule"
+          }
+        ]
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-10T08:52:00Z",
+            "lastTransitionTime": "2026-12-10T08:52:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-10T08:52:00Z",
+            "lastTransitionTime": "2026-12-10T08:52:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-10T08:52:00Z",
+            "lastTransitionTime": "2026-12-10T08:52:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-10T08:52:00Z",
+            "lastTransitionTime": "2026-12-10T08:52:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.50.48.141"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-50-48-141.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-50-80-142.eu-west-1.compute.internal",
+        "uid": "a2d06bda-45af-42d6-ac8c-718e18f0e276",
+        "creationTimestamp": "2026-12-10T09:03:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-50-80-142.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m7i.large",
+          "topology.kubernetes.io/zone": "eu-west-1c",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1c",
+          "karpenter.sh/nodepool": "system",
+          "karpenter.sh/capacity-type": "on-demand",
+          "node-role": "system"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1c/i-03d886b8ed865ff8e",
+        "taints": [
+          {
+            "key": "CriticalAddonsOnly",
+            "value": "true",
+            "effect": "NoSchedule"
+          }
+        ]
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-10T09:03:00Z",
+            "lastTransitionTime": "2026-12-10T09:03:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-10T09:03:00Z",
+            "lastTransitionTime": "2026-12-10T09:03:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-10T09:03:00Z",
+            "lastTransitionTime": "2026-12-10T09:03:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-10T09:03:00Z",
+            "lastTransitionTime": "2026-12-10T09:03:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.50.80.142"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-50-80-142.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-50-64-30.eu-west-1.compute.internal",
+        "uid": "50470e61-cd71-4294-8d91-aa5c89d8c911",
+        "creationTimestamp": "2026-12-03T06:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-50-64-30.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1a",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1a",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1a/i-09ac50e74d91c3904"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-03T06:00:00Z",
+            "lastTransitionTime": "2026-12-03T06:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-03T06:00:00Z",
+            "lastTransitionTime": "2026-12-03T06:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-03T06:00:00Z",
+            "lastTransitionTime": "2026-12-03T06:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-03T06:00:00Z",
+            "lastTransitionTime": "2026-12-03T06:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.50.64.30"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-50-64-30.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-50-96-31.eu-west-1.compute.internal",
+        "uid": "c8b78a82-5cf1-4d79-ae15-0309ab72bf76",
+        "creationTimestamp": "2026-12-04T06:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-50-96-31.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1b",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1b",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1b/i-0b64ab7093034d4ea"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-04T06:00:00Z",
+            "lastTransitionTime": "2026-12-04T06:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-04T06:00:00Z",
+            "lastTransitionTime": "2026-12-04T06:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-04T06:00:00Z",
+            "lastTransitionTime": "2026-12-04T06:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-04T06:00:00Z",
+            "lastTransitionTime": "2026-12-04T06:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.50.96.31"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-50-96-31.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-50-128-32.eu-west-1.compute.internal",
+        "uid": "377d387c-f355-47d8-b7ab-c1d8051e8cae",
+        "creationTimestamp": "2026-12-05T06:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-50-128-32.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1c",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1c",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1c/i-006604bf47ce592f8"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-05T06:00:00Z",
+            "lastTransitionTime": "2026-12-05T06:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-05T06:00:00Z",
+            "lastTransitionTime": "2026-12-05T06:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-05T06:00:00Z",
+            "lastTransitionTime": "2026-12-05T06:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-05T06:00:00Z",
+            "lastTransitionTime": "2026-12-05T06:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.50.128.32"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-50-128-32.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-50-64-33.eu-west-1.compute.internal",
+        "uid": "4e329dd4-8b30-428c-90fc-8ced133647e4",
+        "creationTimestamp": "2026-12-06T06:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-50-64-33.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1a",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1a",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1a/i-02a94e0a41ce5b7ca"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-06T06:00:00Z",
+            "lastTransitionTime": "2026-12-06T06:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-06T06:00:00Z",
+            "lastTransitionTime": "2026-12-06T06:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-06T06:00:00Z",
+            "lastTransitionTime": "2026-12-06T06:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-06T06:00:00Z",
+            "lastTransitionTime": "2026-12-06T06:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.50.64.33"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-50-64-33.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-50-96-34.eu-west-1.compute.internal",
+        "uid": "63f064f7-f08b-4c09-8c83-4671b1d0ec13",
+        "creationTimestamp": "2026-12-07T06:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-50-96-34.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1b",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1b",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1b/i-01c1533b34f362eff"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-07T06:00:00Z",
+            "lastTransitionTime": "2026-12-07T06:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-07T06:00:00Z",
+            "lastTransitionTime": "2026-12-07T06:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-07T06:00:00Z",
+            "lastTransitionTime": "2026-12-07T06:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-07T06:00:00Z",
+            "lastTransitionTime": "2026-12-07T06:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.50.96.34"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-50-96-34.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-50-128-35.eu-west-1.compute.internal",
+        "uid": "c9a8ce29-d0b3-4c02-a898-76242f40f279",
+        "creationTimestamp": "2026-12-03T06:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-50-128-35.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1c",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1c",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1c/i-05ddf1087f03d6087"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-03T06:00:00Z",
+            "lastTransitionTime": "2026-12-03T06:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-03T06:00:00Z",
+            "lastTransitionTime": "2026-12-03T06:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-03T06:00:00Z",
+            "lastTransitionTime": "2026-12-03T06:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-03T06:00:00Z",
+            "lastTransitionTime": "2026-12-03T06:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.50.128.35"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-50-128-35.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-50-64-36.eu-west-1.compute.internal",
+        "uid": "eab2b623-c580-4afb-bbec-c45710b5e262",
+        "creationTimestamp": "2026-12-04T06:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-50-64-36.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1a",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1a",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1a/i-0272f14534a3f0883"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-04T06:00:00Z",
+            "lastTransitionTime": "2026-12-04T06:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-04T06:00:00Z",
+            "lastTransitionTime": "2026-12-04T06:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-04T06:00:00Z",
+            "lastTransitionTime": "2026-12-04T06:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-04T06:00:00Z",
+            "lastTransitionTime": "2026-12-04T06:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.50.64.36"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-50-64-36.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-50-96-37.eu-west-1.compute.internal",
+        "uid": "eb01505b-8797-4bab-afd2-165d86e15c97",
+        "creationTimestamp": "2026-12-05T06:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-50-96-37.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1b",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1b",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1b/i-05a4b9d7e8f98bee2"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-05T06:00:00Z",
+            "lastTransitionTime": "2026-12-05T06:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-05T06:00:00Z",
+            "lastTransitionTime": "2026-12-05T06:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-05T06:00:00Z",
+            "lastTransitionTime": "2026-12-05T06:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-05T06:00:00Z",
+            "lastTransitionTime": "2026-12-05T06:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.50.96.37"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-50-96-37.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-50-128-38.eu-west-1.compute.internal",
+        "uid": "c147d133-9896-4ef2-8033-fbe33a7db844",
+        "creationTimestamp": "2026-12-06T06:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-50-128-38.eu-west-1.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "m6i.2xlarge",
+          "topology.kubernetes.io/zone": "eu-west-1c",
+          "topology.kubernetes.io/region": "eu-west-1",
+          "failure-domain.beta.kubernetes.io/zone": "eu-west-1c",
+          "karpenter.sh/nodepool": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1c/i-078973dc21a0ab22a"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-06T06:00:00Z",
+            "lastTransitionTime": "2026-12-06T06:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-06T06:00:00Z",
+            "lastTransitionTime": "2026-12-06T06:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-06T06:00:00Z",
+            "lastTransitionTime": "2026-12-06T06:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-06T06:00:00Z",
+            "lastTransitionTime": "2026-12-06T06:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.50.128.38"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-50-128-38.eu-west-1.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "karpenter.k8s.aws/v1",
+      "kind": "EC2NodeClass",
+      "metadata": {
+        "name": "system",
+        "uid": "b28759ed-d0ec-4619-9928-ef7c3d50e5a2",
+        "creationTimestamp": "2025-05-06T10:00:00Z",
+        "generation": 7,
+        "annotations": {
+          "karpenter.k8s.aws/ec2nodeclass-hash": "1446172409982274911",
+          "karpenter.k8s.aws/ec2nodeclass-hash-version": "v4"
+        },
+        "managedFields": [
+          {
+            "manager": "terraform",
+            "operation": "Apply",
+            "apiVersion": "karpenter.k8s.aws/v1",
+            "time": "2026-12-09T15:33:12Z"
+          }
+        ]
+      },
+      "spec": {
+        "amiSelectorTerms": [
+          {
+            "alias": "al2023@v20241213"
+          }
+        ],
+        "role": "KarpenterNodeRole-prod-euw1",
+        "subnetSelectorTerms": [
+          {
+            "tags": {
+              "karpenter.sh/discovery": "prod-euw1",
+              "tier": "private"
+            }
+          }
+        ],
+        "securityGroupSelectorTerms": [
+          {
+            "tags": {
+              "Name": "eks-prod-euw1-system-nodes"
+            }
+          }
+        ],
+        "metadataOptions": {
+          "httpEndpoint": "enabled",
+          "httpPutResponseHopLimit": 1,
+          "httpTokens": "required"
+        }
+      },
+      "status": {
+        "securityGroups": [
+          {
+            "id": "sg-0e7a4c2b9d1f35a68",
+            "name": "eks-prod-euw1-system-nodes"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "Ready",
+            "message": "",
+            "lastTransitionTime": "2026-12-09T15:33:20Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "kyverno-admission-controller",
+        "namespace": "kyverno",
+        "uid": "755865ba-1b68-412f-a79b-c9a4dc253c48",
+        "generation": 4,
+        "creationTimestamp": "2025-05-06T10:05:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "kyverno",
+          "app.kubernetes.io/component": "admission-controller",
+          "app.kubernetes.io/part-of": "kyverno",
+          "app.kubernetes.io/instance": "kyverno",
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "4"
+        }
+      },
+      "spec": {
+        "replicas": 3,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "kyverno"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "kyverno",
+              "app.kubernetes.io/component": "admission-controller",
+              "app.kubernetes.io/part-of": "kyverno",
+              "app.kubernetes.io/instance": "kyverno"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "kyverno-admission-controller",
+            "priorityClassName": "system-cluster-critical",
+            "tolerations": [
+              {
+                "key": "CriticalAddonsOnly",
+                "operator": "Exists"
+              }
+            ],
+            "nodeSelector": {
+              "node-role": "system"
+            },
+            "containers": [
+              {
+                "name": "kyverno",
+                "image": "reg.kyverno.io/kyverno/kyverno:v1.12.6",
+                "args": [
+                  "--servicePort=443",
+                  "--webhookServerPort=9443",
+                  "--autoUpdateWebhooks=true",
+                  "--webhookTimeout=10"
+                ],
+                "ports": [
+                  {
+                    "name": "https",
+                    "containerPort": 9443,
+                    "protocol": "TCP"
+                  },
+                  {
+                    "name": "metrics-port",
+                    "containerPort": 8000,
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health/readiness",
+                    "port": 9443,
+                    "scheme": "HTTPS"
+                  },
+                  "periodSeconds": 10
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/health/liveness",
+                    "port": 9443,
+                    "scheme": "HTTPS"
+                  },
+                  "periodSeconds": 30
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  },
+                  "limits": {
+                    "memory": "384Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 4,
+        "replicas": 3,
+        "updatedReplicas": 3,
+        "readyReplicas": 3,
+        "availableReplicas": 3,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability.",
+            "lastUpdateTime": "2026-12-10T09:04:51Z",
+            "lastTransitionTime": "2026-12-10T09:04:51Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "kyverno-admission-controller-7d6c5b9f8-cwm8f",
+        "namespace": "kyverno",
+        "uid": "0f2a0ff3-63f2-45c7-8fcf-4c80d559ced8",
+        "creationTimestamp": "2026-12-10T08:44:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "kyverno",
+          "app.kubernetes.io/component": "admission-controller",
+          "app.kubernetes.io/part-of": "kyverno",
+          "app.kubernetes.io/instance": "kyverno",
+          "pod-template-hash": "7d6c5b9f8"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "kyverno-admission-controller-7d6c5b9f8",
+            "uid": "2b8a5de4-ef36-4dc6-b43c-ce96b5b13f66",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "kyverno-admission-controller",
+        "priorityClassName": "system-cluster-critical",
+        "tolerations": [
+          {
+            "key": "CriticalAddonsOnly",
+            "operator": "Exists"
+          }
+        ],
+        "nodeSelector": {
+          "node-role": "system"
+        },
+        "containers": [
+          {
+            "name": "kyverno",
+            "image": "reg.kyverno.io/kyverno/kyverno:v1.12.6",
+            "args": [
+              "--servicePort=443",
+              "--webhookServerPort=9443",
+              "--autoUpdateWebhooks=true",
+              "--webhookTimeout=10"
+            ],
+            "ports": [
+              {
+                "name": "https",
+                "containerPort": 9443,
+                "protocol": "TCP"
+              },
+              {
+                "name": "metrics-port",
+                "containerPort": 8000,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/health/readiness",
+                "port": 9443,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 10
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health/liveness",
+                "port": 9443,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 30
+            },
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "384Mi"
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-50-16-140.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T08:44:00Z",
+        "podIP": "10.50.16.200",
+        "podIPs": [
+          {
+            "ip": "10.50.16.200"
+          }
+        ],
+        "hostIP": "10.50.16.140",
+        "hostIPs": [
+          {
+            "ip": "10.50.16.140"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:44:20Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:44:20Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:44:20Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:44:20Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:44:20Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "kyverno",
+            "image": "reg.kyverno.io/kyverno/kyverno:v1.12.6",
+            "imageID": "reg.kyverno.io/kyverno/kyverno:v1.12.6@sha256:166814c9f2c84296a75bcb941865aa5d02b2361d3b1bc0843580f982e55c4a4d",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://be859379af52bf19d2caa962ad1bb68164c04eecfd8d1a0ce703b064ff630f27",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-10T08:44:06Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "kyverno-admission-controller-7d6c5b9f8-7xx98",
+        "namespace": "kyverno",
+        "uid": "8451896f-b997-4f99-b3eb-c0f901b22852",
+        "creationTimestamp": "2026-12-10T08:54:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "kyverno",
+          "app.kubernetes.io/component": "admission-controller",
+          "app.kubernetes.io/part-of": "kyverno",
+          "app.kubernetes.io/instance": "kyverno",
+          "pod-template-hash": "7d6c5b9f8"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "kyverno-admission-controller-7d6c5b9f8",
+            "uid": "2b8a5de4-ef36-4dc6-b43c-ce96b5b13f66",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "kyverno-admission-controller",
+        "priorityClassName": "system-cluster-critical",
+        "tolerations": [
+          {
+            "key": "CriticalAddonsOnly",
+            "operator": "Exists"
+          }
+        ],
+        "nodeSelector": {
+          "node-role": "system"
+        },
+        "containers": [
+          {
+            "name": "kyverno",
+            "image": "reg.kyverno.io/kyverno/kyverno:v1.12.6",
+            "args": [
+              "--servicePort=443",
+              "--webhookServerPort=9443",
+              "--autoUpdateWebhooks=true",
+              "--webhookTimeout=10"
+            ],
+            "ports": [
+              {
+                "name": "https",
+                "containerPort": 9443,
+                "protocol": "TCP"
+              },
+              {
+                "name": "metrics-port",
+                "containerPort": 8000,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/health/readiness",
+                "port": 9443,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 10
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health/liveness",
+                "port": 9443,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 30
+            },
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "384Mi"
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-50-48-141.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T08:54:00Z",
+        "podIP": "10.50.48.201",
+        "podIPs": [
+          {
+            "ip": "10.50.48.201"
+          }
+        ],
+        "hostIP": "10.50.48.141",
+        "hostIPs": [
+          {
+            "ip": "10.50.48.141"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:54:20Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:54:20Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:54:20Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:54:20Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T08:54:20Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "kyverno",
+            "image": "reg.kyverno.io/kyverno/kyverno:v1.12.6",
+            "imageID": "reg.kyverno.io/kyverno/kyverno:v1.12.6@sha256:166814c9f2c84296a75bcb941865aa5d02b2361d3b1bc0843580f982e55c4a4d",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://402d42b57c1607de31c83321711bb7c9cc7459b992d11eeaf85a3cecef0562c6",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-10T08:54:06Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "kyverno-admission-controller-7d6c5b9f8-2rznq",
+        "namespace": "kyverno",
+        "uid": "ffa0acc4-8f37-4f88-9f11-f170a01d5e4a",
+        "creationTimestamp": "2026-12-10T09:04:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "kyverno",
+          "app.kubernetes.io/component": "admission-controller",
+          "app.kubernetes.io/part-of": "kyverno",
+          "app.kubernetes.io/instance": "kyverno",
+          "pod-template-hash": "7d6c5b9f8"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "kyverno-admission-controller-7d6c5b9f8",
+            "uid": "2b8a5de4-ef36-4dc6-b43c-ce96b5b13f66",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "kyverno-admission-controller",
+        "priorityClassName": "system-cluster-critical",
+        "tolerations": [
+          {
+            "key": "CriticalAddonsOnly",
+            "operator": "Exists"
+          }
+        ],
+        "nodeSelector": {
+          "node-role": "system"
+        },
+        "containers": [
+          {
+            "name": "kyverno",
+            "image": "reg.kyverno.io/kyverno/kyverno:v1.12.6",
+            "args": [
+              "--servicePort=443",
+              "--webhookServerPort=9443",
+              "--autoUpdateWebhooks=true",
+              "--webhookTimeout=10"
+            ],
+            "ports": [
+              {
+                "name": "https",
+                "containerPort": 9443,
+                "protocol": "TCP"
+              },
+              {
+                "name": "metrics-port",
+                "containerPort": 8000,
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/health/readiness",
+                "port": 9443,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 10
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health/liveness",
+                "port": 9443,
+                "scheme": "HTTPS"
+              },
+              "periodSeconds": 30
+            },
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "384Mi"
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-50-80-142.eu-west-1.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T09:04:00Z",
+        "podIP": "10.50.80.202",
+        "podIPs": [
+          {
+            "ip": "10.50.80.202"
+          }
+        ],
+        "hostIP": "10.50.80.142",
+        "hostIPs": [
+          {
+            "ip": "10.50.80.142"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:04:20Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:04:20Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:04:20Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:04:20Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T09:04:20Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "kyverno",
+            "image": "reg.kyverno.io/kyverno/kyverno:v1.12.6",
+            "imageID": "reg.kyverno.io/kyverno/kyverno:v1.12.6@sha256:166814c9f2c84296a75bcb941865aa5d02b2361d3b1bc0843580f982e55c4a4d",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://2957e2442114510225b471f9d2c1522275eea0a42959c142fcb706492ac35f43",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-10T09:04:06Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "kyverno-svc",
+        "namespace": "kyverno",
+        "uid": "31e82e91-f56c-494e-bc71-38cbd9a2aec1",
+        "labels": {
+          "app.kubernetes.io/name": "kyverno",
+          "app.kubernetes.io/component": "admission-controller",
+          "app.kubernetes.io/part-of": "kyverno",
+          "app.kubernetes.io/instance": "kyverno"
+        }
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "clusterIP": "172.20.77.14",
+        "selector": {
+          "app.kubernetes.io/component": "admission-controller",
+          "app.kubernetes.io/instance": "kyverno",
+          "app.kubernetes.io/part-of": "kyverno"
+        },
+        "ports": [
+          {
+            "name": "https",
+            "port": 443,
+            "protocol": "TCP",
+            "targetPort": "https"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "discovery.k8s.io/v1",
+      "kind": "EndpointSlice",
+      "metadata": {
+        "name": "kyverno-svc-x7f2k",
+        "namespace": "kyverno",
+        "labels": {
+          "kubernetes.io/service-name": "kyverno-svc"
+        }
+      },
+      "addressType": "IPv4",
+      "ports": [
+        {
+          "name": "https",
+          "port": 9443,
+          "protocol": "TCP"
+        }
+      ],
+      "endpoints": [
+        {
+          "addresses": [
+            "10.50.16.200"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "ip-10-50-16-140.eu-west-1.compute.internal",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "kyverno",
+            "name": "kyverno-admission-controller-7d6c5b9f8-cwm8f"
+          }
+        },
+        {
+          "addresses": [
+            "10.50.48.201"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "ip-10-50-48-141.eu-west-1.compute.internal",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "kyverno",
+            "name": "kyverno-admission-controller-7d6c5b9f8-7xx98"
+          }
+        },
+        {
+          "addresses": [
+            "10.50.80.202"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "ip-10-50-80-142.eu-west-1.compute.internal",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "kyverno",
+            "name": "kyverno-admission-controller-7d6c5b9f8-2rznq"
+          }
+        }
+      ]
+    },
+    {
+      "apiVersion": "admissionregistration.k8s.io/v1",
+      "kind": "ValidatingWebhookConfiguration",
+      "metadata": {
+        "name": "kyverno-resource-validating-webhook-cfg",
+        "uid": "3a6a0921-da2d-41ae-a361-712376ceae39",
+        "labels": {
+          "webhook.kyverno.io/managed-by": "kyverno"
+        }
+      },
+      "webhooks": [
+        {
+          "name": "validate.kyverno.svc-fail",
+          "admissionReviewVersions": [
+            "v1"
+          ],
+          "sideEffects": "NoneOnDryRun",
+          "failurePolicy": "Fail",
+          "matchPolicy": "Equivalent",
+          "timeoutSeconds": 10,
+          "clientConfig": {
+            "service": {
+              "name": "kyverno-svc",
+              "namespace": "kyverno",
+              "path": "/validate/fail",
+              "port": 443
+            },
+            "caBundle": "LS0tLS1CRUdJTi...(truncated)"
+          },
+          "namespaceSelector": {
+            "matchExpressions": [
+              {
+                "key": "kubernetes.io/metadata.name",
+                "operator": "NotIn",
+                "values": [
+                  "kube-system",
+                  "kyverno"
+                ]
+              }
+            ]
+          },
+          "rules": [
+            {
+              "apiGroups": [
+                ""
+              ],
+              "apiVersions": [
+                "v1"
+              ],
+              "operations": [
+                "CREATE",
+                "UPDATE"
+              ],
+              "resources": [
+                "pods"
+              ],
+              "scope": "*"
+            },
+            {
+              "apiGroups": [
+                "apps"
+              ],
+              "apiVersions": [
+                "v1"
+              ],
+              "operations": [
+                "CREATE",
+                "UPDATE"
+              ],
+              "resources": [
+                "deployments",
+                "statefulsets",
+                "daemonsets"
+              ],
+              "scope": "*"
+            }
+          ]
+        },
+        {
+          "name": "validate.kyverno.svc-ignore",
+          "admissionReviewVersions": [
+            "v1"
+          ],
+          "sideEffects": "NoneOnDryRun",
+          "failurePolicy": "Ignore",
+          "matchPolicy": "Equivalent",
+          "timeoutSeconds": 10,
+          "clientConfig": {
+            "service": {
+              "name": "kyverno-svc",
+              "namespace": "kyverno",
+              "path": "/validate/ignore",
+              "port": 443
+            },
+            "caBundle": "LS0tLS1CRUdJTi...(truncated)"
+          },
+          "namespaceSelector": {
+            "matchExpressions": [
+              {
+                "key": "kubernetes.io/metadata.name",
+                "operator": "NotIn",
+                "values": [
+                  "kube-system",
+                  "kyverno"
+                ]
+              }
+            ]
+          },
+          "rules": [
+            {
+              "apiGroups": [
+                "*"
+              ],
+              "apiVersions": [
+                "*"
+              ],
+              "operations": [
+                "CREATE",
+                "UPDATE",
+                "DELETE",
+                "CONNECT"
+              ],
+              "resources": [
+                "*/*"
+              ],
+              "scope": "*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "apiVersion": "kyverno.io/v1",
+      "kind": "ClusterPolicy",
+      "metadata": {
+        "name": "require-team-label",
+        "uid": "9a65d4fd-b26a-424b-9d56-2f43fdb14f1a",
+        "generation": 4,
+        "annotations": {
+          "policies.kyverno.io/title": "Require team label",
+          "policies.kyverno.io/severity": "medium"
+        },
+        "managedFields": [
+          {
+            "manager": "argocd-controller",
+            "operation": "Apply",
+            "apiVersion": "kyverno.io/v1",
+            "time": "2026-12-10T08:30:14Z"
+          }
+        ]
+      },
+      "spec": {
+        "validationFailureAction": "Enforce",
+        "background": true,
+        "failurePolicy": "Fail",
+        "rules": [
+          {
+            "name": "check-team",
+            "match": {
+              "any": [
+                {
+                  "resources": {
+                    "kinds": [
+                      "Pod"
+                    ]
+                  }
+                }
+              ]
+            },
+            "validate": {
+              "message": "label `team` is required",
+              "pattern": {
+                "metadata": {
+                  "labels": {
+                    "team": "?*"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "Succeeded",
+            "message": "Ready",
+            "lastTransitionTime": "2026-12-10T08:30:16Z"
+          }
+        ],
+        "rulecount": {
+          "validate": 1,
+          "generate": 0,
+          "mutate": 0,
+          "verifyimages": 0
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "catalog-api",
+        "namespace": "catalog",
+        "uid": "23d78d75-2229-4463-807f-5a120ca64130",
+        "generation": 57,
+        "creationTimestamp": "2024-10-01T00:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "catalog-api",
+          "team": "catalog",
+          "app.kubernetes.io/managed-by": "argocd"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "57"
+        }
+      },
+      "spec": {
+        "replicas": 6,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "catalog-api"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "catalog-api",
+              "team": "catalog"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/catalog-api:4.3.0",
+                "resources": {
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "768Mi"
+                  },
+                  "limits": {
+                    "memory": "768Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 57,
+        "replicas": 6,
+        "updatedReplicas": 0,
+        "readyReplicas": 6,
+        "availableReplicas": 6,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability.",
+            "lastUpdateTime": "2026-12-01T00:00:00Z",
+            "lastTransitionTime": "2026-12-01T00:00:00Z"
+          },
+          {
+            "type": "ReplicaFailure",
+            "status": "True",
+            "reason": "FailedCreate",
+            "message": "Internal error occurred: failed calling webhook \"validate.kyverno.svc-fail\": failed to call webhook: Post \"https://kyverno-svc.kyverno.svc:443/validate/fail?timeout=10s\": context deadline exceeded",
+            "lastUpdateTime": "2026-12-10T09:12:40Z",
+            "lastTransitionTime": "2026-12-10T09:12:40Z"
+          },
+          {
+            "type": "Progressing",
+            "status": "False",
+            "reason": "ProgressDeadlineExceeded",
+            "message": "ReplicaSet \"catalog-api-5f7b8c9d6\" has timed out progressing.",
+            "lastUpdateTime": "2026-12-10T09:22:40Z",
+            "lastTransitionTime": "2026-12-10T09:22:40Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "catalog-api-5f7b8c9d6",
+        "namespace": "catalog",
+        "uid": "280bf98a-0d64-4c9a-841e-69b22dcd617c",
+        "creationTimestamp": "2026-12-10T09:12:39Z",
+        "labels": {
+          "app.kubernetes.io/name": "catalog-api",
+          "team": "catalog",
+          "pod-template-hash": "5f7b8c9d6"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "57",
+          "deployment.kubernetes.io/desired-replicas": "2",
+          "deployment.kubernetes.io/max-replicas": "3",
+          "kubernetes.io/change-cause": "argocd: catalog-api 4.3.0"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "catalog-api",
+            "uid": "23d78d75-2229-4463-807f-5a120ca64130",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "catalog-api",
+            "pod-template-hash": "5f7b8c9d6"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "catalog-api",
+              "team": "catalog",
+              "pod-template-hash": "5f7b8c9d6"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/catalog-api:4.3.0",
+                "resources": {
+                  "requests": {
+                    "cpu": "500m",
+                    "memory": "768Mi"
+                  },
+                  "limits": {
+                    "memory": "768Mi"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 2,
+        "fullyLabeledReplicas": 2,
+        "readyReplicas": 0,
+        "availableReplicas": 0,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "catalog-api-5f7b8c9d6.a87f656fddfb19fe",
+        "namespace": "catalog",
+        "creationTimestamp": "2026-12-10T09:12:40Z"
+      },
+      "involvedObject": {
+        "kind": "ReplicaSet",
+        "namespace": "catalog",
+        "name": "catalog-api-5f7b8c9d6",
+        "apiVersion": "apps/v1"
+      },
+      "reason": "FailedCreate",
+      "message": "Error creating: Internal error occurred: failed calling webhook \"validate.kyverno.svc-fail\": failed to call webhook: Post \"https://kyverno-svc.kyverno.svc:443/validate/fail?timeout=10s\": context deadline exceeded",
+      "type": "Warning",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "firstTimestamp": "2026-12-10T09:12:40Z",
+      "lastTimestamp": "2026-12-10T09:39:10Z",
+      "count": 17,
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-api-6c9d7b5f4.9856703613213d21",
+        "namespace": "checkout",
+        "creationTimestamp": "2026-12-10T09:06:11Z"
+      },
+      "involvedObject": {
+        "kind": "ReplicaSet",
+        "namespace": "checkout",
+        "name": "checkout-api-6c9d7b5f4",
+        "apiVersion": "apps/v1"
+      },
+      "reason": "FailedCreate",
+      "message": "Error creating: Internal error occurred: failed calling webhook \"validate.kyverno.svc-fail\": failed to call webhook: Post \"https://kyverno-svc.kyverno.svc:443/validate/fail?timeout=10s\": context deadline exceeded",
+      "type": "Warning",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "firstTimestamp": "2026-12-10T09:06:11Z",
+      "lastTimestamp": "2026-12-10T09:39:10Z",
+      "count": 23,
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "search-api-84b6c9d7f.e9d651699de182dd",
+        "namespace": "search",
+        "creationTimestamp": "2026-12-10T09:31:02Z"
+      },
+      "involvedObject": {
+        "kind": "ReplicaSet",
+        "namespace": "search",
+        "name": "search-api-84b6c9d7f",
+        "apiVersion": "apps/v1"
+      },
+      "reason": "FailedCreate",
+      "message": "Error creating: Internal error occurred: failed calling webhook \"validate.kyverno.svc-fail\": failed to call webhook: Post \"https://kyverno-svc.kyverno.svc:443/validate/fail?timeout=10s\": context deadline exceeded",
+      "type": "Warning",
+      "source": {
+        "component": "replicaset-controller"
+      },
+      "firstTimestamp": "2026-12-10T09:31:02Z",
+      "lastTimestamp": "2026-12-10T09:39:10Z",
+      "count": 6,
+      "reportingComponent": "replicaset-controller",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "nightly-export-29421000.735c63e01364bc6f",
+        "namespace": "reporting",
+        "creationTimestamp": "2026-12-10T09:20:00Z"
+      },
+      "involvedObject": {
+        "kind": "Job",
+        "namespace": "reporting",
+        "name": "nightly-export-29421000",
+        "apiVersion": "batch/v1"
+      },
+      "reason": "FailedCreate",
+      "message": "Error creating: Internal error occurred: failed calling webhook \"validate.kyverno.svc-fail\": failed to call webhook: Post \"https://kyverno-svc.kyverno.svc:443/validate/fail?timeout=10s\": context deadline exceeded",
+      "type": "Warning",
+      "source": {
+        "component": "job-controller"
+      },
+      "firstTimestamp": "2026-12-10T09:20:00Z",
+      "lastTimestamp": "2026-12-10T09:38:41Z",
+      "count": 6,
+      "reportingComponent": "job-controller",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "checkout-api.067d14710be4f090",
+        "namespace": "checkout",
+        "creationTimestamp": "2026-12-10T09:06:10Z"
+      },
+      "involvedObject": {
+        "kind": "HorizontalPodAutoscaler",
+        "namespace": "checkout",
+        "name": "checkout-api",
+        "apiVersion": "autoscaling/v2"
+      },
+      "reason": "SuccessfulRescale",
+      "message": "New size: 9; reason: cpu resource utilization (percentage of request) above target",
+      "type": "Normal",
+      "source": {
+        "component": "horizontal-pod-autoscaler"
+      },
+      "firstTimestamp": "2026-12-10T09:06:10Z",
+      "lastTimestamp": "2026-12-10T09:06:10Z",
+      "count": 1,
+      "reportingComponent": "horizontal-pod-autoscaler",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "kyverno-admission-controller-7d6c5b9f8-cwm8f.fa6d29c6ddb77a14",
+        "namespace": "kyverno",
+        "creationTimestamp": "2026-12-10T08:44:00Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "kyverno",
+        "name": "kyverno-admission-controller-7d6c5b9f8-cwm8f",
+        "apiVersion": "v1"
+      },
+      "reason": "Scheduled",
+      "message": "Successfully assigned kyverno/kyverno-admission-controller-7d6c5b9f8-cwm8f to ip-10-50-16-140.eu-west-1.compute.internal",
+      "type": "Normal",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "firstTimestamp": "2026-12-10T08:44:00Z",
+      "lastTimestamp": "2026-12-10T08:44:00Z",
+      "count": 1,
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "kyverno-admission-controller-7d6c5b9f8-7xx98.d3d0c9046e14658a",
+        "namespace": "kyverno",
+        "creationTimestamp": "2026-12-10T08:54:00Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "kyverno",
+        "name": "kyverno-admission-controller-7d6c5b9f8-7xx98",
+        "apiVersion": "v1"
+      },
+      "reason": "Scheduled",
+      "message": "Successfully assigned kyverno/kyverno-admission-controller-7d6c5b9f8-7xx98 to ip-10-50-48-141.eu-west-1.compute.internal",
+      "type": "Normal",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "firstTimestamp": "2026-12-10T08:54:00Z",
+      "lastTimestamp": "2026-12-10T08:54:00Z",
+      "count": 1,
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "kyverno-admission-controller-7d6c5b9f8-2rznq.10799170592ade79",
+        "namespace": "kyverno",
+        "creationTimestamp": "2026-12-10T09:04:00Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "kyverno",
+        "name": "kyverno-admission-controller-7d6c5b9f8-2rznq",
+        "apiVersion": "v1"
+      },
+      "reason": "Scheduled",
+      "message": "Successfully assigned kyverno/kyverno-admission-controller-7d6c5b9f8-2rznq to ip-10-50-80-142.eu-west-1.compute.internal",
+      "type": "Normal",
+      "source": {
+        "component": "default-scheduler"
+      },
+      "firstTimestamp": "2026-12-10T09:04:00Z",
+      "lastTimestamp": "2026-12-10T09:04:00Z",
+      "count": 1,
+      "reportingComponent": "default-scheduler",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ip-10-50-16-90.eu-west-1.compute.internal.04e06443ba755856",
+        "namespace": "default",
+        "creationTimestamp": "2026-12-10T08:43:00Z"
+      },
+      "involvedObject": {
+        "kind": "Node",
+        "namespace": "default",
+        "name": "ip-10-50-16-90.eu-west-1.compute.internal",
+        "apiVersion": "v1"
+      },
+      "reason": "DisruptionTerminating",
+      "message": "Disrupting Node: Drifted/Replace",
+      "type": "Normal",
+      "source": {
+        "component": "karpenter"
+      },
+      "firstTimestamp": "2026-12-10T08:43:00Z",
+      "lastTimestamp": "2026-12-10T08:43:00Z",
+      "count": 1,
+      "reportingComponent": "karpenter",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ip-10-50-48-91.eu-west-1.compute.internal.a13ced08b915cfcb",
+        "namespace": "default",
+        "creationTimestamp": "2026-12-10T08:53:00Z"
+      },
+      "involvedObject": {
+        "kind": "Node",
+        "namespace": "default",
+        "name": "ip-10-50-48-91.eu-west-1.compute.internal",
+        "apiVersion": "v1"
+      },
+      "reason": "DisruptionTerminating",
+      "message": "Disrupting Node: Drifted/Replace",
+      "type": "Normal",
+      "source": {
+        "component": "karpenter"
+      },
+      "firstTimestamp": "2026-12-10T08:53:00Z",
+      "lastTimestamp": "2026-12-10T08:53:00Z",
+      "count": 1,
+      "reportingComponent": "karpenter",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ip-10-50-80-92.eu-west-1.compute.internal.32adbe15c2636b4a",
+        "namespace": "default",
+        "creationTimestamp": "2026-12-10T09:03:00Z"
+      },
+      "involvedObject": {
+        "kind": "Node",
+        "namespace": "default",
+        "name": "ip-10-50-80-92.eu-west-1.compute.internal",
+        "apiVersion": "v1"
+      },
+      "reason": "DisruptionTerminating",
+      "message": "Disrupting Node: Drifted/Replace",
+      "type": "Normal",
+      "source": {
+        "component": "karpenter"
+      },
+      "firstTimestamp": "2026-12-10T09:03:00Z",
+      "lastTimestamp": "2026-12-10T09:03:00Z",
+      "count": 1,
+      "reportingComponent": "karpenter",
+      "reportingInstance": ""
+    }
+  ]
+}

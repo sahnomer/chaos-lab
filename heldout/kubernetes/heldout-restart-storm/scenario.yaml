@@ -1,0 +1,44 @@
+id: heldout-restart-storm
+title: "Held-out: containers restarted by failing liveness probes"
+category: kubernetes
+severity: high
+symptoms:
+  - Restart counts climbing; some pods in CrashLoopBackOff
+  - Events "Liveness probe failed" and "Container ... failed liveness probe, will be restarted"
+  - 5xx / reduced capacity on the affected service
+tags: [liveness, probes, crashloop, spring-boot, rds, startup, heldout]
+consumers: [kdoctor, sre-agent]
+# Held-out (blind) case. Fixtures: heldout/_tools/gen_k8s_restarts.py
+source:
+  - variant: liveness-probe-checks-database
+    fidelity: "inspired by (documented failure pattern: liveness endpoint includes a shared DB check; a DB blip restarts the whole fleet)"
+    urls:
+      - https://srcco.de/posts/kubernetes-liveness-probes-are-dangerous.html
+      - https://techcommunity.microsoft.com/t5/microsoft-mission-critical-blog/hardening-spring-boot-health-probes-on-aks-how-to-prevent/ba-p/4491549
+      - https://k8s.af/
+  - variant: slow-startup-liveness-kill
+    fidelity: "composite (generic, very common failure mode; not tied to one public postmortem)"
+    urls:
+      - https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+      - https://k8s.af/
+variants:
+  - id: liveness-probe-checks-database
+    summary: orders-api's liveness probe hits /actuator/health, which includes the db indicator; an RDS Multi-AZ failover makes all 6 replicas fail liveness together and the restarts + reconnect storm extend a 97-second failover into a 20-minute outage
+    root_cause: Liveness probe depends on a downstream dependency (database), so a dependency outage restarts healthy processes
+    distinguishing_evidence:
+      - Long-lived pods (up 2 days) all start failing liveness within seconds of "Multi-AZ instance failover started"
+      - Probe path is the aggregate health endpoint; logs show "DataSource health check failed" / db contributor slow
+      - Restarts do not correlate with startup; they hit pods that were running fine
+    remediation:
+      - Point liveness at /actuator/health/liveness (process-only); keep the DB in readiness
+      - Add a startupProbe; stagger reconnects / bound the Hikari pool
+  - id: slow-startup-liveness-kill
+    summary: billing-worker 7.0.0 preloads a 1.2M-row tariff cache before opening its HTTP port (~95 s); liveness (initialDelay 20 s, 3 x 10 s) kills it at ~50 s every time, with no startupProbe
+    root_cause: Liveness probe too aggressive for the new startup time (no startupProbe), so the new ReplicaSet never becomes ready
+    distinguishing_evidence:
+      - Only the new ReplicaSet (revision 22) restarts; the old 6.4.3 pods are healthy
+      - Every attempt logs warm-up progress up to ~44% then SIGTERM ~51 s after start
+      - Liveness failures are "connection refused" (port not open yet), ProgressDeadlineExceeded
+    remediation:
+      - Add a startupProbe (e.g. failureThreshold 30 x 5 s) or make the preload lazy/async
+      - Roll back to revision 21 until the probe is fixed

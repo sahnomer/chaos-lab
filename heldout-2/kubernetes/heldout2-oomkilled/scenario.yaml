@@ -1,0 +1,42 @@
+id: heldout2-oomkilled
+title: "Held-out 2: containers OOMKilled although the application looks fine"
+category: kubernetes
+severity: high
+symptoms:
+  - Container restarts with last termination reason OOMKilled (exit code 137)
+  - The application's own memory metrics look healthy
+tags: [memory, oomkilled, heldout-2]
+consumers: [kdoctor, sre-agent]
+variants:
+  - id: jvm-heap-sized-to-limit
+    summary: A JVM heap pinned at 1792m inside a 2Gi limit leaves no room for non-heap and direct memory at daily peaks
+    root_cause: Revision 14 replaced -XX:MaxRAMPercentage=60.0 with -Xms1792m -Xmx1792m; heap + metaspace + direct buffers exceed the unchanged 2Gi limit during settlement peaks
+    distinguishing_evidence:
+      - The memory limit did not change; JAVA_TOOL_OPTIONS did
+      - jvm heap used stays well under Xmx while the container working set hits 2Gi
+      - Kills happen at weekday peaks only; the same peaks did not kill pods before revision 14
+    remediation:
+      - Go back to MaxRAMPercentage (60-70%) or lower Xmx, cap MaxDirectMemorySize, or raise the limit to fit heap plus non-heap
+    source:
+      - url: https://varoa.net/jvm/kubernetes/memory/docker/oomkiller/2019/05/29/k8s-and-java.html
+        note: Adevinta Kafka Streams pods OOMKilled; RSS far above the committed heap because of non-heap memory
+      - url: https://www.proofpoint.com/us/blog/engineering-insights/direct-memory-and-container-oomkilled-errors
+        note: direct memory pushing a JVM container over its limit
+    fidelity: inspired by (mechanism faithful, service and numbers invented)
+  - id: memory-backed-emptydir-fill
+    summary: Files left in a tmpfs emptyDir (medium Memory) are charged to the container's memory cgroup and survive restarts
+    root_cause: Revision 22 moved the ImageMagick scratch dir to emptyDir medium Memory without sizeLimit; killed conversions leave pixel-cache files there until the container cannot start
+    distinguishing_evidence:
+      - container_memory_cache grows in steps while RSS and the process metric stay flat
+      - Memory does not reset on container restart, so the restart interval shrinks to a crash loop
+      - Leftover-file steps line up with "convert timed out ... SIGKILL" log lines
+    remediation:
+      - Set sizeLimit or use a disk-backed emptyDir, clean temp files on failure, delete the pod to clear the tmpfs
+    source:
+      - url: https://kubernetes.io/docs/concepts/storage/ephemeral-storage
+        note: kubelet tracks tmpfs emptyDir volumes as container memory use
+      - url: https://bugzilla.redhat.com/show_bug.cgi?id=1422049
+        note: writing to a memory-backed emptyDir OOMKills the container at the memory limit
+      - url: https://varoa.net/jvm/kubernetes/memory/docker/oomkiller/2019/05/29/k8s-and-java.html
+        note: a tmpfs /tmp holding RocksDB state and logs added about 2GiB to a pod's memory
+    fidelity: composite

@@ -1,0 +1,142 @@
+{
+ "_meta": {
+  "account_id": "123456789012",
+  "region": "us-east-1",
+  "captured_at": "2025-10-20T07:28:00.000Z"
+ },
+ "health:DescribeEvents": {
+  "events": [
+   {
+    "arn": "arn:aws:health:us-east-1::event/DYNAMODB/AWS_DYNAMODB_OPERATIONAL_ISSUE/AWS_DYNAMODB_OPERATIONAL_ISSUE_8D2F0_51C6A3E9B7F",
+    "service": "DYNAMODB",
+    "eventTypeCode": "AWS_DYNAMODB_OPERATIONAL_ISSUE",
+    "eventTypeCategory": "issue",
+    "region": "us-east-1",
+    "startTime": "2025-10-20T06:49:00.000Z",
+    "lastUpdatedTime": "2025-10-20T07:26:00.000Z",
+    "statusCode": "open",
+    "eventScopeCode": "PUBLIC"
+   },
+   {
+    "arn": "arn:aws:health:us-east-1::event/EC2/AWS_EC2_OPERATIONAL_ISSUE/AWS_EC2_OPERATIONAL_ISSUE_1A9C3_77E2D0F4B1A",
+    "service": "EC2",
+    "eventTypeCode": "AWS_EC2_OPERATIONAL_ISSUE",
+    "eventTypeCategory": "issue",
+    "region": "us-east-1",
+    "startTime": "2025-10-20T07:14:00.000Z",
+    "lastUpdatedTime": "2025-10-20T07:26:00.000Z",
+    "statusCode": "open",
+    "eventScopeCode": "PUBLIC"
+   }
+  ]
+ },
+ "health:DescribeEventDetails": {
+  "successfulSet": [
+   {
+    "event": {
+     "arn": "arn:aws:health:us-east-1::event/DYNAMODB/AWS_DYNAMODB_OPERATIONAL_ISSUE/AWS_DYNAMODB_OPERATIONAL_ISSUE_8D2F0_51C6A3E9B7F",
+     "service": "DYNAMODB",
+     "eventTypeCode": "AWS_DYNAMODB_OPERATIONAL_ISSUE",
+     "region": "us-east-1",
+     "statusCode": "open"
+    },
+    "eventDescription": {
+     "latestDescription": "We are investigating increased error rates and latencies for Amazon DynamoDB in the US-EAST-1 Region. Other AWS services that depend on DynamoDB may also be affected."
+    }
+   }
+  ],
+  "failedSet": []
+ },
+ "dynamodb:DescribeTable": {
+  "Table": {
+   "TableName": "sessions",
+   "TableStatus": "ACTIVE",
+   "TableArn": "arn:aws:dynamodb:us-east-1:123456789012:table/sessions",
+   "ItemCount": 48211930,
+   "ProvisionedThroughput": {
+    "ReadCapacityUnits": 4400,
+    "WriteCapacityUnits": 1600,
+    "NumberOfDecreasesToday": 0,
+    "LastIncreaseDateTime": "2025-10-20T06:20:14.000Z"
+   },
+   "KeySchema": [
+    {
+     "AttributeName": "sid",
+     "KeyType": "HASH"
+    }
+   ],
+   "AttributeDefinitions": [
+    {
+     "AttributeName": "sid",
+     "AttributeType": "S"
+    }
+   ],
+   "TableSizeBytes": 30148221004,
+   "DeletionProtectionEnabled": true
+  }
+ },
+ "elbv2:DescribeTargetHealth": {
+  "TargetHealthDescriptions": [
+   {
+    "Target": {
+     "Id": "10.1.43.169",
+     "Port": 3000
+    },
+    "HealthCheckPort": "3000",
+    "TargetHealth": {
+     "State": "healthy"
+    }
+   },
+   {
+    "Target": {
+     "Id": "10.1.76.24",
+     "Port": 3000
+    },
+    "HealthCheckPort": "3000",
+    "TargetHealth": {
+     "State": "healthy"
+    }
+   },
+   {
+    "Target": {
+     "Id": "10.1.46.164",
+     "Port": 3000
+    },
+    "HealthCheckPort": "3000",
+    "TargetHealth": {
+     "State": "healthy"
+    }
+   },
+   {
+    "Target": {
+     "Id": "10.1.52.35",
+     "Port": 3000
+    },
+    "HealthCheckPort": "3000",
+    "TargetHealth": {
+     "State": "healthy"
+    }
+   },
+   {
+    "Target": {
+     "Id": "10.1.47.122",
+     "Port": 3000
+    },
+    "HealthCheckPort": "3000",
+    "TargetHealth": {
+     "State": "healthy"
+    }
+   },
+   {
+    "Target": {
+     "Id": "10.1.19.68",
+     "Port": 3000
+    },
+    "HealthCheckPort": "3000",
+    "TargetHealth": {
+     "State": "healthy"
+    }
+   }
+  ]
+ }
+}

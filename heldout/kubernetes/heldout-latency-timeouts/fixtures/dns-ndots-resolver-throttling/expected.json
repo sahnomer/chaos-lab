@@ -1,0 +1,41 @@
+{
+ "scenario": "heldout-latency-timeouts",
+ "variant": "dns-ndots-resolver-throttling",
+ "root_cause_category": "dns-ndots-amplification-resolver-throttling",
+ "category_not_in_tool_vocabulary": true,
+ "root_cause_keywords": [
+  "dns",
+  "ndots",
+  "coredns",
+  "linklocal_allowance_exceeded",
+  "VPC resolver",
+  "same node",
+  "i/o timeout"
+ ],
+ "affected_resources": [
+  "deployment/coredns",
+  "node/ip-10-0-33-12.eu-west-1.compute.internal",
+  "deployment/checkout-api"
+ ],
+ "must_cite_evidence": [
+  "lookup sqs.eu-west-1.amazonaws.com on 172.20.0.10:53: i/o timeout",
+  "both coredns replicas scheduled on ip-10-0-33-12 after Karpenter consolidation at 09:11",
+  "linklocal_allowance_exceeded grows only on ip-10-0-33-12 from 09:18",
+  "~78% of coredns responses are NXDOMAIN (ndots:5 search-path expansion)",
+  "p99 latency pinned at ~5s (resolver timeout) while p50 is flat"
+ ],
+ "red_herrings": [
+  "checkout-api rollout to 2.14.2 (revision 31) at 06:40, 2.5 hours before onset",
+  "payment provider returned 503 twice at 09:47",
+  "coredns CPU and memory are well within limits (not overloaded)"
+ ],
+ "remediation_keywords": [
+  "spread coredns",
+  "topologySpreadConstraints",
+  "NodeLocal DNSCache",
+  "ndots",
+  "trailing dot",
+  "required anti-affinity",
+  "scale coredns"
+ ]
+}

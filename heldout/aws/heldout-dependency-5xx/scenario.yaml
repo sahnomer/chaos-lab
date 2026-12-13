@@ -1,0 +1,39 @@
+id: heldout-dependency-5xx
+title: "Held-out: ALB 5xx alarm while app logs show failing calls to a dependency"
+category: aws
+severity: critical
+symptoms:
+  - CloudWatch alarm on ALB 5xx rate (target 5xx, not ELB 5xx)
+  - App logs show connection failures to one dependency; targets stay healthy
+  - A deploy happened shortly before the alarm
+tags: [alb, 5xx, nat-gateway, dynamodb, dns, aws-health, heldout]
+consumers: [sre-agent]
+# Held-out (blind) case. Fixtures: heldout/_tools/gen_aws.py
+source:
+  - variant: nat-gateway-port-exhaustion
+    fidelity: "composite (AWS-documented NAT gateway ErrorPortAllocation at 55,000 connections per destination; traffic-peak story invented)"
+    urls:
+      - https://repost.aws/knowledge-center/vpc-resolve-port-allocation-errors
+      - https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-troubleshooting.html
+  - variant: regional-dynamodb-dns-event
+    fidelity: "faithful reproduction (timeline and symptom of the 2025-10-19/20 us-east-1 DynamoDB DNS event, simplified; the affected app is invented)"
+    urls:
+      - https://aws.amazon.com/message/101925/
+variants:
+  - id: nat-gateway-port-exhaustion
+    summary: Black Friday traffic plus a tax-API client with keep-alive disabled push the single NAT gateway past 55,000 simultaneous connections to one destination; new connections time out
+    root_cause: NAT gateway port allocation exhaustion (ErrorPortAllocation) caused by per-request connections to one external IP
+    distinguishing_evidence:
+      - ErrorPortAllocation > 0 and ActiveConnectionCount flat at ~55k from 18:02
+      - '"dial tcp 198.51.100.24:443: i/o timeout"; TAX_HTTP_KEEPALIVE=false'
+      - All targets healthy; HTTPCode_Target_5XX up, HTTPCode_ELB_5XX flat
+    remediation:
+      - Reuse connections (keep-alive / pooling); add secondary IPs or another NAT gateway; alarm on ErrorPortAllocation
+  - id: regional-dynamodb-dns-event
+    summary: dynamodb.us-east-1.amazonaws.com stops resolving (AWS-side DNS fault); session-api returns 500 on every session lookup while S3/SQS calls keep working
+    root_cause: AWS regional service event (DynamoDB endpoint DNS in us-east-1), not a customer change
+    distinguishing_evidence:
+      - getaddrinfo ENOTFOUND dynamodb.us-east-1.amazonaws.com; other AWS endpoints resolve fine from the same pods
+      - AWS Health AWS_DYNAMODB_OPERATIONAL_ISSUE open; ConsumedReadCapacity drops to ~0 with no throttling
+    remediation:
+      - Do not roll back; follow AWS Health; degrade gracefully or fail over (global tables / another region)

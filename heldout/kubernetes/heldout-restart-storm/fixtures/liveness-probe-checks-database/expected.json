@@ -1,0 +1,37 @@
+{
+ "scenario": "heldout-restart-storm",
+ "variant": "liveness-probe-checks-database",
+ "root_cause_category": "liveness-probe-checks-dependency",
+ "category_not_in_tool_vocabulary": true,
+ "nearest_tool_category": "liveness-probe-too-aggressive",
+ "root_cause_keywords": [
+  "liveness",
+  "/actuator/health",
+  "database",
+  "dependency",
+  "failover",
+  "all replicas"
+ ],
+ "affected_resources": [
+  "deployment/orders-api"
+ ],
+ "must_cite_evidence": [
+  "livenessProbe path /actuator/health (aggregate health including the db indicator)",
+  "Multi-AZ instance failover started 14:02:11 / completed 14:03:48",
+  "all 6 pods (including ones up for 2 days) fail liveness with 503 starting 14:02",
+  "DataSource health check failed / db health contributor took >2000ms",
+  "Container orders-api failed liveness probe, will be restarted"
+ ],
+ "red_herrings": [
+  "HPA scaled orders-api from 4 to 6 at 13:40",
+  "orders-api-config ConfigMap synced by Argo CD two days earlier",
+  "Kafka consumer group orders-export lag warnings (pre-existing)"
+ ],
+ "remediation_keywords": [
+  "liveness only checks the process",
+  "/actuator/health/liveness",
+  "readiness for dependencies",
+  "separate liveness and readiness",
+  "startupProbe"
+ ]
+}

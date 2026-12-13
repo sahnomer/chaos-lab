@@ -1,0 +1,44 @@
+id: heldout2-api-errors
+title: "Held-out 2: API errors and latency with a database behind them"
+category: aws
+severity: critical
+symptoms:
+  - Paging alert on API 5xx or latency
+  - The database looks up and reachable
+tags: [rds, secrets-manager, ebs, heldout-2]
+consumers: [sre-agent]
+variants:
+  - id: secrets-rotation-stale-credentials
+    summary: Scheduled Secrets Manager rotation changed the DB password; the app's Kubernetes Secret is refreshed only every 24h, so connections fail as the pool recycles
+    root_cause: Single-user rotation at 03:00 changed orders_app's password; ExternalSecret refreshInterval 24h left the old password in the Kubernetes Secret; Hikari connections hit maxLifetime and cannot reconnect, and the 03:41 restart made it worse
+    distinguishing_evidence:
+      - RotateSecret and UpdateSecretVersionStage at 03:00, FATAL password authentication failed for orders_app
+      - Errors ramp over 30 minutes (maxLifetime) instead of stepping at the deploy
+      - Restarted pods fail immediately because they read the same stale Secret
+    remediation:
+      - Force an ExternalSecret refresh now; shorten refreshInterval or trigger on rotation; use the alternating-users strategy; re-fetch credentials on auth failure
+    source:
+      - url: https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/rotate-database-credentials-without-restarting-containers.html
+        note: cached credentials after rotation cause authentication errors
+      - url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/troubleshoot_rotation.html
+        note: rotation troubleshooting and cached secret values
+      - url: https://external-secrets.io/latest/api/externalsecret/
+        note: refreshInterval semantics
+    fidelity: composite
+  - id: rds-gp2-burst-depleted
+    summary: A new unthrottled backfill job drained the gp2 burst bucket overnight; the morning load then hits the 600 IOPS baseline
+    root_cause: invoice-backfill (first run 01:00) wrote ~2,300 IOPS and emptied BurstBalance by 02:00; billing-db is gp2 200 GiB (600 IOPS baseline), so the morning ramp queues on storage
+    distinguishing_evidence:
+      - BurstBalance 0 and total IOPS pinned at 600, DiskQueueDepth 20-45, CPU about 25-30%
+      - Performance Insights load is IO waits; slow queries are primary-key lookups
+      - Onset precedes and does not depend on the billing-api deploy
+    remediation:
+      - Move to gp3 or provisioned IOPS (or grow gp2), throttle and reschedule the backfill, alarm on BurstBalance
+    source:
+      - url: https://repost.aws/knowledge-center/rds-latency-ebs-iops-bottleneck
+        note: a BurstBalance drop confirms an IOPS bottleneck on gp2
+      - url: https://aws.amazon.com/premiumsupport/knowledge-center/rds-low-burst-balance/
+        note: depleted burst balance returns the volume to baseline (3 IOPS per GiB)
+      - url: https://repost.aws/questions/QUCeXVN0btSw6-r88HQnIHAA/burstbalance-drops-to-0-during-high-db-write-throughput
+        note: user report of BurstBalance dropping to 0 under write load
+    fidelity: faithful to the documented cause

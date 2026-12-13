@@ -1,0 +1,50 @@
+{
+  "iam:GetRolePolicy": {
+    "RoleName": "cert-manager-route53",
+    "PolicyName": "route53-dns01",
+    "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"GetChange\", \"Effect\": \"Allow\", \"Action\": \"route53:GetChange\", \"Resource\": \"arn:aws:route53:::change/*\"}, {\"Sid\": \"ChangeRecords\", \"Effect\": \"Allow\", \"Action\": [\"route53:ChangeResourceRecordSets\", \"route53:ListResourceRecordSets\"], \"Resource\": [\"arn:aws:route53:::hostedzone/Z0890123LMNOPQRSTUV\"]}, {\"Sid\": \"ListZones\", \"Effect\": \"Allow\", \"Action\": \"route53:ListHostedZonesByName\", \"Resource\": \"*\"}]}"
+  },
+  "iam:GetRole": {
+    "Role": {
+      "RoleName": "cert-manager-route53",
+      "Arn": "arn:aws:iam::123456789012:role/cert-manager-route53",
+      "CreateDate": "2024-02-01T09:55:00Z",
+      "RoleLastUsed": {
+        "LastUsedDate": "2026-12-10T07:09:30Z",
+        "Region": "us-east-1"
+      },
+      "Tags": [
+        {
+          "Key": "terraform-module",
+          "Value": "platform/irsa-dns@v3.0.1"
+        }
+      ],
+      "AssumeRolePolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Federated\": \"arn:aws:iam::123456789012:oidc-provider/oidc.eks.eu-west-1.amazonaws.com/id/1A2B3C4D5E6F7A8B9C0D1E2F3A4B5C6D\"}, \"Action\": \"sts:AssumeRoleWithWebIdentity\", \"Condition\": {\"StringEquals\": {\"oidc.eks.eu-west-1.amazonaws.com/id/1A2B3C4D5E6F7A8B9C0D1E2F3A4B5C6D:sub\": \"system:serviceaccount:cert-manager:cert-manager\", \"oidc.eks.eu-west-1.amazonaws.com/id/1A2B3C4D5E6F7A8B9C0D1E2F3A4B5C6D:aud\": \"sts.amazonaws.com\"}}}]}"
+    }
+  },
+  "route53:ListHostedZonesByName": {
+    "HostedZones": [
+      {
+        "Id": "/hostedzone/Z04517231ABCDEFGHIJK",
+        "Name": "example.com.",
+        "CallerReference": "terraform-20220301",
+        "Config": {
+          "PrivateZone": false
+        },
+        "ResourceRecordSetCount": 412
+      },
+      {
+        "Id": "/hostedzone/Z0890123LMNOPQRSTUV",
+        "Name": "internal.example.com.",
+        "CallerReference": "terraform-20230904",
+        "Config": {
+          "PrivateZone": true
+        },
+        "ResourceRecordSetCount": 96
+      }
+    ],
+    "DNSName": "example.com.",
+    "IsTruncated": false,
+    "MaxItems": "100"
+  }
+}

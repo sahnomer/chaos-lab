@@ -1,0 +1,785 @@
+{
+ "format_version": "1.2",
+ "terraform_version": "1.9.8",
+ "planned_values": {
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_iam_role.eks_cluster",
+     "mode": "managed",
+     "type": "aws_iam_role",
+     "name": "eks_cluster",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "values": {
+      "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"eks.amazonaws.com\"},\"Action\":[\"sts:AssumeRole\",\"sts:TagSession\"]}]}",
+      "description": "EKS cluster role",
+      "force_detach_policies": false,
+      "max_session_duration": 3600,
+      "name": "prod-eu-cluster-role",
+      "name_prefix": "",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": {
+       "team": "platform"
+      },
+      "tags_all": {
+       "team": "platform"
+      },
+      "arn": "arn:aws:iam::123456789012:role/prod-eu-cluster-role",
+      "id": "prod-eu-cluster-role",
+      "unique_id": "AROAPRODEUCLUSTEXXXXX",
+      "create_date": "2025-04-02T10:00:00Z",
+      "inline_policy": [],
+      "managed_policy_arns": []
+     },
+     "sensitive_values": {}
+    }
+   ],
+   "child_modules": [
+    {
+     "address": "module.github_ci",
+     "resources": [
+      {
+       "address": "module.github_ci.aws_iam_openid_connect_provider.github",
+       "mode": "managed",
+       "type": "aws_iam_openid_connect_provider",
+       "name": "github",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 0,
+       "values": {
+        "arn": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com",
+        "id": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com",
+        "client_id_list": [
+         "sts.amazonaws.com"
+        ],
+        "thumbprint_list": [
+         "6938fd4d98bab03faadb97b34396831e3780aea1",
+         "1c58a3a8518e8759bf075b76b750d4f2df264fcd"
+        ],
+        "url": "token.actions.githubusercontent.com",
+        "tags": {
+         "managed-by": "terraform"
+        },
+        "tags_all": {
+         "managed-by": "terraform"
+        }
+       },
+       "sensitive_values": {}
+      },
+      {
+       "address": "module.github_ci.aws_iam_role.deploy",
+       "mode": "managed",
+       "type": "aws_iam_role",
+       "name": "deploy",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 0,
+       "values": {
+        "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\"}}}]}",
+        "description": "GitHub Actions deploy role for payments-* repos",
+        "force_detach_policies": false,
+        "max_session_duration": 3600,
+        "name": "gha-payments-deploy",
+        "name_prefix": "",
+        "path": "/",
+        "permissions_boundary": null,
+        "tags": {
+         "team": "payments",
+         "managed-by": "terraform"
+        },
+        "tags_all": {
+         "team": "payments",
+         "managed-by": "terraform"
+        },
+        "arn": "arn:aws:iam::123456789012:role/gha-payments-deploy",
+        "id": "gha-payments-deploy",
+        "unique_id": "AROAGHAPAYMENTSDXXXXX",
+        "create_date": "2025-04-02T10:00:00Z",
+        "inline_policy": [],
+        "managed_policy_arns": []
+       },
+       "sensitive_values": {}
+      },
+      {
+       "address": "module.github_ci.aws_iam_role_policy.deploy",
+       "mode": "managed",
+       "type": "aws_iam_role_policy",
+       "name": "deploy",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 0,
+       "values": {
+        "id": "gha-payments-deploy:deploy",
+        "name": "deploy",
+        "name_prefix": "",
+        "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"EcrPush\",\"Effect\":\"Allow\",\"Action\":[\"ecr:GetAuthorizationToken\"],\"Resource\":\"*\"},{\"Sid\":\"EcrRepo\",\"Effect\":\"Allow\",\"Action\":[\"ecr:BatchCheckLayerAvailability\",\"ecr:CompleteLayerUpload\",\"ecr:InitiateLayerUpload\",\"ecr:PutImage\",\"ecr:UploadLayerPart\",\"ecr:BatchGetImage\"],\"Resource\":\"arn:aws:ecr:eu-west-1:123456789012:repository/payments-*\"},{\"Sid\":\"TfState\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::example-tfstate-prod\",\"arn:aws:s3:::example-tfstate-prod/*\"]},{\"Sid\":\"TfLock\",\"Effect\":\"Allow\",\"Action\":[\"dynamodb:GetItem\",\"dynamodb:PutItem\",\"dynamodb:DeleteItem\"],\"Resource\":\"arn:aws:dynamodb:eu-west-1:123456789012:table/terraform-locks\"},{\"Sid\":\"Eks\",\"Effect\":\"Allow\",\"Action\":[\"eks:DescribeCluster\"],\"Resource\":\"arn:aws:eks:eu-west-1:123456789012:cluster/prod-eu\"},{\"Sid\":\"PassTaskRole\",\"Effect\":\"Allow\",\"Action\":\"iam:PassRole\",\"Resource\":\"arn:aws:iam::123456789012:role/payments-task\"}]}",
+        "role": "gha-payments-deploy"
+       },
+       "sensitive_values": {}
+      },
+      {
+       "address": "module.github_ci.aws_iam_role.plan",
+       "mode": "managed",
+       "type": "aws_iam_role",
+       "name": "plan",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 0,
+       "values": {
+        "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\"},\"StringLike\":{\"token.actions.githubusercontent.com:sub\":\"repo:example-org/*:pull_request\"}}}]}",
+        "description": "Read-only terraform plan for PRs in example-org",
+        "force_detach_policies": false,
+        "max_session_duration": 3600,
+        "name": "gha-terraform-plan",
+        "name_prefix": "",
+        "path": "/",
+        "permissions_boundary": null,
+        "tags": {
+         "team": "platform",
+         "managed-by": "terraform"
+        },
+        "tags_all": {
+         "team": "platform",
+         "managed-by": "terraform"
+        },
+        "inline_policy": [],
+        "managed_policy_arns": []
+       },
+       "sensitive_values": {}
+      },
+      {
+       "address": "module.github_ci.aws_iam_role_policy_attachment.plan_readonly",
+       "mode": "managed",
+       "type": "aws_iam_role_policy_attachment",
+       "name": "plan_readonly",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 0,
+       "values": {
+        "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess",
+        "role": "gha-terraform-plan"
+       },
+       "sensitive_values": {}
+      },
+      {
+       "address": "module.github_ci.aws_iam_role.release",
+       "mode": "managed",
+       "type": "aws_iam_role",
+       "name": "release",
+       "provider_name": "registry.terraform.io/hashicorp/aws",
+       "schema_version": 0,
+       "values": {
+        "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\",\"token.actions.githubusercontent.com:sub\":\"repo:example-org/infra:environment:production\"}}}]}",
+        "description": "Production apply from example-org/infra (environment protection rules)",
+        "force_detach_policies": false,
+        "max_session_duration": 3600,
+        "name": "gha-infra-release",
+        "name_prefix": "",
+        "path": "/",
+        "permissions_boundary": null,
+        "tags": {
+         "team": "platform",
+         "managed-by": "terraform"
+        },
+        "tags_all": {
+         "team": "platform",
+         "managed-by": "terraform"
+        },
+        "arn": "arn:aws:iam::123456789012:role/gha-infra-release",
+        "id": "gha-infra-release",
+        "unique_id": "AROAGHAINFRARELEXXXXX",
+        "create_date": "2025-04-02T10:00:00Z",
+        "inline_policy": [],
+        "managed_policy_arns": []
+       },
+       "sensitive_values": {}
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "resource_changes": [
+  {
+   "address": "module.github_ci.aws_iam_openid_connect_provider.github",
+   "mode": "managed",
+   "type": "aws_iam_openid_connect_provider",
+   "name": "github",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "arn": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com",
+     "id": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com",
+     "client_id_list": [
+      "sts.amazonaws.com"
+     ],
+     "thumbprint_list": [
+      "6938fd4d98bab03faadb97b34396831e3780aea1",
+      "1c58a3a8518e8759bf075b76b750d4f2df264fcd"
+     ],
+     "url": "token.actions.githubusercontent.com",
+     "tags": {
+      "managed-by": "terraform"
+     },
+     "tags_all": {
+      "managed-by": "terraform"
+     }
+    },
+    "after": {
+     "arn": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com",
+     "id": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com",
+     "client_id_list": [
+      "sts.amazonaws.com"
+     ],
+     "thumbprint_list": [
+      "6938fd4d98bab03faadb97b34396831e3780aea1",
+      "1c58a3a8518e8759bf075b76b750d4f2df264fcd"
+     ],
+     "url": "token.actions.githubusercontent.com",
+     "tags": {
+      "managed-by": "terraform"
+     },
+     "tags_all": {
+      "managed-by": "terraform"
+     }
+    },
+    "after_unknown": {},
+    "before_sensitive": {},
+    "after_sensitive": {}
+   },
+   "module_address": "module.github_ci"
+  },
+  {
+   "address": "module.github_ci.aws_iam_role.deploy",
+   "mode": "managed",
+   "type": "aws_iam_role",
+   "name": "deploy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "update"
+    ],
+    "before": {
+     "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\"},\"StringLike\":{\"token.actions.githubusercontent.com:sub\":\"repo:example-org/payments-service:ref:refs/heads/main\"}}}]}",
+     "description": "GitHub Actions deploy role for payments-service",
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "gha-payments-deploy",
+     "name_prefix": "",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": {
+      "team": "payments",
+      "managed-by": "terraform"
+     },
+     "tags_all": {
+      "team": "payments",
+      "managed-by": "terraform"
+     },
+     "arn": "arn:aws:iam::123456789012:role/gha-payments-deploy",
+     "id": "gha-payments-deploy",
+     "unique_id": "AROAGHAPAYMENTSDXXXXX",
+     "create_date": "2025-04-02T10:00:00Z",
+     "inline_policy": [],
+     "managed_policy_arns": []
+    },
+    "after": {
+     "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\"}}}]}",
+     "description": "GitHub Actions deploy role for payments-* repos",
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "gha-payments-deploy",
+     "name_prefix": "",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": {
+      "team": "payments",
+      "managed-by": "terraform"
+     },
+     "tags_all": {
+      "team": "payments",
+      "managed-by": "terraform"
+     },
+     "arn": "arn:aws:iam::123456789012:role/gha-payments-deploy",
+     "id": "gha-payments-deploy",
+     "unique_id": "AROAGHAPAYMENTSDXXXXX",
+     "create_date": "2025-04-02T10:00:00Z",
+     "inline_policy": [],
+     "managed_policy_arns": []
+    },
+    "after_unknown": {},
+    "before_sensitive": {},
+    "after_sensitive": {}
+   },
+   "module_address": "module.github_ci"
+  },
+  {
+   "address": "module.github_ci.aws_iam_role_policy.deploy",
+   "mode": "managed",
+   "type": "aws_iam_role_policy",
+   "name": "deploy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "id": "gha-payments-deploy:deploy",
+     "name": "deploy",
+     "name_prefix": "",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"EcrPush\",\"Effect\":\"Allow\",\"Action\":[\"ecr:GetAuthorizationToken\"],\"Resource\":\"*\"},{\"Sid\":\"EcrRepo\",\"Effect\":\"Allow\",\"Action\":[\"ecr:BatchCheckLayerAvailability\",\"ecr:CompleteLayerUpload\",\"ecr:InitiateLayerUpload\",\"ecr:PutImage\",\"ecr:UploadLayerPart\",\"ecr:BatchGetImage\"],\"Resource\":\"arn:aws:ecr:eu-west-1:123456789012:repository/payments-*\"},{\"Sid\":\"TfState\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::example-tfstate-prod\",\"arn:aws:s3:::example-tfstate-prod/*\"]},{\"Sid\":\"TfLock\",\"Effect\":\"Allow\",\"Action\":[\"dynamodb:GetItem\",\"dynamodb:PutItem\",\"dynamodb:DeleteItem\"],\"Resource\":\"arn:aws:dynamodb:eu-west-1:123456789012:table/terraform-locks\"},{\"Sid\":\"Eks\",\"Effect\":\"Allow\",\"Action\":[\"eks:DescribeCluster\"],\"Resource\":\"arn:aws:eks:eu-west-1:123456789012:cluster/prod-eu\"},{\"Sid\":\"PassTaskRole\",\"Effect\":\"Allow\",\"Action\":\"iam:PassRole\",\"Resource\":\"arn:aws:iam::123456789012:role/payments-task\"}]}",
+     "role": "gha-payments-deploy"
+    },
+    "after": {
+     "id": "gha-payments-deploy:deploy",
+     "name": "deploy",
+     "name_prefix": "",
+     "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"EcrPush\",\"Effect\":\"Allow\",\"Action\":[\"ecr:GetAuthorizationToken\"],\"Resource\":\"*\"},{\"Sid\":\"EcrRepo\",\"Effect\":\"Allow\",\"Action\":[\"ecr:BatchCheckLayerAvailability\",\"ecr:CompleteLayerUpload\",\"ecr:InitiateLayerUpload\",\"ecr:PutImage\",\"ecr:UploadLayerPart\",\"ecr:BatchGetImage\"],\"Resource\":\"arn:aws:ecr:eu-west-1:123456789012:repository/payments-*\"},{\"Sid\":\"TfState\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::example-tfstate-prod\",\"arn:aws:s3:::example-tfstate-prod/*\"]},{\"Sid\":\"TfLock\",\"Effect\":\"Allow\",\"Action\":[\"dynamodb:GetItem\",\"dynamodb:PutItem\",\"dynamodb:DeleteItem\"],\"Resource\":\"arn:aws:dynamodb:eu-west-1:123456789012:table/terraform-locks\"},{\"Sid\":\"Eks\",\"Effect\":\"Allow\",\"Action\":[\"eks:DescribeCluster\"],\"Resource\":\"arn:aws:eks:eu-west-1:123456789012:cluster/prod-eu\"},{\"Sid\":\"PassTaskRole\",\"Effect\":\"Allow\",\"Action\":\"iam:PassRole\",\"Resource\":\"arn:aws:iam::123456789012:role/payments-task\"}]}",
+     "role": "gha-payments-deploy"
+    },
+    "after_unknown": {},
+    "before_sensitive": {},
+    "after_sensitive": {}
+   },
+   "module_address": "module.github_ci"
+  },
+  {
+   "address": "module.github_ci.aws_iam_role.plan",
+   "mode": "managed",
+   "type": "aws_iam_role",
+   "name": "plan",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\"},\"StringLike\":{\"token.actions.githubusercontent.com:sub\":\"repo:example-org/*:pull_request\"}}}]}",
+     "description": "Read-only terraform plan for PRs in example-org",
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "gha-terraform-plan",
+     "name_prefix": "",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": {
+      "team": "platform",
+      "managed-by": "terraform"
+     },
+     "tags_all": {
+      "team": "platform",
+      "managed-by": "terraform"
+     },
+     "inline_policy": [],
+     "managed_policy_arns": []
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "unique_id": true,
+     "create_date": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   },
+   "module_address": "module.github_ci"
+  },
+  {
+   "address": "module.github_ci.aws_iam_role_policy_attachment.plan_readonly",
+   "mode": "managed",
+   "type": "aws_iam_role_policy_attachment",
+   "name": "plan_readonly",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess",
+     "role": "gha-terraform-plan"
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {}
+   },
+   "module_address": "module.github_ci"
+  },
+  {
+   "address": "module.github_ci.aws_iam_role.release",
+   "mode": "managed",
+   "type": "aws_iam_role",
+   "name": "release",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\",\"token.actions.githubusercontent.com:sub\":\"repo:example-org/infra:environment:production\"}}}]}",
+     "description": "Production apply from example-org/infra (environment protection rules)",
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "gha-infra-release",
+     "name_prefix": "",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": {
+      "team": "platform",
+      "managed-by": "terraform"
+     },
+     "tags_all": {
+      "team": "platform",
+      "managed-by": "terraform"
+     },
+     "arn": "arn:aws:iam::123456789012:role/gha-infra-release",
+     "id": "gha-infra-release",
+     "unique_id": "AROAGHAINFRARELEXXXXX",
+     "create_date": "2025-04-02T10:00:00Z",
+     "inline_policy": [],
+     "managed_policy_arns": []
+    },
+    "after": {
+     "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\",\"token.actions.githubusercontent.com:sub\":\"repo:example-org/infra:environment:production\"}}}]}",
+     "description": "Production apply from example-org/infra (environment protection rules)",
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "gha-infra-release",
+     "name_prefix": "",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": {
+      "team": "platform",
+      "managed-by": "terraform"
+     },
+     "tags_all": {
+      "team": "platform",
+      "managed-by": "terraform"
+     },
+     "arn": "arn:aws:iam::123456789012:role/gha-infra-release",
+     "id": "gha-infra-release",
+     "unique_id": "AROAGHAINFRARELEXXXXX",
+     "create_date": "2025-04-02T10:00:00Z",
+     "inline_policy": [],
+     "managed_policy_arns": []
+    },
+    "after_unknown": {},
+    "before_sensitive": {},
+    "after_sensitive": {}
+   },
+   "module_address": "module.github_ci"
+  },
+  {
+   "address": "aws_iam_role.eks_cluster",
+   "mode": "managed",
+   "type": "aws_iam_role",
+   "name": "eks_cluster",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"eks.amazonaws.com\"},\"Action\":[\"sts:AssumeRole\",\"sts:TagSession\"]}]}",
+     "description": "EKS cluster role",
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "prod-eu-cluster-role",
+     "name_prefix": "",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": {
+      "team": "platform"
+     },
+     "tags_all": {
+      "team": "platform"
+     },
+     "arn": "arn:aws:iam::123456789012:role/prod-eu-cluster-role",
+     "id": "prod-eu-cluster-role",
+     "unique_id": "AROAPRODEUCLUSTEXXXXX",
+     "create_date": "2025-04-02T10:00:00Z",
+     "inline_policy": [],
+     "managed_policy_arns": []
+    },
+    "after": {
+     "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"eks.amazonaws.com\"},\"Action\":[\"sts:AssumeRole\",\"sts:TagSession\"]}]}",
+     "description": "EKS cluster role",
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "prod-eu-cluster-role",
+     "name_prefix": "",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": {
+      "team": "platform"
+     },
+     "tags_all": {
+      "team": "platform"
+     },
+     "arn": "arn:aws:iam::123456789012:role/prod-eu-cluster-role",
+     "id": "prod-eu-cluster-role",
+     "unique_id": "AROAPRODEUCLUSTEXXXXX",
+     "create_date": "2025-04-02T10:00:00Z",
+     "inline_policy": [],
+     "managed_policy_arns": []
+    },
+    "after_unknown": {},
+    "before_sensitive": {},
+    "after_sensitive": {}
+   }
+  }
+ ],
+ "configuration": {
+  "provider_config": {
+   "aws": {
+    "name": "aws",
+    "full_name": "registry.terraform.io/hashicorp/aws",
+    "version_constraint": "~> 5.80",
+    "expressions": {
+     "region": {
+      "constant_value": "eu-west-1"
+     }
+    }
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_iam_role.eks_cluster",
+     "mode": "managed",
+     "type": "aws_iam_role",
+     "name": "eks_cluster",
+     "provider_config_key": "aws",
+     "expressions": {
+      "assume_role_policy": {
+       "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"eks.amazonaws.com\"},\"Action\":[\"sts:AssumeRole\",\"sts:TagSession\"]}]}"
+      },
+      "description": {
+       "constant_value": "EKS cluster role"
+      },
+      "force_detach_policies": {
+       "constant_value": false
+      },
+      "max_session_duration": {
+       "constant_value": 3600
+      },
+      "name": {
+       "constant_value": "prod-eu-cluster-role"
+      },
+      "name_prefix": {
+       "constant_value": ""
+      },
+      "path": {
+       "constant_value": "/"
+      },
+      "unique_id": {
+       "constant_value": "AROAPRODEUCLUSTEXXXXX"
+      },
+      "create_date": {
+       "constant_value": "2025-04-02T10:00:00Z"
+      }
+     },
+     "schema_version": 0
+    }
+   ],
+   "module_calls": {
+    "github_ci": {
+     "source": "./modules/github-ci",
+     "module": {
+      "resources": [
+       {
+        "address": "aws_iam_openid_connect_provider.github",
+        "mode": "managed",
+        "type": "aws_iam_openid_connect_provider",
+        "name": "github",
+        "provider_config_key": "aws",
+        "expressions": {
+         "url": {
+          "constant_value": "token.actions.githubusercontent.com"
+         }
+        },
+        "schema_version": 0
+       },
+       {
+        "address": "aws_iam_role.deploy",
+        "mode": "managed",
+        "type": "aws_iam_role",
+        "name": "deploy",
+        "provider_config_key": "aws",
+        "expressions": {
+         "assume_role_policy": {
+          "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\"}}}]}"
+         },
+         "description": {
+          "constant_value": "GitHub Actions deploy role for payments-* repos"
+         },
+         "force_detach_policies": {
+          "constant_value": false
+         },
+         "max_session_duration": {
+          "constant_value": 3600
+         },
+         "name": {
+          "constant_value": "gha-payments-deploy"
+         },
+         "name_prefix": {
+          "constant_value": ""
+         },
+         "path": {
+          "constant_value": "/"
+         },
+         "unique_id": {
+          "constant_value": "AROAGHAPAYMENTSDXXXXX"
+         },
+         "create_date": {
+          "constant_value": "2025-04-02T10:00:00Z"
+         }
+        },
+        "schema_version": 0
+       },
+       {
+        "address": "aws_iam_role_policy.deploy",
+        "mode": "managed",
+        "type": "aws_iam_role_policy",
+        "name": "deploy",
+        "provider_config_key": "aws",
+        "expressions": {
+         "name": {
+          "constant_value": "deploy"
+         },
+         "name_prefix": {
+          "constant_value": ""
+         },
+         "policy": {
+          "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"EcrPush\",\"Effect\":\"Allow\",\"Action\":[\"ecr:GetAuthorizationToken\"],\"Resource\":\"*\"},{\"Sid\":\"EcrRepo\",\"Effect\":\"Allow\",\"Action\":[\"ecr:BatchCheckLayerAvailability\",\"ecr:CompleteLayerUpload\",\"ecr:InitiateLayerUpload\",\"ecr:PutImage\",\"ecr:UploadLayerPart\",\"ecr:BatchGetImage\"],\"Resource\":\"arn:aws:ecr:eu-west-1:123456789012:repository/payments-*\"},{\"Sid\":\"TfState\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::example-tfstate-prod\",\"arn:aws:s3:::example-tfstate-prod/*\"]},{\"Sid\":\"TfLock\",\"Effect\":\"Allow\",\"Action\":[\"dynamodb:GetItem\",\"dynamodb:PutItem\",\"dynamodb:DeleteItem\"],\"Resource\":\"arn:aws:dynamodb:eu-west-1:123456789012:table/terraform-locks\"},{\"Sid\":\"Eks\",\"Effect\":\"Allow\",\"Action\":[\"eks:DescribeCluster\"],\"Resource\":\"arn:aws:eks:eu-west-1:123456789012:cluster/prod-eu\"},{\"Sid\":\"PassTaskRole\",\"Effect\":\"Allow\",\"Action\":\"iam:PassRole\",\"Resource\":\"arn:aws:iam::123456789012:role/payments-task\"}]}"
+         },
+         "role": {
+          "constant_value": "gha-payments-deploy"
+         }
+        },
+        "schema_version": 0
+       },
+       {
+        "address": "aws_iam_role.plan",
+        "mode": "managed",
+        "type": "aws_iam_role",
+        "name": "plan",
+        "provider_config_key": "aws",
+        "expressions": {
+         "assume_role_policy": {
+          "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\"},\"StringLike\":{\"token.actions.githubusercontent.com:sub\":\"repo:example-org/*:pull_request\"}}}]}"
+         },
+         "description": {
+          "constant_value": "Read-only terraform plan for PRs in example-org"
+         },
+         "force_detach_policies": {
+          "constant_value": false
+         },
+         "max_session_duration": {
+          "constant_value": 3600
+         },
+         "name": {
+          "constant_value": "gha-terraform-plan"
+         },
+         "name_prefix": {
+          "constant_value": ""
+         },
+         "path": {
+          "constant_value": "/"
+         }
+        },
+        "schema_version": 0
+       },
+       {
+        "address": "aws_iam_role_policy_attachment.plan_readonly",
+        "mode": "managed",
+        "type": "aws_iam_role_policy_attachment",
+        "name": "plan_readonly",
+        "provider_config_key": "aws",
+        "expressions": {
+         "policy_arn": {
+          "constant_value": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+         },
+         "role": {
+          "constant_value": "gha-terraform-plan"
+         }
+        },
+        "schema_version": 0
+       },
+       {
+        "address": "aws_iam_role.release",
+        "mode": "managed",
+        "type": "aws_iam_role",
+        "name": "release",
+        "provider_config_key": "aws",
+        "expressions": {
+         "assume_role_policy": {
+          "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\",\"token.actions.githubusercontent.com:sub\":\"repo:example-org/infra:environment:production\"}}}]}"
+         },
+         "description": {
+          "constant_value": "Production apply from example-org/infra (environment protection rules)"
+         },
+         "force_detach_policies": {
+          "constant_value": false
+         },
+         "max_session_duration": {
+          "constant_value": 3600
+         },
+         "name": {
+          "constant_value": "gha-infra-release"
+         },
+         "name_prefix": {
+          "constant_value": ""
+         },
+         "path": {
+          "constant_value": "/"
+         },
+         "unique_id": {
+          "constant_value": "AROAGHAINFRARELEXXXXX"
+         },
+         "create_date": {
+          "constant_value": "2025-04-02T10:00:00Z"
+         }
+        },
+        "schema_version": 0
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "relevant_attributes": [
+  {
+   "resource": "module.github_ci.aws_iam_role.deploy",
+   "attribute": [
+    "arn"
+   ]
+  },
+  {
+   "resource": "module.github_ci.aws_iam_role.plan",
+   "attribute": [
+    "arn"
+   ]
+  },
+  {
+   "resource": "module.github_ci.aws_iam_role.release",
+   "attribute": [
+    "arn"
+   ]
+  },
+  {
+   "resource": "aws_iam_role.eks_cluster",
+   "attribute": [
+    "arn"
+   ]
+  }
+ ],
+ "timestamp": "2026-12-05T09:41:17Z",
+ "applyable": true,
+ "complete": true,
+ "errored": false
+}

@@ -1,0 +1,75 @@
+# Held-out set 2 (blind)
+
+This is a second blind test set. It checks whether tool improvements carry over to new cases, or only fit the first
+held-out set (`../heldout`). It has 18 variants in 9 scenarios. They were written:
+
+- without reading any tool source code, rules, tests, `docs/` or the first set's fixtures;
+- using only `../scenarios/SCHEMA.md`, one example scenario (for format), the project READMEs (for category names) and
+  `../heldout/README.md` (to avoid reusing its incidents);
+- without ever running the tools on these cases.
+
+Every case is based on a public postmortem, issue, forum thread or AWS document. None reuses an incident from held-out set 1.
+
+The layout follows [`../scenarios/SCHEMA.md`](../scenarios/SCHEMA.md). To check the format (with the catalog linter, which is not one of the tools under test):
+
+```bash
+cargo run -q -p chaosctl -- validate --catalog heldout-2 --strict   # 9 scenarios, 18 variants, 0 errors, 0 warnings
+```
+
+The fixtures are generated deterministically by the scripts in [`_tools/`](_tools), which use only the standard library:
+`python3 heldout-2/_tools/gen_all.py`. The scripts contain the ground truth, so **do not show them to a tool, or to an
+agent that is improving a tool**.
+
+## Extra fields
+
+| Where | Field | Meaning |
+|---|---|---|
+| `scenario.yaml` | `source:` / `fidelity:` | Per variant: a list of `{url, note}` entries, plus how faithful the case is (`faithful to the documented cause`, `inspired by`, `composite`). |
+| `expected.json` | `category_not_in_tool_vocabulary: true` | No category in the target tool's documented list honestly fits, so the slug is descriptive. A good answer says "undetermined" or names the right mechanism. It must not force a near-miss label. |
+| `expected.json` | `nearest_tool_category` / `nearest_tool_rule` | The closest documented label, for reference only. It is **not** the right answer. |
+| `expected.json` | `expected_mechanism` | Used when an in-vocabulary category fits but is broad (for example `insufficient-node-resources`). Names the specific mechanism a good answer should identify. |
+| `expected.json` | `logpipe`, `cloudsweep` | Tool-specific checks. **This set defines their shape itself** (the main catalog's shape was not consulted): culprit template substring and minimum byte share for logpipe; top usage type, delta and `must_not_attribute` for cloudsweep. |
+
+## Cases
+
+| # | Category / scenario | Variant | Tool | Source (fidelity) | Difficulty | What makes it tricky |
+|---|---|---|---|---|---|---|
+| 1 | kubernetes / heldout2-oomkilled | jvm-heap-sized-to-limit | kdoctor, sre-agent | [Adevinta JVM on k8s](https://varoa.net/jvm/kubernetes/memory/docker/oomkiller/2019/05/29/k8s-and-java.html), [Proofpoint direct memory](https://www.proofpoint.com/us/blog/engineering-insights/direct-memory-and-container-oomkilled-errors) (inspired) | medium-hard | In the vocabulary (`memory-limit-too-low`), but the limit did not change: only `JAVA_TOOL_OPTIONS` did. Heap used stays under Xmx. Kills happen only at weekday peaks. The daily traffic peak (same as the week before), a ConfigMap edit and consumer rebalances are bait. |
+| 2 | kubernetes / heldout2-oomkilled | memory-backed-emptydir-fill | kdoctor, sre-agent | [k8s ephemeral storage](https://kubernetes.io/docs/concepts/storage/ephemeral-storage), [RH bz 1422049](https://bugzilla.redhat.com/show_bug.cgi?id=1422049), [Adevinta tmpfs](https://varoa.net/jvm/kubernetes/memory/docker/oomkiller/2019/05/29/k8s-and-java.html) (composite) | hard | Not in the vocabulary. It looks like a leak, but RSS is flat; only `container_memory_cache` grows. Memory survives restarts, so restarts get faster until the pod crash-loops. An ImageMagick policy edit after the first kill, and a pillow upgrade, are bait. |
+| 3 | kubernetes / heldout2-pods-pending | anti-affinity-selector-too-broad | kdoctor, sre-agent | [k8s inter-pod anti-affinity](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#inter-pod-affinity-and-anti-affinity) (inspired, documented behaviour) | hard | Not in the vocabulary. There is free capacity. The culprit is a *different* Deployment installed the day before, which shares a `part-of` label. The FailedScheduling message also lists untolerated taints and selector mismatches, which are normal here. A NodeNotReady blip is bait. |
+| 4 | kubernetes / heldout2-pods-pending | karpenter-nodepool-limit | kdoctor, sre-agent | [Karpenter NodePools](https://karpenter.sh/docs/concepts/nodepools/) (faithful to the documented behaviour) | medium | In the vocabulary (`insufficient-node-resources`), and `expected_mechanism` asks for the NodePool limit. An ICE (InsufficientInstanceCapacity) error and a spot interruption earlier the same day are bait, and so is the KEDA scale-out that triggered it. |
+| 5 | kubernetes / heldout2-rollout-blocked | admission-webhook-unreachable | kdoctor, sre-agent | [Kyverno troubleshooting](https://release-1-9-0.kyverno.io/docs/troubleshooting/), [Jetstack webhook outage](https://blog.jetstack.io/blog/gke-webhook-outage), [EKS SG reqs](https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html) (composite) | hard | Not in the vocabulary. The Kyverno pods are Running and Ready. The cause is a node security group in `aws.json`/CloudTrail that blocks control-plane traffic to 9443, combined with Karpenter drift moving the pods. A Kyverno policy switched to Enforce 30 minutes earlier is strong bait. |
+| 6 | kubernetes / heldout2-rollout-blocked | readonly-rootfs-injected | kdoctor, sre-agent | [k8s forum nginx RO fs](https://discuss.kubernetes.io/t/why-i-am-getting-read-only-file-system-error-from-nginx-in-my-container/5782), [Thorsten Hans](https://thorsten-hans.com/read-only-filesystems-in-docker-and-kubernetes/) (composite) | medium-hard | Not in the vocabulary (closest is `application-crash`). The Deployment and ReplicaSet templates have no securityContext. It is injected at admission, and only the pod spec and a Kyverno annotation show it. An image bump and a ConfigMap change in the same sync are bait. |
+| 7 | kubernetes / heldout2-image-pull-failing | pull-secret-in-other-namespace | kdoctor, sre-agent | [k8s private registry](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/), [k8s forum](https://discuss.kubernetes.io/t/reference-single-imagepullsecrets-secret-from-multiple-namespaces/17115) (faithful to the documented cause) | easy-medium | In the vocabulary (`registry-auth-failure`). The containerd error says "repository does not exist", which points toward image-not-found. A robot-token rotation last week is bait, and so is the old namespace where the same pull works. |
+| 8 | kubernetes / heldout2-image-pull-failing | ecr-kms-grant-revoked | kdoctor, sre-agent | [ECR encryption at rest](https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html) (faithful to the documented cause) | hard | Not in the vocabulary (closest is `registry-auth-failure`). The 403 comes from the S3 layer bucket, not from registry auth. A `PutKeyPolicy` on the same key the day before is bait, and the real cause is a `RevokeGrant` at 02:00 by a hygiene Lambda. Only CMK repositories fail, and only on new nodes. |
+| 9 | kubernetes / heldout2-external-traffic-failing | nlb-healthcheck-nodeport-blocked | kdoctor, sre-agent | [NLB health checks (fail open)](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-health-checks.html), [AWS KC](https://repost.aws/knowledge-center/eks-troubleshoot-unhealthy-targets-nlb), [DevOps Hof](https://www.devops-hof.de/kubernetes-load-balancer-konfiguration-beware-when-draining-nodes/) (composite) | hard | Not in the vocabulary. Endpoints are fine and some traffic still works: the NLB fails open, and about 1/3 of connections succeed. Six unhealthy targets is normal with `externalTrafficPolicy: Local`. An envoy rollout, a cordoned node and an upstream 503 are bait. |
+| 10 | kubernetes / heldout2-external-traffic-failing | cert-renewal-dns01-denied | kdoctor, sre-agent | [cert-manager Route53](https://cert-manager.io/docs/configuration/acme/dns01/route53/), [LE community backoff](https://community.letsencrypt.org/t/cert-manager-issuance-backoff/217672) (composite) | medium-hard | Not in the kdoctor vocabulary. The sre-agent catalog's `expired-tls-certificate` is the near miss. The cause is 37 days before the outage, in an IAM `PutRolePolicy`. An ingress-nginx upgrade the evening before is bait, and so is an HTTP-01 certificate that renewed fine. |
+| 11 | observability / heldout2-log-volume-spike | collector-self-ingestion-loop | logpipe | [RH LOG-1774](https://issues.redhat.com/browse/LOG-1774), [fluent-bit tail](https://docs.fluentbit.io/manual/pipeline/inputs/tail) (inspired) | hard | Not in the logpipe vocabulary (closest is `retry-storm`, because the lines say "retry in N seconds"). Few events but large bytes: each line nests the previous one. A real but small retry burst and DEBUG lines are bait. |
+| 12 | observability / heldout2-log-volume-spike | library-warning-per-request | logpipe | [urllib3 TLS warnings](https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings), [Splunk community](https://community.splunk.com/t5/All-Apps-and-Add-ons/InsecureRequestWarning-in-splunkd-log/m-p/389803) (inspired) | medium | Not in the vocabulary. The culprit is **warning** level, so "keep warn+" policies cannot reduce it. Earlier CERTIFICATE_VERIFY_FAILED stack traces are bait that points to `stacktrace-per-request`. |
+| 13 | cost / heldout2-bill-increase | public-ipv4-in-use | cloudsweep, sre-agent | [AWS public IPv4 charge](https://aws.amazon.com/blogs/aws/new-aws-public-ipv4-address-charge-public-ip-insights/), [AWS networking blog](https://aws.amazon.com/blogs/networking-and-content-delivery/identify-and-optimize-public-ipv4-address-usage-on-aws/) (composite) | medium | Not in the vocabulary. The `unassociated-elastic-ip` detector will honestly fire on an old idle EIP ($3.60), but that EIP is not the delta. NAT bytes go *down*. The trigger is a subnet tag. |
+| 14 | cost / heldout2-bill-increase | cloudwatch-metric-cardinality | cloudsweep, sre-agent | [re:Post CW costs](https://www.repost.aws/articles/ARhKFRkmjIQLCerC6ECaGoKg/find-and-reduce-unexpected-amazon-cloudwatch-costs-from-api-requests-and-custom-metrics), [AWS mt blog](https://aws.amazon.com/blogs/mt/analyzing-your-custom-metrics-spend-contributors-in-amazon-cloudwatch) (inspired) | medium-hard | Not in the vocabulary. `log-ingestion-spike` will fire on the same service's log group (the EMF payload), which is a real but much smaller delta. A new RDS instance (+$612, approved) is bait. |
+| 15 | security / heldout2-iac-review | cross-account-trust-without-external-id | guardrail, sre-agent | [IAM confused deputy](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html), [third-party access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html) (faithful to the documented misconfiguration) | medium | Not in the guardrail vocabulary. The role sits in a child module. Bait in the same plan: a correct vendor role with an ExternalId, a same-account break-glass root trust with MFA, a GitHub OIDC role, and read-only `Resource "*"` statements. |
+| 16 | security / heldout2-iac-review | s3-policy-forallvalues-orgid | guardrail, sre-agent | [IAM single vs multivalued keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html), [Tenable re:Inforce IAM433](https://www.tenable.com/blog/diving-deeply-into-iam-policy-evaluation-highlights-from-aws-reinforce-iam433) (faithful to the documented evaluation) | hard | In the vocabulary (`s3-public-bucket-policy`). The README says `aws:PrincipalOrgID` scoping is not public, but `ForAllValues:` on a missing key evaluates to true. It is an *update*, and BPA is relaxed in the same plan. A correct org-scoped bucket, Deny statements and a CloudFront OAC policy are bait. |
+| 17 | aws / heldout2-api-errors | secrets-rotation-stale-credentials | sre-agent | [AWS PG rotate without restart](https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/rotate-database-credentials-without-restarting-containers.html), [rotation troubleshooting](https://docs.aws.amazon.com/secretsmanager/latest/userguide/troubleshoot_rotation.html) (composite) | medium-hard | Not in the vocabulary. A deploy 20 minutes before onset is bait. The errors ramp over 30 minutes (Hikari maxLifetime) instead of stepping. The on-call restart made it worse. ALB targets stay healthy. |
+| 18 | aws / heldout2-api-errors | rds-gp2-burst-depleted | sre-agent | [AWS KC IOPS bottleneck](https://repost.aws/knowledge-center/rds-latency-ebs-iops-bottleneck), [AWS KC low burst balance](https://aws.amazon.com/premiumsupport/knowledge-center/rds-low-burst-balance/) (faithful to the documented cause) | medium-hard | In the sre-agent catalog vocabulary (`dependency-throttling`). The trigger ran 7 hours earlier, and the credits only partly refilled. A deploy at 08:12, slow-query logs and a backup window are bait. CPU stays low. |
+
+Totals: 18 variants. Five use a category that is in the target tool's documented vocabulary (1, 4, 7, 16, 18). The other 13 deliberately probe coverage gaps.
+
+## What is not grounded in a single real incident
+
+- **Case 3** (anti-affinity). It is based on documented scheduler behaviour, and I found no specific public postmortem for it.
+- **Cases 6, 13, 17 and 2.** The mechanism and error text are real, but the storyline is invented: a policy rollout wave, a subnet tag added by a VPC refactor, a 24h ExternalSecret refresh, and an ImageMagick timeout.
+- **Case 8.** The registry-side behaviour after a grant is revoked is unverified. The ECR docs only say pulls fail. The fixture invents the specific failure: the 403 from the S3 layer bucket, and the shape of the KMS `Decrypt` AccessDenied CloudTrail record (its userIdentity and `invokedBy ecr.amazonaws.com`). The ECR grantee principal name is also a guess.
+- **Best-effort formats**, not checked against a live system:
+  - Karpenter event and log wording;
+  - the cert-manager `Expired` condition reason;
+  - EKS control-plane log lines for webhook failures;
+  - `ec2:GetIpamDiscoveredPublicAddresses` field names;
+  - the Prometheus metric names for Kyverno and API-server webhooks (written as recording rules).
+- **Accounts.** All account ids are documentation placeholders (`123456789012`, `111122223333`, `444455556666`). The access key id is AWS's documented example.
+
+## Known limitations
+
+- The fixtures are synthetic, generated from small simulations, not captured from real systems.
+- Metrics are pre-aggregated series, some named like recording rules (`...:rate1m`, `...:p99`). CloudWatch series use `"<Namespace> <MetricName>"` as the name.
+- Some cases deliberately give incomplete data. Examples: ListMetrics and IPAM pages that are truncated with a `NextToken`, and Secrets that are redacted to metadata only.

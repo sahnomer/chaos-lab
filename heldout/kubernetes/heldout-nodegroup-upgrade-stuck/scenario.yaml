@@ -1,0 +1,39 @@
+id: heldout-nodegroup-upgrade-stuck
+title: "Held-out: EKS managed node group upgrade fails with PodEvictionFailure"
+category: kubernetes
+severity: medium
+symptoms:
+  - eks update-nodegroup-version ends in Failed with PodEvictionFailure
+  - Old (1.32) nodes stay cordoned next to the new (1.33) ones; the upgrade cannot finish
+tags: [eks, managed-node-group, upgrade, drain, pdb, tolerations, heldout]
+consumers: [kdoctor, sre-agent]
+# Held-out (blind) case. Fixtures: heldout/_tools/gen_k8s_nodegroup.py
+source:
+  - variant: pdb-blocks-eviction
+    fidelity: "faithful to the AWS-documented cause (aggressive PodDisruptionBudget); scenario details invented"
+    urls:
+      - https://repost.aws/knowledge-center/eks-managed-node-group-update
+      - https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html
+      - https://www.repost.aws/questions/QUt0vmXoiuQKWjSVhRbcndWQ/eks-managed-node-groups-podevicitionfailure
+  - variant: toleration-reschedules-pod
+    fidelity: "faithful to the AWS-documented cause (a Deployment tolerating all taints keeps landing on the draining node); details invented"
+    urls:
+      - https://repost.aws/knowledge-center/eks-managed-node-group-update
+      - https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html
+variants:
+  - id: pdb-blocks-eviction
+    summary: ledger-pdb has minAvailable 3 and ledger was scaled from 5 to 3 replicas a month earlier; disruptionsAllowed is 0, so every eviction of the ledger pod returns 429
+    root_cause: PodDisruptionBudget that allows zero disruptions blocks the drain
+    distinguishing_evidence:
+      - PDB status disruptionsAllowed 0 (currentHealthy 3 = desiredHealthy 3)
+      - Audit log eviction 429 "The disruption budget ledger-pdb needs 3 healthy pods and has 3 currently"
+    remediation:
+      - Use maxUnavailable 1 (or minAvailable below replicas); scale up first; delete the PDB temporarily or --force as last resort
+  - id: toleration-reschedules-pod
+    summary: 'net-probe copied `tolerations: [{operator: Exists}]` from a DaemonSet chart and prefers m6i.2xlarge (the old type); each evicted pod is recreated and scheduled back onto the cordoned node'
+    root_cause: Blanket toleration (including node.kubernetes.io/unschedulable) plus old-instance-type affinity makes the drain loop forever
+    distinguishing_evidence:
+      - Evictions of net-probe succeed (201) every ~40 s, yet a fresh net-probe pod is always on ip-10-0-12-34
+      - The PDB for ledger allows disruptions; ledger already moved
+    remediation:
+      - Tolerate only specific taints (or run it as a DaemonSet); drop the instance-type affinity

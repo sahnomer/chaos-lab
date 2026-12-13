@@ -1,0 +1,125 @@
+{"ts":"2026-12-10T11:30:00Z","source":"ops/patching","level":"info","message":"cordoned ip-10-90-64-17.us-west-2.compute.internal for kernel patch (AWS-RunPatchBaseline)"}
+{"ts":"2026-12-10T12:00:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 85ms"}
+{"ts":"2026-12-10T12:01:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 82ms"}
+{"ts":"2026-12-10T12:02:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 85ms"}
+{"ts":"2026-12-10T12:03:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 71ms"}
+{"ts":"2026-12-10T12:04:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 67ms"}
+{"ts":"2026-12-10T12:05:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 53ms"}
+{"ts":"2026-12-10T12:06:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 95ms"}
+{"ts":"2026-12-10T12:07:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 61ms"}
+{"ts":"2026-12-10T12:08:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 53ms"}
+{"ts":"2026-12-10T12:09:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 44ms"}
+{"ts":"2026-12-10T12:10:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 38ms"}
+{"ts":"2026-12-10T12:10:31Z","source":"edge/gateway-6c8b9d7f4-cfllb/envoy","level":"warning","message":"[2026-12-10T12:10:31.004Z] \"GET /api/catalog/items HTTP/2\" 503 UF 0 91 2003 - \"203.0.113.77\" \"Mozilla/5.0\" upstream_reset_before_response_started{connection_failure}"}
+{"ts":"2026-12-10T12:11:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 64ms"}
+{"ts":"2026-12-10T12:12:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 93ms"}
+{"ts":"2026-12-10T12:13:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 48ms"}
+{"ts":"2026-12-10T12:14:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 42ms"}
+{"ts":"2026-12-10T12:15:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 77ms"}
+{"ts":"2026-12-10T12:16:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 46ms"}
+{"ts":"2026-12-10T12:17:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 93ms"}
+{"ts":"2026-12-10T12:18:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 87ms"}
+{"ts":"2026-12-10T12:19:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 48ms"}
+{"ts":"2026-12-10T12:20:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 56ms"}
+{"ts":"2026-12-10T12:21:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 50ms"}
+{"ts":"2026-12-10T12:22:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 81ms"}
+{"ts":"2026-12-10T12:23:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 49ms"}
+{"ts":"2026-12-10T12:24:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 82ms"}
+{"ts":"2026-12-10T12:25:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 95ms"}
+{"ts":"2026-12-10T12:26:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 39ms"}
+{"ts":"2026-12-10T12:27:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 48ms"}
+{"ts":"2026-12-10T12:28:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 54ms"}
+{"ts":"2026-12-10T12:29:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 57ms"}
+{"ts":"2026-12-10T12:30:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 75ms"}
+{"ts":"2026-12-10T12:31:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 81ms"}
+{"ts":"2026-12-10T12:32:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 42ms"}
+{"ts":"2026-12-10T12:33:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 90ms"}
+{"ts":"2026-12-10T12:34:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 82ms"}
+{"ts":"2026-12-10T12:35:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 68ms"}
+{"ts":"2026-12-10T12:36:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 49ms"}
+{"ts":"2026-12-10T12:37:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 39ms"}
+{"ts":"2026-12-10T12:38:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 60ms"}
+{"ts":"2026-12-10T12:39:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 39ms"}
+{"ts":"2026-12-10T12:40:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 64ms"}
+{"ts":"2026-12-10T12:40:10Z","source":"argocd/application-controller","level":"info","message":"app=edge-gateway sync: envoy v1.32.1 -> v1.32.2"}
+{"ts":"2026-12-10T12:41:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 75ms"}
+{"ts":"2026-12-10T12:42:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 66ms"}
+{"ts":"2026-12-10T12:43:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 49ms"}
+{"ts":"2026-12-10T12:44:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 50ms"}
+{"ts":"2026-12-10T12:45:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 53ms"}
+{"ts":"2026-12-10T12:46:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 67ms"}
+{"ts":"2026-12-10T12:47:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 60ms"}
+{"ts":"2026-12-10T12:48:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 54ms"}
+{"ts":"2026-12-10T12:49:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 44ms"}
+{"ts":"2026-12-10T12:50:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 87ms"}
+{"ts":"2026-12-10T12:51:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 93ms"}
+{"ts":"2026-12-10T12:52:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 65ms"}
+{"ts":"2026-12-10T12:53:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 43ms"}
+{"ts":"2026-12-10T12:54:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 70ms"}
+{"ts":"2026-12-10T12:55:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 47ms"}
+{"ts":"2026-12-10T12:55:40Z","source":"ci/atlantis/network","level":"info","message":"atlantis apply -p edge-usw2 (SEC-2210 restrict world-open NodePort range to the published gateway port): ~ aws_security_group.edge_node: - ingress tcp 30000-32767 0.0.0.0/0, + ingress tcp 31443 0.0.0.0/0"}
+{"ts":"2026-12-10T12:56:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 82ms"}
+{"ts":"2026-12-10T12:57:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 57ms"}
+{"ts":"2026-12-10T12:58:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 57ms"}
+{"ts":"2026-12-10T12:59:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 43ms"}
+{"ts":"2026-12-10T13:00:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 84ms"}
+{"ts":"2026-12-10T13:01:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 68ms"}
+{"ts":"2026-12-10T13:02:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 41ms"}
+{"ts":"2026-12-10T13:03:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.137.237:443 after 10000ms"}
+{"ts":"2026-12-10T13:04:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.210.190.153:443 after 10000ms"}
+{"ts":"2026-12-10T13:05:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.117.167:443 after 10000ms"}
+{"ts":"2026-12-10T13:06:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.210.235.164:443 after 10000ms"}
+{"ts":"2026-12-10T13:07:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.86.215:443 after 10000ms"}
+{"ts":"2026-12-10T13:08:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.145.244:443 after 10000ms"}
+{"ts":"2026-12-10T13:09:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.28.44:443 after 10000ms"}
+{"ts":"2026-12-10T13:10:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.210.16.217:443 after 10000ms"}
+{"ts":"2026-12-10T13:11:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.210.117.237:443 after 10000ms"}
+{"ts":"2026-12-10T13:12:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 92ms"}
+{"ts":"2026-12-10T13:13:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.117.246:443 after 10000ms"}
+{"ts":"2026-12-10T13:14:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.82.123:443 after 10000ms"}
+{"ts":"2026-12-10T13:15:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.104.231:443 after 10000ms"}
+{"ts":"2026-12-10T13:16:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.211.137:443 after 10000ms"}
+{"ts":"2026-12-10T13:17:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 78ms"}
+{"ts":"2026-12-10T13:18:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 93ms"}
+{"ts":"2026-12-10T13:19:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.210.126.70:443 after 10000ms"}
+{"ts":"2026-12-10T13:20:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.223.129:443 after 10000ms"}
+{"ts":"2026-12-10T13:21:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.178.151:443 after 10000ms"}
+{"ts":"2026-12-10T13:22:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 86ms"}
+{"ts":"2026-12-10T13:23:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.181.172:443 after 10000ms"}
+{"ts":"2026-12-10T13:24:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.68.198:443 after 10000ms"}
+{"ts":"2026-12-10T13:25:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 83ms"}
+{"ts":"2026-12-10T13:26:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.167.46:443 after 10000ms"}
+{"ts":"2026-12-10T13:27:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.210.122.141:443 after 10000ms"}
+{"ts":"2026-12-10T13:28:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 58ms"}
+{"ts":"2026-12-10T13:29:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 67ms"}
+{"ts":"2026-12-10T13:30:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.166.173:443 after 10000ms"}
+{"ts":"2026-12-10T13:31:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 60ms"}
+{"ts":"2026-12-10T13:32:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.189.241:443 after 10000ms"}
+{"ts":"2026-12-10T13:33:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 60ms"}
+{"ts":"2026-12-10T13:34:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 49ms"}
+{"ts":"2026-12-10T13:35:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 82ms"}
+{"ts":"2026-12-10T13:36:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.245.86:443 after 10000ms"}
+{"ts":"2026-12-10T13:37:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.43.51:443 after 10000ms"}
+{"ts":"2026-12-10T13:38:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 92ms"}
+{"ts":"2026-12-10T13:39:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.21.185:443 after 10000ms"}
+{"ts":"2026-12-10T13:40:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 64ms"}
+{"ts":"2026-12-10T13:41:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.133.171:443 after 10000ms"}
+{"ts":"2026-12-10T13:42:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 57ms"}
+{"ts":"2026-12-10T13:43:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.70.185:443 after 10000ms"}
+{"ts":"2026-12-10T13:44:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 50ms"}
+{"ts":"2026-12-10T13:45:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.160.167:443 after 10000ms"}
+{"ts":"2026-12-10T13:46:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.47.162:443 after 10000ms"}
+{"ts":"2026-12-10T13:47:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 68ms"}
+{"ts":"2026-12-10T13:48:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 48ms"}
+{"ts":"2026-12-10T13:49:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.210.29.82:443 after 10000ms"}
+{"ts":"2026-12-10T13:50:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 68ms"}
+{"ts":"2026-12-10T13:51:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.210.107.120:443 after 10000ms"}
+{"ts":"2026-12-10T13:52:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.157.19:443 after 10000ms"}
+{"ts":"2026-12-10T13:53:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.210.184.232:443 after 10000ms"}
+{"ts":"2026-12-10T13:54:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.104.244:443 after 10000ms"}
+{"ts":"2026-12-10T13:55:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.222.30:443 after 10000ms"}
+{"ts":"2026-12-10T13:56:00Z","source":"synthetics/canary/edge-gateway-https","level":"info","message":"GET https://api.example.com/healthz 200 in 73ms"}
+{"ts":"2026-12-10T13:57:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.210.141.158:443 after 10000ms"}
+{"ts":"2026-12-10T13:58:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.211.140.132:443 after 10000ms"}
+{"ts":"2026-12-10T13:59:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.212.76.246:443 after 10000ms"}
+{"ts":"2026-12-10T14:00:00Z","source":"synthetics/canary/edge-gateway-https","level":"error","message":"GET https://api.example.com/healthz failed: connect ETIMEDOUT 34.210.108.105:443 after 10000ms"}

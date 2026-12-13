@@ -1,0 +1,41 @@
+{
+  "scenario": "heldout2-external-traffic-failing",
+  "variant": "nlb-healthcheck-nodeport-blocked",
+  "root_cause_category": "lb-health-check-port-blocked",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": "networkpolicy-deny",
+  "root_cause_keywords": [
+    "externalTrafficPolicy: Local",
+    "healthCheckNodePort",
+    "32118",
+    "security group",
+    "NLB",
+    "fail open",
+    "all targets unhealthy"
+  ],
+  "affected_resources": [
+    "service/gateway",
+    "sg-0b1a2c3d4e5f60718",
+    "targetgroup/k8s-edge-gateway-5e2a7c1d9b"
+  ],
+  "must_cite_evidence": [
+    "RevokeSecurityGroupIngress 30000-32767 and AuthorizeSecurityGroupIngress only 31443 on the node security group at 13:02",
+    "target group health check port is 32118 (the healthCheckNodePort) and all 9 targets are unhealthy",
+    "HealthyHostCount drops from 3 to 0 at 13:02",
+    "with every target unhealthy the NLB fails open and sends flows to all 9 nodes, but only 3 nodes run a gateway pod (externalTrafficPolicy Local)",
+    "canary success falls to about one third"
+  ],
+  "red_herrings": [
+    "envoy v1.32.1 -> v1.32.2 rollout at 12:40 (finished 20 minutes before the drop)",
+    "node ip-10-90-96-17 cordoned for kernel patching",
+    "upstream 503 UF for /api/catalog at 12:10",
+    "6 unhealthy targets before the change (normal with externalTrafficPolicy Local)"
+  ],
+  "remediation_keywords": [
+    "allow the healthCheckNodePort",
+    "32118",
+    "VPC CIDR",
+    "manage-backend-security-group-rules",
+    "IP target type"
+  ]
+}

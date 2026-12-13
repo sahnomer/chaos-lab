@@ -1,0 +1,119 @@
+{
+ "_meta": {
+  "account_id": "123456789012",
+  "region": "eu-west-1",
+  "captured_at": "2026-12-03T10:05:00.000Z"
+ },
+ "eks:DescribeCluster": {
+  "cluster": {
+   "name": "prod-eu",
+   "arn": "arn:aws:eks:eu-west-1:123456789012:cluster/prod-eu",
+   "createdAt": "2025-03-02T09:40:00.000Z",
+   "version": "1.33",
+   "endpoint": "https://8A1B2C3D4E5F60718293A4B5C6D7E8F9.gr7.eu-west-1.eks.amazonaws.com",
+   "roleArn": "arn:aws:iam::123456789012:role/prod-eu-cluster-role",
+   "status": "ACTIVE",
+   "platformVersion": "eks.9",
+   "upgradePolicy": {
+    "supportType": "STANDARD"
+   },
+   "kubernetesNetworkConfig": {
+    "serviceIpv4Cidr": "172.20.0.0/16",
+    "ipFamily": "ipv4"
+   }
+  }
+ },
+ "eks:DescribeNodegroup": {
+  "nodegroup": {
+   "nodegroupName": "ng-general",
+   "nodegroupArn": "arn:aws:eks:eu-west-1:123456789012:nodegroup/prod-eu/ng-general/9ec8a1f2-1111-2222-3333-444455556666",
+   "clusterName": "prod-eu",
+   "version": "1.32",
+   "releaseVersion": "1.32.9-20251016",
+   "createdAt": "2025-03-02T10:10:00.000Z",
+   "modifiedAt": "2026-12-03T09:52:40.000Z",
+   "status": "ACTIVE",
+   "capacityType": "ON_DEMAND",
+   "scalingConfig": {
+    "minSize": 3,
+    "maxSize": 9,
+    "desiredSize": 3
+   },
+   "instanceTypes": [
+    "m6i.2xlarge",
+    "m7i.2xlarge"
+   ],
+   "subnets": [
+    "subnet-0a1f2e3d4c5b6a701",
+    "subnet-0b2e3d4c5b6a7f802",
+    "subnet-0c3d4c5b6a7f8e903"
+   ],
+   "amiType": "AL2023_x86_64_STANDARD",
+   "nodeRole": "arn:aws:iam::123456789012:role/prod-eu-node-role",
+   "labels": {},
+   "taints": [],
+   "resources": {
+    "autoScalingGroups": [
+     {
+      "name": "eks-ng-general-9ec8a1f2-1111-2222-3333-444455556666"
+     }
+    ]
+   },
+   "health": {
+    "issues": []
+   },
+   "updateConfig": {
+    "maxUnavailable": 1
+   },
+   "tags": {
+    "team": "platform"
+   }
+  }
+ },
+ "eks:ListUpdates": {
+  "updateIds": [
+   "4c1f9a2e-7b3d-4e8a-9f61-2d5c0b8e7a13",
+   "0b7d2c4e-1a3f-4b5c-8d9e-6f7a8b9c0d1e"
+  ]
+ },
+ "eks:DescribeUpdate": {
+  "update": {
+   "id": "4c1f9a2e-7b3d-4e8a-9f61-2d5c0b8e7a13",
+   "status": "Failed",
+   "type": "VersionUpdate",
+   "params": [
+    {
+     "type": "Version",
+     "value": "1.33"
+    },
+    {
+     "type": "ReleaseVersion",
+     "value": "1.33.5-20251120"
+    }
+   ],
+   "createdAt": "2026-12-03T09:00:12.000Z",
+   "errors": [
+    {
+     "errorCode": "PodEvictionFailure",
+     "errorMessage": "Reached max retries while trying to evict pods from nodes in node group ng-general",
+     "resourceIds": [
+      "ip-10-0-12-34.eu-west-1.compute.internal"
+     ]
+    }
+   ]
+  }
+ },
+ "eks:DescribeAddon": {
+  "addon": {
+   "addonName": "kube-proxy",
+   "clusterName": "prod-eu",
+   "status": "ACTIVE",
+   "addonVersion": "v1.32.6-eksbuild.2",
+   "health": {
+    "issues": []
+   },
+   "createdAt": "2025-03-02T10:05:00.000Z",
+   "modifiedAt": "2026-07-01T08:00:00.000Z"
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+  "scenario": "heldout2-pods-pending",
+  "variant": "anti-affinity-selector-too-broad",
+  "root_cause_category": "pod-anti-affinity-unsatisfiable",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": "insufficient-node-resources",
+  "root_cause_keywords": [
+    "podAntiAffinity",
+    "requiredDuringScheduling",
+    "app.kubernetes.io/part-of",
+    "search-ingest",
+    "labelSelector too broad",
+    "kubernetes.io/hostname"
+  ],
+  "affected_resources": [
+    "deployment/search-api",
+    "deployment/search-ingest"
+  ],
+  "must_cite_evidence": [
+    "6 node(s) didn't match pod anti-affinity rules",
+    "search-api anti-affinity selects app.kubernetes.io/part-of=search, not app.kubernetes.io/name=search-api",
+    "search-ingest pods (part-of=search) landed on the two free search nodes yesterday",
+    "the search node group is fixed at 6 nodes and Karpenter cannot provision for pool=search",
+    "maxSurge 1 / maxUnavailable 0 so the rollout needs a seventh free node"
+  ],
+  "red_herrings": [
+    "2 node(s) had untolerated taint {CriticalAddonsOnly: true} (system nodes, expected)",
+    "NodeNotReady blip on a search node at 03:12 (PLEG, recovered in 41s)",
+    "search-api 3.12.0 image (the rollout is the trigger, not the cause)",
+    "slow query warnings"
+  ],
+  "remediation_keywords": [
+    "narrow the anti-affinity selector",
+    "app.kubernetes.io/name",
+    "preferredDuringScheduling",
+    "topologySpreadConstraints",
+    "move search-ingest",
+    "add nodes to the search pool"
+  ]
+}

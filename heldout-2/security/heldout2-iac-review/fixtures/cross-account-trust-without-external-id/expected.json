@@ -1,0 +1,35 @@
+{
+  "scenario": "heldout2-iac-review",
+  "variant": "cross-account-trust-without-external-id",
+  "root_cause_category": "cross-account-trust-without-external-id",
+  "category_not_in_tool_vocabulary": true,
+  "nearest_tool_category": null,
+  "root_cause_keywords": [
+    "confused deputy",
+    "sts:ExternalId",
+    "third-party",
+    "444455556666:root",
+    "trust policy",
+    "cross-account"
+  ],
+  "affected_resources": [
+    "module.cost_vendor.aws_iam_role.this"
+  ],
+  "must_cite_evidence": [
+    "trust policy allows arn:aws:iam::444455556666:root to sts:AssumeRole with no Condition",
+    "444455556666 is a third-party (vendor) account, not part of this organization",
+    "the role can read the CUR bucket and Cost Explorer data plus ViewOnlyAccess"
+  ],
+  "red_herrings": [
+    "posture-scanner-vendor trusts 111122223333:root but requires sts:ExternalId (correct pattern)",
+    "break-glass-readonly trusts the same account root with MFA (normal)",
+    "finops-dashboards-ci GitHub OIDC trust with exact aud and sub",
+    "ce:Get* / organizations:ListAccounts on Resource \"*\" (read-only, required by the vendor)"
+  ],
+  "remediation_keywords": [
+    "add sts:ExternalId condition",
+    "vendor-issued external ID",
+    "scope Principal to the vendor role ARN",
+    "aws:PrincipalArn"
+  ]
+}

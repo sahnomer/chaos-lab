@@ -1,0 +1,949 @@
+{
+  "items": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "orders-api",
+        "namespace": "orders",
+        "uid": "046f0723-e803-4870-85d2-d1b063d68bf5",
+        "generation": 78,
+        "creationTimestamp": "2024-07-08T10:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "orders-api",
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "77",
+          "kubectl.kubernetes.io/restartedAt": "2026-12-08T03:41:10Z"
+        }
+      },
+      "spec": {
+        "replicas": 4,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "orders-api"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "orders-api"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "orders-api",
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api:2.14.1",
+                "env": [
+                  {
+                    "name": "SPRING_DATASOURCE_URL",
+                    "value": "jdbc:postgresql://orders-db.c1a2b3c4d5e6.us-east-1.rds.amazonaws.com:5432/orders"
+                  },
+                  {
+                    "name": "SPRING_DATASOURCE_USERNAME",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "orders-db",
+                        "key": "username"
+                      }
+                    }
+                  },
+                  {
+                    "name": "SPRING_DATASOURCE_PASSWORD",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "orders-db",
+                        "key": "password"
+                      }
+                    }
+                  },
+                  {
+                    "name": "SPRING_DATASOURCE_HIKARI_MAX_LIFETIME",
+                    "value": "1800000"
+                  }
+                ],
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/healthz/readiness",
+                    "port": 8080
+                  }
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/healthz/liveness",
+                    "port": 8080
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 78,
+        "replicas": 4,
+        "updatedReplicas": 4,
+        "readyReplicas": 4,
+        "availableReplicas": 4,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability.",
+            "lastUpdateTime": "2026-12-08T03:42:30Z",
+            "lastTransitionTime": "2026-12-08T03:42:30Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "orders-api-7c9b8d6f5",
+        "namespace": "orders",
+        "uid": "38bc3355-9bf7-40c1-a820-9adda3f5e15a",
+        "creationTimestamp": "2026-12-08T02:42:10Z",
+        "labels": {
+          "app.kubernetes.io/name": "orders-api",
+          "pod-template-hash": "7c9b8d6f5"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "77",
+          "deployment.kubernetes.io/desired-replicas": "1",
+          "deployment.kubernetes.io/max-replicas": "2",
+          "kubernetes.io/change-cause": "orders-api 2.14.1 (flag: checkout.v2.banner)"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "orders-api",
+            "uid": "046f0723-e803-4870-85d2-d1b063d68bf5",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 0,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "orders-api",
+            "pod-template-hash": "7c9b8d6f5"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "orders-api",
+              "pod-template-hash": "7c9b8d6f5"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "orders-api",
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api:2.14.1",
+                "env": [
+                  {
+                    "name": "SPRING_DATASOURCE_URL",
+                    "value": "jdbc:postgresql://orders-db.c1a2b3c4d5e6.us-east-1.rds.amazonaws.com:5432/orders"
+                  },
+                  {
+                    "name": "SPRING_DATASOURCE_USERNAME",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "orders-db",
+                        "key": "username"
+                      }
+                    }
+                  },
+                  {
+                    "name": "SPRING_DATASOURCE_PASSWORD",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "orders-db",
+                        "key": "password"
+                      }
+                    }
+                  },
+                  {
+                    "name": "SPRING_DATASOURCE_HIKARI_MAX_LIFETIME",
+                    "value": "1800000"
+                  }
+                ],
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/healthz/readiness",
+                    "port": 8080
+                  }
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/healthz/liveness",
+                    "port": 8080
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 0,
+        "fullyLabeledReplicas": 0,
+        "readyReplicas": 0,
+        "availableReplicas": 0,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "orders-api-5d8e7f9c6",
+        "namespace": "orders",
+        "uid": "c399f30b-4f3e-4e89-b645-88a1e1606133",
+        "creationTimestamp": "2026-12-08T03:41:10Z",
+        "labels": {
+          "app.kubernetes.io/name": "orders-api",
+          "pod-template-hash": "5d8e7f9c6"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "78",
+          "deployment.kubernetes.io/desired-replicas": "4",
+          "deployment.kubernetes.io/max-replicas": "5",
+          "kubectl.kubernetes.io/restartedAt": "2026-12-08T03:41:10Z"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "orders-api",
+            "uid": "046f0723-e803-4870-85d2-d1b063d68bf5",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 4,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "orders-api",
+            "pod-template-hash": "5d8e7f9c6"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "orders-api",
+              "pod-template-hash": "5d8e7f9c6"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "orders-api",
+            "containers": [
+              {
+                "name": "app",
+                "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api:2.14.1",
+                "env": [
+                  {
+                    "name": "SPRING_DATASOURCE_URL",
+                    "value": "jdbc:postgresql://orders-db.c1a2b3c4d5e6.us-east-1.rds.amazonaws.com:5432/orders"
+                  },
+                  {
+                    "name": "SPRING_DATASOURCE_USERNAME",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "orders-db",
+                        "key": "username"
+                      }
+                    }
+                  },
+                  {
+                    "name": "SPRING_DATASOURCE_PASSWORD",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "name": "orders-db",
+                        "key": "password"
+                      }
+                    }
+                  },
+                  {
+                    "name": "SPRING_DATASOURCE_HIKARI_MAX_LIFETIME",
+                    "value": "1800000"
+                  }
+                ],
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/healthz/readiness",
+                    "port": 8080
+                  }
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/healthz/liveness",
+                    "port": 8080
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 4,
+        "fullyLabeledReplicas": 4,
+        "readyReplicas": 4,
+        "availableReplicas": 4,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "external-secrets.io/v1beta1",
+      "kind": "ExternalSecret",
+      "metadata": {
+        "name": "orders-db",
+        "namespace": "orders",
+        "uid": "0fed7172-1ecb-4d47-a73e-97aba0fa36bd"
+      },
+      "spec": {
+        "refreshInterval": "24h",
+        "secretStoreRef": {
+          "name": "aws-secretsmanager",
+          "kind": "ClusterSecretStore"
+        },
+        "target": {
+          "name": "orders-db",
+          "creationPolicy": "Owner"
+        },
+        "dataFrom": [
+          {
+            "extract": {
+              "key": "prod/orders/db-orders_app"
+            }
+          }
+        ]
+      },
+      "status": {
+        "refreshTime": "2026-12-07T14:05:00Z",
+        "syncedResourceVersion": "1-8c1a9f2e3b4d5c6a7e8f9a0b1c2d3e4f",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "SecretSynced",
+            "message": "secret synced",
+            "lastTransitionTime": "2024-07-08T10:01:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Secret",
+      "metadata": {
+        "name": "orders-db",
+        "namespace": "orders",
+        "uid": "a4ec1b5d-b5d1-4a66-a491-5773dc62193f",
+        "managedFields": [
+          {
+            "manager": "external-secrets",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "time": "2026-12-07T14:05:00Z"
+          }
+        ],
+        "ownerReferences": [
+          {
+            "apiVersion": "external-secrets.io/v1beta1",
+            "kind": "ExternalSecret",
+            "name": "orders-db",
+            "uid": "0fed7172-1ecb-4d47-a73e-97aba0fa36bd",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "type": "Opaque",
+      "data": {
+        "(redacted)": ""
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "orders-api-5d8e7f9c6-kzv44",
+        "namespace": "orders",
+        "uid": "751138f0-e6d2-4a12-be81-37bbe8cf00e3",
+        "creationTimestamp": "2026-12-08T03:41:10Z",
+        "labels": {
+          "app.kubernetes.io/name": "orders-api",
+          "pod-template-hash": "5d8e7f9c6"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "orders-api-5d8e7f9c6",
+            "uid": "34bcf791-24e3-4edd-b399-21fe20d0642b",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "orders-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api:2.14.1",
+            "env": [
+              {
+                "name": "SPRING_DATASOURCE_URL",
+                "value": "jdbc:postgresql://orders-db.c1a2b3c4d5e6.us-east-1.rds.amazonaws.com:5432/orders"
+              },
+              {
+                "name": "SPRING_DATASOURCE_USERNAME",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "orders-db",
+                    "key": "username"
+                  }
+                }
+              },
+              {
+                "name": "SPRING_DATASOURCE_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "orders-db",
+                    "key": "password"
+                  }
+                }
+              },
+              {
+                "name": "SPRING_DATASOURCE_HIKARI_MAX_LIFETIME",
+                "value": "1800000"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz/readiness",
+                "port": 8080
+              }
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/healthz/liveness",
+                "port": 8080
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-30-16-10.ec2.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-08T03:41:10Z",
+        "podIP": "10.30.16.40",
+        "podIPs": [
+          {
+            "ip": "10.30.16.40"
+          }
+        ],
+        "hostIP": "10.30.16.10",
+        "hostIPs": [
+          {
+            "ip": "10.30.16.10"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:41:50Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:41:50Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:41:50Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:41:50Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:41:50Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api:2.14.1",
+            "imageID": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api@sha256:5abf480cc0cd7d09d6a16e01583071b09ca94659ae92eb4236a3abf6c1fe7e2f",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://312b6cd3e327db505de4aa46abf790d7220c4404dcbee6f2b0a96a04661baced",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T03:41:10Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "orders-api-5d8e7f9c6-pglht",
+        "namespace": "orders",
+        "uid": "b8c2e4d6-bdaf-4dae-8267-33fa8f8afacd",
+        "creationTimestamp": "2026-12-08T03:41:30Z",
+        "labels": {
+          "app.kubernetes.io/name": "orders-api",
+          "pod-template-hash": "5d8e7f9c6"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "orders-api-5d8e7f9c6",
+            "uid": "34bcf791-24e3-4edd-b399-21fe20d0642b",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "orders-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api:2.14.1",
+            "env": [
+              {
+                "name": "SPRING_DATASOURCE_URL",
+                "value": "jdbc:postgresql://orders-db.c1a2b3c4d5e6.us-east-1.rds.amazonaws.com:5432/orders"
+              },
+              {
+                "name": "SPRING_DATASOURCE_USERNAME",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "orders-db",
+                    "key": "username"
+                  }
+                }
+              },
+              {
+                "name": "SPRING_DATASOURCE_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "orders-db",
+                    "key": "password"
+                  }
+                }
+              },
+              {
+                "name": "SPRING_DATASOURCE_HIKARI_MAX_LIFETIME",
+                "value": "1800000"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz/readiness",
+                "port": 8080
+              }
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/healthz/liveness",
+                "port": 8080
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-30-48-11.ec2.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-08T03:41:30Z",
+        "podIP": "10.30.48.41",
+        "podIPs": [
+          {
+            "ip": "10.30.48.41"
+          }
+        ],
+        "hostIP": "10.30.48.11",
+        "hostIPs": [
+          {
+            "ip": "10.30.48.11"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:10Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:10Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:10Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:10Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:10Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api:2.14.1",
+            "imageID": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api@sha256:5abf480cc0cd7d09d6a16e01583071b09ca94659ae92eb4236a3abf6c1fe7e2f",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://ce22805e345b524afa964565db21e5456626926be3a3cf02da3f9f47bf81d9f3",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T03:41:30Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "orders-api-5d8e7f9c6-tm6f2",
+        "namespace": "orders",
+        "uid": "6fc7c5b3-76d2-4ce1-baaa-22c2982d3373",
+        "creationTimestamp": "2026-12-08T03:41:50Z",
+        "labels": {
+          "app.kubernetes.io/name": "orders-api",
+          "pod-template-hash": "5d8e7f9c6"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "orders-api-5d8e7f9c6",
+            "uid": "34bcf791-24e3-4edd-b399-21fe20d0642b",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "orders-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api:2.14.1",
+            "env": [
+              {
+                "name": "SPRING_DATASOURCE_URL",
+                "value": "jdbc:postgresql://orders-db.c1a2b3c4d5e6.us-east-1.rds.amazonaws.com:5432/orders"
+              },
+              {
+                "name": "SPRING_DATASOURCE_USERNAME",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "orders-db",
+                    "key": "username"
+                  }
+                }
+              },
+              {
+                "name": "SPRING_DATASOURCE_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "orders-db",
+                    "key": "password"
+                  }
+                }
+              },
+              {
+                "name": "SPRING_DATASOURCE_HIKARI_MAX_LIFETIME",
+                "value": "1800000"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz/readiness",
+                "port": 8080
+              }
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/healthz/liveness",
+                "port": 8080
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-30-80-12.ec2.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-08T03:41:50Z",
+        "podIP": "10.30.80.42",
+        "podIPs": [
+          {
+            "ip": "10.30.80.42"
+          }
+        ],
+        "hostIP": "10.30.80.12",
+        "hostIPs": [
+          {
+            "ip": "10.30.80.12"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:30Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:30Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:30Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:30Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:30Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api:2.14.1",
+            "imageID": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api@sha256:5abf480cc0cd7d09d6a16e01583071b09ca94659ae92eb4236a3abf6c1fe7e2f",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://878ef103cc1afa6933601c5bef0d7f16aa60278d47895daf6c8cf809010ae821",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T03:41:50Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "orders-api-5d8e7f9c6-dr8f7",
+        "namespace": "orders",
+        "uid": "49fcd486-5d90-4f8f-9a98-e90191ae5573",
+        "creationTimestamp": "2026-12-08T03:42:10Z",
+        "labels": {
+          "app.kubernetes.io/name": "orders-api",
+          "pod-template-hash": "5d8e7f9c6"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "orders-api-5d8e7f9c6",
+            "uid": "34bcf791-24e3-4edd-b399-21fe20d0642b",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "serviceAccountName": "orders-api",
+        "containers": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api:2.14.1",
+            "env": [
+              {
+                "name": "SPRING_DATASOURCE_URL",
+                "value": "jdbc:postgresql://orders-db.c1a2b3c4d5e6.us-east-1.rds.amazonaws.com:5432/orders"
+              },
+              {
+                "name": "SPRING_DATASOURCE_USERNAME",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "orders-db",
+                    "key": "username"
+                  }
+                }
+              },
+              {
+                "name": "SPRING_DATASOURCE_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "orders-db",
+                    "key": "password"
+                  }
+                }
+              },
+              {
+                "name": "SPRING_DATASOURCE_HIKARI_MAX_LIFETIME",
+                "value": "1800000"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz/readiness",
+                "port": 8080
+              }
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/healthz/liveness",
+                "port": 8080
+              }
+            }
+          }
+        ],
+        "nodeName": "ip-10-30-16-13.ec2.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-08T03:42:10Z",
+        "podIP": "10.30.16.43",
+        "podIPs": [
+          {
+            "ip": "10.30.16.43"
+          }
+        ],
+        "hostIP": "10.30.16.13",
+        "hostIPs": [
+          {
+            "ip": "10.30.16.13"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:50Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:50Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:50Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:50Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-08T03:42:50Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "app",
+            "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api:2.14.1",
+            "imageID": "123456789012.dkr.ecr.us-east-1.amazonaws.com/orders-api@sha256:5abf480cc0cd7d09d6a16e01583071b09ca94659ae92eb4236a3abf6c1fe7e2f",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://4a19cbe2e58b0c5518d06ab1292c258dcb55cccdcd8e03921f76a565a20290a8",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T03:42:10Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    }
+  ]
+}

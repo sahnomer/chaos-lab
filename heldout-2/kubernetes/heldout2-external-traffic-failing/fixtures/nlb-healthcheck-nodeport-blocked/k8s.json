@@ -1,0 +1,1696 @@
+{
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-90-32-10.us-west-2.compute.internal",
+        "uid": "d0510474-0566-4ea1-b8f9-96069bc67915",
+        "creationTimestamp": "2026-12-01T09:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-90-32-10.us-west-2.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "c6i.xlarge",
+          "topology.kubernetes.io/zone": "us-west-2a",
+          "topology.kubernetes.io/region": "us-west-2",
+          "failure-domain.beta.kubernetes.io/zone": "us-west-2a",
+          "eks.amazonaws.com/nodegroup": "edge"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///us-west-2a/i-00754e7baa80ec3a7"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-01T09:00:00Z",
+            "lastTransitionTime": "2026-12-01T09:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-01T09:00:00Z",
+            "lastTransitionTime": "2026-12-01T09:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-01T09:00:00Z",
+            "lastTransitionTime": "2026-12-01T09:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-01T09:00:00Z",
+            "lastTransitionTime": "2026-12-01T09:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.90.32.10"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-90-32-10.us-west-2.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-90-64-11.us-west-2.compute.internal",
+        "uid": "6f700a95-f669-4d1a-8654-6b6d8f3cc27a",
+        "creationTimestamp": "2026-12-02T09:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-90-64-11.us-west-2.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "c6i.xlarge",
+          "topology.kubernetes.io/zone": "us-west-2b",
+          "topology.kubernetes.io/region": "us-west-2",
+          "failure-domain.beta.kubernetes.io/zone": "us-west-2b",
+          "eks.amazonaws.com/nodegroup": "edge"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///us-west-2b/i-0db7528a1bf5d8e33"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-02T09:00:00Z",
+            "lastTransitionTime": "2026-12-02T09:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-02T09:00:00Z",
+            "lastTransitionTime": "2026-12-02T09:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-02T09:00:00Z",
+            "lastTransitionTime": "2026-12-02T09:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-02T09:00:00Z",
+            "lastTransitionTime": "2026-12-02T09:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.90.64.11"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-90-64-11.us-west-2.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-90-96-12.us-west-2.compute.internal",
+        "uid": "6844085e-005f-4105-be6e-b0121d3faabf",
+        "creationTimestamp": "2026-12-03T09:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-90-96-12.us-west-2.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "c6i.xlarge",
+          "topology.kubernetes.io/zone": "us-west-2c",
+          "topology.kubernetes.io/region": "us-west-2",
+          "failure-domain.beta.kubernetes.io/zone": "us-west-2c",
+          "eks.amazonaws.com/nodegroup": "edge"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///us-west-2c/i-0370df63010ca783c"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-03T09:00:00Z",
+            "lastTransitionTime": "2026-12-03T09:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-03T09:00:00Z",
+            "lastTransitionTime": "2026-12-03T09:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-03T09:00:00Z",
+            "lastTransitionTime": "2026-12-03T09:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-03T09:00:00Z",
+            "lastTransitionTime": "2026-12-03T09:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.90.96.12"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-90-96-12.us-west-2.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-90-32-13.us-west-2.compute.internal",
+        "uid": "76b3d775-49d2-40d7-94b2-94a2df89484b",
+        "creationTimestamp": "2026-12-04T09:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-90-32-13.us-west-2.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "c6i.xlarge",
+          "topology.kubernetes.io/zone": "us-west-2a",
+          "topology.kubernetes.io/region": "us-west-2",
+          "failure-domain.beta.kubernetes.io/zone": "us-west-2a",
+          "eks.amazonaws.com/nodegroup": "edge"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///us-west-2a/i-09e640828816d3f29"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-04T09:00:00Z",
+            "lastTransitionTime": "2026-12-04T09:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-04T09:00:00Z",
+            "lastTransitionTime": "2026-12-04T09:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-04T09:00:00Z",
+            "lastTransitionTime": "2026-12-04T09:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-04T09:00:00Z",
+            "lastTransitionTime": "2026-12-04T09:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.90.32.13"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-90-32-13.us-west-2.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-90-64-14.us-west-2.compute.internal",
+        "uid": "df809c20-dcc7-474a-a1e6-5c080aa7ec77",
+        "creationTimestamp": "2026-12-05T09:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-90-64-14.us-west-2.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "c6i.xlarge",
+          "topology.kubernetes.io/zone": "us-west-2b",
+          "topology.kubernetes.io/region": "us-west-2",
+          "failure-domain.beta.kubernetes.io/zone": "us-west-2b",
+          "eks.amazonaws.com/nodegroup": "edge"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///us-west-2b/i-0114de5d03ab595cb"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-05T09:00:00Z",
+            "lastTransitionTime": "2026-12-05T09:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-05T09:00:00Z",
+            "lastTransitionTime": "2026-12-05T09:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-05T09:00:00Z",
+            "lastTransitionTime": "2026-12-05T09:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-05T09:00:00Z",
+            "lastTransitionTime": "2026-12-05T09:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.90.64.14"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-90-64-14.us-west-2.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-90-96-15.us-west-2.compute.internal",
+        "uid": "0dc5105c-0897-4daf-8294-5e622cfc8d88",
+        "creationTimestamp": "2026-12-06T09:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-90-96-15.us-west-2.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "c6i.xlarge",
+          "topology.kubernetes.io/zone": "us-west-2c",
+          "topology.kubernetes.io/region": "us-west-2",
+          "failure-domain.beta.kubernetes.io/zone": "us-west-2c",
+          "eks.amazonaws.com/nodegroup": "edge"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///us-west-2c/i-05011c3cf01c2d24f"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-06T09:00:00Z",
+            "lastTransitionTime": "2026-12-06T09:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-06T09:00:00Z",
+            "lastTransitionTime": "2026-12-06T09:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-06T09:00:00Z",
+            "lastTransitionTime": "2026-12-06T09:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-06T09:00:00Z",
+            "lastTransitionTime": "2026-12-06T09:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.90.96.15"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-90-96-15.us-west-2.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-90-32-16.us-west-2.compute.internal",
+        "uid": "8420d068-d8cd-419f-a718-672e82142e20",
+        "creationTimestamp": "2026-12-01T09:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-90-32-16.us-west-2.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "c6i.xlarge",
+          "topology.kubernetes.io/zone": "us-west-2a",
+          "topology.kubernetes.io/region": "us-west-2",
+          "failure-domain.beta.kubernetes.io/zone": "us-west-2a",
+          "eks.amazonaws.com/nodegroup": "edge"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///us-west-2a/i-0c3d8be83824c6e1c"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-01T09:00:00Z",
+            "lastTransitionTime": "2026-12-01T09:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-01T09:00:00Z",
+            "lastTransitionTime": "2026-12-01T09:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-01T09:00:00Z",
+            "lastTransitionTime": "2026-12-01T09:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-01T09:00:00Z",
+            "lastTransitionTime": "2026-12-01T09:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.90.32.16"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-90-32-16.us-west-2.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-90-64-17.us-west-2.compute.internal",
+        "uid": "7b0ecbc8-1ee0-4437-856a-6128599623ed",
+        "creationTimestamp": "2026-12-02T09:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-90-64-17.us-west-2.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "c6i.xlarge",
+          "topology.kubernetes.io/zone": "us-west-2b",
+          "topology.kubernetes.io/region": "us-west-2",
+          "failure-domain.beta.kubernetes.io/zone": "us-west-2b",
+          "eks.amazonaws.com/nodegroup": "edge"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///us-west-2b/i-0b03fb55b12e336f9",
+        "taints": [
+          {
+            "key": "node.kubernetes.io/unschedulable",
+            "effect": "NoSchedule",
+            "timeAdded": "2026-12-10T11:30:00Z"
+          }
+        ],
+        "unschedulable": true
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-02T09:00:00Z",
+            "lastTransitionTime": "2026-12-02T09:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-02T09:00:00Z",
+            "lastTransitionTime": "2026-12-02T09:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-02T09:00:00Z",
+            "lastTransitionTime": "2026-12-02T09:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-02T09:00:00Z",
+            "lastTransitionTime": "2026-12-02T09:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.90.64.17"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-90-64-17.us-west-2.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-90-96-18.us-west-2.compute.internal",
+        "uid": "e667eac9-6abd-441c-a2a4-956f8730fc60",
+        "creationTimestamp": "2026-12-03T09:00:00Z",
+        "labels": {
+          "kubernetes.io/hostname": "ip-10-90-96-18.us-west-2.compute.internal",
+          "kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "amd64",
+          "node.kubernetes.io/instance-type": "c6i.xlarge",
+          "topology.kubernetes.io/zone": "us-west-2c",
+          "topology.kubernetes.io/region": "us-west-2",
+          "failure-domain.beta.kubernetes.io/zone": "us-west-2c",
+          "eks.amazonaws.com/nodegroup": "edge"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///us-west-2c/i-0cdd3fdc1e46a1d92"
+      },
+      "status": {
+        "capacity": {
+          "cpu": "8",
+          "memory": "32386040Ki",
+          "pods": "58",
+          "ephemeral-storage": "83873772Ki"
+        },
+        "allocatable": {
+          "cpu": "7910m",
+          "memory": "29207928Ki",
+          "pods": "58",
+          "ephemeral-storage": "76224326324"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "lastHeartbeatTime": "2026-12-03T09:00:00Z",
+            "lastTransitionTime": "2026-12-03T09:00:00Z"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "lastHeartbeatTime": "2026-12-03T09:00:00Z",
+            "lastTransitionTime": "2026-12-03T09:00:00Z"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "lastHeartbeatTime": "2026-12-03T09:00:00Z",
+            "lastTransitionTime": "2026-12-03T09:00:00Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status",
+            "lastHeartbeatTime": "2026-12-03T09:00:00Z",
+            "lastTransitionTime": "2026-12-03T09:00:00Z"
+          }
+        ],
+        "addresses": [
+          {
+            "type": "InternalIP",
+            "address": "10.90.96.18"
+          },
+          {
+            "type": "Hostname",
+            "address": "ip-10-90-96-18.us-west-2.compute.internal"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.4-eks-aeac579",
+          "kubeProxyVersion": "v1.31.4-eks-aeac579",
+          "containerRuntimeVersion": "containerd://1.7.23",
+          "osImage": "Amazon Linux 2023.6.20241212",
+          "kernelVersion": "6.1.119-129.201.amzn2023.x86_64",
+          "architecture": "amd64",
+          "operatingSystem": "linux"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "gateway",
+        "namespace": "edge",
+        "uid": "a539df6c-8e35-40e9-bc42-d5732bdea9ce",
+        "creationTimestamp": "2025-03-04T10:00:00Z",
+        "annotations": {
+          "service.beta.kubernetes.io/aws-load-balancer-type": "external",
+          "service.beta.kubernetes.io/aws-load-balancer-nlb-target-type": "instance",
+          "service.beta.kubernetes.io/aws-load-balancer-scheme": "internet-facing",
+          "service.beta.kubernetes.io/aws-load-balancer-manage-backend-security-group-rules": "false",
+          "service.beta.kubernetes.io/aws-load-balancer-security-groups": "sg-0d4c3b2a1f0e9d8c7"
+        },
+        "finalizers": [
+          "service.k8s.aws/resources"
+        ],
+        "labels": {
+          "app.kubernetes.io/name": "gateway"
+        }
+      },
+      "spec": {
+        "type": "LoadBalancer",
+        "externalTrafficPolicy": "Local",
+        "healthCheckNodePort": 32118,
+        "internalTrafficPolicy": "Cluster",
+        "clusterIP": "172.20.91.4",
+        "loadBalancerClass": "service.k8s.aws/nlb",
+        "selector": {
+          "app.kubernetes.io/name": "gateway"
+        },
+        "ports": [
+          {
+            "name": "https",
+            "port": 443,
+            "protocol": "TCP",
+            "targetPort": 8443,
+            "nodePort": 31443
+          }
+        ],
+        "sessionAffinity": "None"
+      },
+      "status": {
+        "loadBalancer": {
+          "ingress": [
+            {
+              "hostname": "k8s-edge-gateway-4f1c2a9b7e-0a1b2c3d4e5f6789.elb.us-west-2.amazonaws.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "gateway",
+        "namespace": "edge",
+        "uid": "944c7910-b329-436f-af47-7655148c7305",
+        "generation": 23,
+        "creationTimestamp": "2025-03-04T10:00:00Z",
+        "labels": {
+          "app.kubernetes.io/name": "gateway",
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "23"
+        }
+      },
+      "spec": {
+        "replicas": 3,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "gateway"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxSurge": 1,
+            "maxUnavailable": 0
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "gateway"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "envoy",
+                "image": "docker.io/envoyproxy/envoy:v1.32.2",
+                "ports": [
+                  {
+                    "containerPort": 8443,
+                    "name": "https"
+                  }
+                ],
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/ready",
+                    "port": 9901
+                  },
+                  "periodSeconds": 5
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "limits": {
+                    "memory": "1Gi"
+                  }
+                }
+              }
+            ],
+            "affinity": {
+              "podAntiAffinity": {
+                "preferredDuringSchedulingIgnoredDuringExecution": [
+                  {
+                    "weight": 100,
+                    "podAffinityTerm": {
+                      "labelSelector": {
+                        "matchLabels": {
+                          "app.kubernetes.io/name": "gateway"
+                        }
+                      },
+                      "topologyKey": "kubernetes.io/hostname"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "observedGeneration": 23,
+        "replicas": 3,
+        "updatedReplicas": 3,
+        "readyReplicas": 3,
+        "availableReplicas": 3,
+        "conditions": [
+          {
+            "type": "Available",
+            "status": "True",
+            "reason": "MinimumReplicasAvailable",
+            "message": "Deployment has minimum availability.",
+            "lastUpdateTime": "2026-12-10T12:41:30Z",
+            "lastTransitionTime": "2026-12-10T12:41:30Z"
+          },
+          {
+            "type": "Progressing",
+            "status": "True",
+            "reason": "NewReplicaSetAvailable",
+            "message": "ReplicaSet \"gateway-7f9d8c6b5\" has successfully progressed.",
+            "lastUpdateTime": "2026-12-10T12:43:02Z",
+            "lastTransitionTime": "2026-12-10T12:40:11Z"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "name": "gateway-7f9d8c6b5",
+        "namespace": "edge",
+        "uid": "8c387dee-2651-43d3-b49b-bfa534ffb85c",
+        "creationTimestamp": "2026-12-10T12:40:11Z",
+        "labels": {
+          "app.kubernetes.io/name": "gateway",
+          "pod-template-hash": "7f9d8c6b5"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "23",
+          "deployment.kubernetes.io/desired-replicas": "3",
+          "deployment.kubernetes.io/max-replicas": "4",
+          "kubernetes.io/change-cause": "envoy v1.32.1 -> v1.32.2"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "gateway",
+            "uid": "944c7910-b329-436f-af47-7655148c7305",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "gateway",
+            "pod-template-hash": "7f9d8c6b5"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "gateway",
+              "pod-template-hash": "7f9d8c6b5"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "envoy",
+                "image": "docker.io/envoyproxy/envoy:v1.32.2",
+                "ports": [
+                  {
+                    "containerPort": 8443,
+                    "name": "https"
+                  }
+                ],
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/ready",
+                    "port": 9901
+                  },
+                  "periodSeconds": 5
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "limits": {
+                    "memory": "1Gi"
+                  }
+                }
+              }
+            ],
+            "affinity": {
+              "podAntiAffinity": {
+                "preferredDuringSchedulingIgnoredDuringExecution": [
+                  {
+                    "weight": 100,
+                    "podAffinityTerm": {
+                      "labelSelector": {
+                        "matchLabels": {
+                          "app.kubernetes.io/name": "gateway"
+                        }
+                      },
+                      "topologyKey": "kubernetes.io/hostname"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "replicas": 3,
+        "fullyLabeledReplicas": 3,
+        "readyReplicas": 3,
+        "availableReplicas": 3,
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "gateway-7f9d8c6b5-xrcm6",
+        "namespace": "edge",
+        "uid": "755062e7-1085-45ee-ab91-93406f291492",
+        "creationTimestamp": "2026-12-10T12:40:12Z",
+        "labels": {
+          "app.kubernetes.io/name": "gateway",
+          "pod-template-hash": "7f9d8c6b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "gateway-7f9d8c6b5",
+            "uid": "fd7be316-1b22-4ef8-81ce-dd6a1065a879",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "envoy",
+            "image": "docker.io/envoyproxy/envoy:v1.32.2",
+            "ports": [
+              {
+                "containerPort": 8443,
+                "name": "https"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/ready",
+                "port": 9901
+              },
+              "periodSeconds": 5
+            },
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "affinity": {
+          "podAntiAffinity": {
+            "preferredDuringSchedulingIgnoredDuringExecution": [
+              {
+                "weight": 100,
+                "podAffinityTerm": {
+                  "labelSelector": {
+                    "matchLabels": {
+                      "app.kubernetes.io/name": "gateway"
+                    }
+                  },
+                  "topologyKey": "kubernetes.io/hostname"
+                }
+              }
+            ]
+          }
+        },
+        "nodeName": "ip-10-90-32-10.us-west-2.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T12:40:12Z",
+        "podIP": "10.90.32.150",
+        "podIPs": [
+          {
+            "ip": "10.90.32.150"
+          }
+        ],
+        "hostIP": "10.90.32.10",
+        "hostIPs": [
+          {
+            "ip": "10.90.32.10"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:40:24Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:40:24Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:40:24Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:40:24Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:40:24Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "envoy",
+            "image": "docker.io/envoyproxy/envoy:v1.32.2",
+            "imageID": "docker.io/envoyproxy/envoy@sha256:e7a9930f6254effca1ea0d649b216ae23d10bca7f58f460e7ad6c07e92a5bfad",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://db7a06bcb800aecfb07dc82c616e60042ad9bf484302b021faf4cb49bb725a04",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-10T12:40:16Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "gateway-7f9d8c6b5-xrcm6.7d3b44290469f206",
+        "namespace": "edge",
+        "creationTimestamp": "2026-12-10T12:40:17Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "edge",
+        "name": "gateway-7f9d8c6b5-xrcm6",
+        "apiVersion": "v1"
+      },
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: Get \"http://10.90.32.150:9901/ready\": dial tcp 10.90.32.150:9901: connect: connection refused",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-90-32-10.us-west-2.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T12:40:17Z",
+      "lastTimestamp": "2026-12-10T12:40:22Z",
+      "count": 2,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-90-32-10.us-west-2.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "gateway-7f9d8c6b5-rvs6m",
+        "namespace": "edge",
+        "uid": "03ddff75-a105-41f5-b70f-c0a1f6e1810f",
+        "creationTimestamp": "2026-12-10T12:40:57Z",
+        "labels": {
+          "app.kubernetes.io/name": "gateway",
+          "pod-template-hash": "7f9d8c6b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "gateway-7f9d8c6b5",
+            "uid": "fd7be316-1b22-4ef8-81ce-dd6a1065a879",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "envoy",
+            "image": "docker.io/envoyproxy/envoy:v1.32.2",
+            "ports": [
+              {
+                "containerPort": 8443,
+                "name": "https"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/ready",
+                "port": 9901
+              },
+              "periodSeconds": 5
+            },
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "affinity": {
+          "podAntiAffinity": {
+            "preferredDuringSchedulingIgnoredDuringExecution": [
+              {
+                "weight": 100,
+                "podAffinityTerm": {
+                  "labelSelector": {
+                    "matchLabels": {
+                      "app.kubernetes.io/name": "gateway"
+                    }
+                  },
+                  "topologyKey": "kubernetes.io/hostname"
+                }
+              }
+            ]
+          }
+        },
+        "nodeName": "ip-10-90-64-14.us-west-2.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T12:40:57Z",
+        "podIP": "10.90.64.151",
+        "podIPs": [
+          {
+            "ip": "10.90.64.151"
+          }
+        ],
+        "hostIP": "10.90.64.14",
+        "hostIPs": [
+          {
+            "ip": "10.90.64.14"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:41:09Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:41:09Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:41:09Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:41:09Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:41:09Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "envoy",
+            "image": "docker.io/envoyproxy/envoy:v1.32.2",
+            "imageID": "docker.io/envoyproxy/envoy@sha256:e7a9930f6254effca1ea0d649b216ae23d10bca7f58f460e7ad6c07e92a5bfad",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://9df73799f5a0e313a27e0d677beb504e7e1f98ad7c1cdcabc7e6279d55209f8d",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-10T12:41:01Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "gateway-7f9d8c6b5-rvs6m.e14201b090011613",
+        "namespace": "edge",
+        "creationTimestamp": "2026-12-10T12:41:02Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "edge",
+        "name": "gateway-7f9d8c6b5-rvs6m",
+        "apiVersion": "v1"
+      },
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: Get \"http://10.90.64.151:9901/ready\": dial tcp 10.90.64.151:9901: connect: connection refused",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-90-64-14.us-west-2.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T12:41:02Z",
+      "lastTimestamp": "2026-12-10T12:41:07Z",
+      "count": 2,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-90-64-14.us-west-2.compute.internal"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "gateway-7f9d8c6b5-kbb9x",
+        "namespace": "edge",
+        "uid": "87d16841-1001-4564-992f-b4fb6b725674",
+        "creationTimestamp": "2026-12-10T12:41:42Z",
+        "labels": {
+          "app.kubernetes.io/name": "gateway",
+          "pod-template-hash": "7f9d8c6b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "gateway-7f9d8c6b5",
+            "uid": "fd7be316-1b22-4ef8-81ce-dd6a1065a879",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "envoy",
+            "image": "docker.io/envoyproxy/envoy:v1.32.2",
+            "ports": [
+              {
+                "containerPort": 8443,
+                "name": "https"
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/ready",
+                "port": 9901
+              },
+              "periodSeconds": 5
+            },
+            "resources": {
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              },
+              "limits": {
+                "memory": "1Gi"
+              }
+            }
+          }
+        ],
+        "affinity": {
+          "podAntiAffinity": {
+            "preferredDuringSchedulingIgnoredDuringExecution": [
+              {
+                "weight": 100,
+                "podAffinityTerm": {
+                  "labelSelector": {
+                    "matchLabels": {
+                      "app.kubernetes.io/name": "gateway"
+                    }
+                  },
+                  "topologyKey": "kubernetes.io/hostname"
+                }
+              }
+            ]
+          }
+        },
+        "nodeName": "ip-10-90-96-18.us-west-2.compute.internal"
+      },
+      "status": {
+        "phase": "Running",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-10T12:41:42Z",
+        "podIP": "10.90.96.152",
+        "podIPs": [
+          {
+            "ip": "10.90.96.152"
+          }
+        ],
+        "hostIP": "10.90.96.18",
+        "hostIPs": [
+          {
+            "ip": "10.90.96.18"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "PodReadyToStartContainers",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:41:54Z"
+          },
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:41:54Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:41:54Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:41:54Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-10T12:41:54Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "envoy",
+            "image": "docker.io/envoyproxy/envoy:v1.32.2",
+            "imageID": "docker.io/envoyproxy/envoy@sha256:e7a9930f6254effca1ea0d649b216ae23d10bca7f58f460e7ad6c07e92a5bfad",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "containerID": "containerd://b17d036dc7a7b97e1f65f53a9ce71624b997ac908f482acf3264ec260e237468",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-10T12:41:46Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "gateway-7f9d8c6b5-kbb9x.0d99dbc8b446b8ad",
+        "namespace": "edge",
+        "creationTimestamp": "2026-12-10T12:41:47Z"
+      },
+      "involvedObject": {
+        "kind": "Pod",
+        "namespace": "edge",
+        "name": "gateway-7f9d8c6b5-kbb9x",
+        "apiVersion": "v1"
+      },
+      "reason": "Unhealthy",
+      "message": "Readiness probe failed: Get \"http://10.90.96.152:9901/ready\": dial tcp 10.90.96.152:9901: connect: connection refused",
+      "type": "Warning",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-90-96-18.us-west-2.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T12:41:47Z",
+      "lastTimestamp": "2026-12-10T12:41:52Z",
+      "count": 2,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-90-96-18.us-west-2.compute.internal"
+    },
+    {
+      "apiVersion": "discovery.k8s.io/v1",
+      "kind": "EndpointSlice",
+      "metadata": {
+        "name": "gateway-q2w8z",
+        "namespace": "edge",
+        "labels": {
+          "kubernetes.io/service-name": "gateway",
+          "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io"
+        }
+      },
+      "addressType": "IPv4",
+      "ports": [
+        {
+          "name": "https",
+          "port": 8443,
+          "protocol": "TCP"
+        }
+      ],
+      "endpoints": [
+        {
+          "addresses": [
+            "10.90.32.150"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "ip-10-90-32-10.us-west-2.compute.internal",
+          "zone": "us-west-2a",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "edge",
+            "name": "gateway-7f9d8c6b5-xrcm6"
+          }
+        },
+        {
+          "addresses": [
+            "10.90.64.151"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "ip-10-90-64-14.us-west-2.compute.internal",
+          "zone": "us-west-2b",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "edge",
+            "name": "gateway-7f9d8c6b5-rvs6m"
+          }
+        },
+        {
+          "addresses": [
+            "10.90.96.152"
+          ],
+          "conditions": {
+            "ready": true,
+            "serving": true,
+            "terminating": false
+          },
+          "nodeName": "ip-10-90-96-18.us-west-2.compute.internal",
+          "zone": "us-west-2c",
+          "targetRef": {
+            "kind": "Pod",
+            "namespace": "edge",
+            "name": "gateway-7f9d8c6b5-kbb9x"
+          }
+        }
+      ]
+    },
+    {
+      "apiVersion": "elbv2.k8s.aws/v1beta1",
+      "kind": "TargetGroupBinding",
+      "metadata": {
+        "name": "k8s-edge-gateway-5e2a7c1d9b",
+        "namespace": "edge",
+        "uid": "8ba4ff0b-2d2a-4808-abfb-ff4abb0ae59b"
+      },
+      "spec": {
+        "serviceRef": {
+          "name": "gateway",
+          "port": 443
+        },
+        "targetGroupARN": "arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/k8s-edge-gateway-5e2a7c1d9b/0f1e2d3c4b5a6978",
+        "targetType": "instance",
+        "ipAddressType": "ipv4",
+        "networking": {}
+      },
+      "status": {
+        "observedGeneration": 1
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "gateway.a13b56d1e5dcd3ff",
+        "namespace": "edge",
+        "creationTimestamp": "2026-12-10T12:40:20Z"
+      },
+      "involvedObject": {
+        "kind": "Service",
+        "namespace": "edge",
+        "name": "gateway",
+        "apiVersion": "v1"
+      },
+      "reason": "SuccessfullyReconciled",
+      "message": "Successfully reconciled",
+      "type": "Normal",
+      "source": {
+        "component": "service"
+      },
+      "firstTimestamp": "2026-12-10T12:40:20Z",
+      "lastTimestamp": "2026-12-10T12:40:20Z",
+      "count": 1,
+      "reportingComponent": "service",
+      "reportingInstance": ""
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Event",
+      "metadata": {
+        "name": "ip-10-90-64-17.us-west-2.compute.internal.50970c7eb3b70b39",
+        "namespace": "default",
+        "creationTimestamp": "2026-12-10T11:30:00Z"
+      },
+      "involvedObject": {
+        "kind": "Node",
+        "namespace": "default",
+        "name": "ip-10-90-64-17.us-west-2.compute.internal",
+        "apiVersion": "v1"
+      },
+      "reason": "NodeNotSchedulable",
+      "message": "Node ip-10-90-64-17.us-west-2.compute.internal status is now: NodeNotSchedulable",
+      "type": "Normal",
+      "source": {
+        "component": "kubelet",
+        "host": "ip-10-90-64-17.us-west-2.compute.internal"
+      },
+      "firstTimestamp": "2026-12-10T11:30:00Z",
+      "lastTimestamp": "2026-12-10T11:30:00Z",
+      "count": 1,
+      "reportingComponent": "kubelet",
+      "reportingInstance": "ip-10-90-64-17.us-west-2.compute.internal"
+    }
+  ]
+}

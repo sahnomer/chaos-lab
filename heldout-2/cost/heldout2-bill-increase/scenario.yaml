@@ -1,0 +1,44 @@
+id: heldout2-bill-increase
+title: "Held-out 2: AWS bill up month over month"
+category: cost
+severity: medium
+symptoms:
+  - Monthly bill up several hundred to several thousand dollars versus last month
+  - Waste scanners find something, but not obviously the delta
+tags: [finops, cost-explorer, heldout-2]
+consumers: [cloudsweep, sre-agent]
+variants:
+  - id: public-ipv4-in-use
+    summary: Karpenter started launching nodes into public subnets with auto-assigned public IPv4, which have been billed since February 2024
+    root_cause: A Terraform VPC refactor added karpenter.sh/discovery to the public subnets (MapPublicIpOnLaunch true); about 200 nodes and their ENIs now hold in-use public IPv4 addresses
+    distinguishing_evidence:
+      - EUC1-PublicIPv4:InUseAddress jumped about 19x; IdleAddress unchanged
+      - CreateTags on the public subnets on 2026-10-30, then CreateFleet overrides with public subnet IDs
+      - IPAM public address insights show ec2-public-ip addresses on Karpenter instances
+    remediation:
+      - Remove the discovery tag from public subnets or select subnets by tier=private; roll the nodes; release the old idle EIP separately
+    source:
+      - url: https://aws.amazon.com/blogs/aws/new-aws-public-ipv4-address-charge-public-ip-insights/
+        note: $0.005 per public IPv4 address-hour from 2024-02-01, Public IP Insights
+      - url: https://aws.amazon.com/blogs/networking-and-content-delivery/identify-and-optimize-public-ipv4-address-usage-on-aws/
+        note: PublicIPv4:InUseAddress vs IdleAddress usage types
+      - url: https://dev.classmethod.jp/articles/cost-explorer-public-ipv4-address-charge/
+        note: InUseAddress includes the first auto-assigned public IP on an ENI
+    fidelity: composite (charge and usage types real; the subnet-tag trigger is invented)
+  - id: cloudwatch-metric-cardinality
+    summary: A client library release emits EMF metrics with a raw request path dimension, creating thousands of custom metrics
+    root_cause: payments-sdk 3.4.0 publishes latency_ms and error_count per Route (raw path with order, customer and card IDs) via EMF by default; each unique dimension set is billed as a custom metric
+    distinguishing_evidence:
+      - USW2-CW:MetricMonitorUsage from 474 to 11,180 metrics
+      - ListMetrics in Payments/SDK shows Route values containing IDs
+      - The EMF log volume increase is real but a much smaller cost
+    remediation:
+      - Replace raw paths with route templates, drop the dimension or disable per-route metrics; alarm on custom metric count
+    source:
+      - url: https://www.repost.aws/articles/ARhKFRkmjIQLCerC6ECaGoKg/find-and-reduce-unexpected-amazon-cloudwatch-costs-from-api-requests-and-custom-metrics
+        note: unexpected CloudWatch costs from custom metrics
+      - url: https://aws.amazon.com/blogs/mt/analyzing-your-custom-metrics-spend-contributors-in-amazon-cloudwatch
+        note: finding custom metric spend contributors
+      - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_billing.html
+        note: MetricMonitorUsage usage type covers custom and EMF metrics
+    fidelity: inspired by

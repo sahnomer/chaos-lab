@@ -1,0 +1,37 @@
+{
+ "items": [
+  {
+   "apiVersion": "v1",
+   "kind": "ConfigMap",
+   "metadata": {
+    "name": "coredns",
+    "namespace": "kube-system",
+    "uid": "82054747-f6f6-4320-9c12-d8b995aa8958",
+    "creationTimestamp": "2025-03-02T10:00:00Z",
+    "labels": {
+     "eks.amazonaws.com/component": "coredns",
+     "k8s-app": "kube-dns"
+    },
+    "managedFields": [
+     {
+      "manager": "eks",
+      "operation": "Apply",
+      "apiVersion": "v1",
+      "time": "2025-11-02T10:00:00Z",
+      "fieldsType": "FieldsV1"
+     },
+     {
+      "manager": "kubectl-edit",
+      "operation": "Update",
+      "apiVersion": "v1",
+      "time": "2026-12-04T10:05:41Z",
+      "fieldsType": "FieldsV1"
+     }
+    ]
+   },
+   "data": {
+    "Corefile": ".:53 {\n    errors\n    log\n    health {\n        lameduck 5s\n      }\n    ready\n    kubernetes cluster.local in-addr.arpa ip6.arpa {\n      pods insecure\n      fallthrough in-addr.arpa ip6.arpa\n    }\n    prometheus :9153\n    forward . /etc/resolv.conf\n    cache 30\n    loop\n    reload\n    loadbalance\n}\n"
+   }
+  }
+ ]
+}

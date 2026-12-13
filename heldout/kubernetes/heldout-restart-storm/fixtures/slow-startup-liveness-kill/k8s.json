@@ -1,0 +1,1927 @@
+{
+ "items": [
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-21-5.eu-west-1.compute.internal",
+    "uid": "79e1575a-53a7-4fa0-a6fb-1d88de6c3a9c",
+    "creationTimestamp": "2026-11-20T02:10:00Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-0-21-5.eu-west-1.compute.internal",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1a",
+     "failure-domain.beta.kubernetes.io/zone": "eu-west-1a",
+     "eks.amazonaws.com/nodegroup": "ng-apps",
+     "eks.amazonaws.com/capacityType": "ON_DEMAND"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.0.21.5",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1a/i-0cfd66c1dee1a67f6"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.21.5"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-0-21-5.eu-west-1.compute.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-21-5.eu-west-1.compute.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "4de178eff81531c805663b476d79b699",
+     "systemUUID": "ec2ae7b16ccbbd57bb36a02ca3958f94",
+     "bootID": "8e9b7b72-aa03-4b01-af62-fb898f41cb5e"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-50-118.eu-west-1.compute.internal",
+    "uid": "a6e1c932-ce1c-4b60-8fc6-3b01e1d06884",
+    "creationTimestamp": "2026-11-20T02:10:00Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-0-50-118.eu-west-1.compute.internal",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1b",
+     "failure-domain.beta.kubernetes.io/zone": "eu-west-1b",
+     "eks.amazonaws.com/nodegroup": "ng-apps",
+     "eks.amazonaws.com/capacityType": "ON_DEMAND"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.0.50.118",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1b/i-0e4e105bee40f3650"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.50.118"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-0-50-118.eu-west-1.compute.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-50-118.eu-west-1.compute.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "2fc0b626de18df77f527ef72601d1acc",
+     "systemUUID": "ec2fb94763efc3879f387bde416faa76",
+     "bootID": "5f4f865a-ef18-4037-9520-14033a4498c8"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-83-44.eu-west-1.compute.internal",
+    "uid": "4d0c0511-09dc-4840-857c-fdf003ac4ad9",
+    "creationTimestamp": "2026-11-20T02:10:00Z",
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/hostname": "ip-10-0-83-44.eu-west-1.compute.internal",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1c",
+     "failure-domain.beta.kubernetes.io/zone": "eu-west-1c",
+     "eks.amazonaws.com/nodegroup": "ng-apps",
+     "eks.amazonaws.com/capacityType": "ON_DEMAND"
+    },
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "10.0.83.44",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    }
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1c/i-0866965e01a9a644c"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "104845292Ki",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32329364Ki",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "ephemeral-storage": "95551679124",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "31312532Ki",
+     "pods": "58"
+    },
+    "conditions": [
+     {
+      "type": "MemoryPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientMemory",
+      "message": "kubelet has sufficient memory available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "DiskPressure",
+      "status": "False",
+      "reason": "KubeletHasNoDiskPressure",
+      "message": "kubelet has no disk pressure",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "PIDPressure",
+      "status": "False",
+      "reason": "KubeletHasSufficientPID",
+      "message": "kubelet has sufficient PID available",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady",
+      "message": "kubelet is posting ready status",
+      "lastHeartbeatTime": "2026-12-01T00:00:00Z",
+      "lastTransitionTime": "2026-11-20T02:10:00Z"
+     }
+    ],
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.83.44"
+     },
+     {
+      "type": "InternalDNS",
+      "address": "ip-10-0-83-44.eu-west-1.compute.internal"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-83-44.eu-west-1.compute.internal"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "containerRuntimeVersion": "containerd://1.7.27",
+     "kernelVersion": "6.1.141-155.222.amzn2023.x86_64",
+     "kubeProxyVersion": "v1.32.9-eks-113cf36",
+     "kubeletVersion": "v1.32.9-eks-113cf36",
+     "operatingSystem": "linux",
+     "osImage": "Amazon Linux 2023.8.20250818",
+     "machineID": "ca42c1eb498da5686dbe7960e660ba62",
+     "systemUUID": "ec27a96b95ecbdc8622b77517d8f7022",
+     "bootID": "0d45f9f3-cc90-448b-9344-f0d97f1e71ca"
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "billing-worker",
+    "namespace": "billing",
+    "uid": "50d18d7c-b22b-4768-80e3-f64dcf5246a6",
+    "creationTimestamp": "2023-08-01T08:00:00Z",
+    "labels": {
+     "app": "billing-worker"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/revision": "22",
+     "kubernetes.io/change-cause": "helm upgrade billing-worker 7.0.0"
+    },
+    "generation": 61
+   },
+   "spec": {
+    "replicas": 3,
+    "selector": {
+     "matchLabels": {
+      "app": "billing-worker"
+     }
+    },
+    "progressDeadlineSeconds": 600,
+    "strategy": {
+     "type": "RollingUpdate",
+     "rollingUpdate": {
+      "maxSurge": 1,
+      "maxUnavailable": 0
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "billing-worker"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "billing-worker",
+        "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:7.0.0",
+        "ports": [
+         {
+          "name": "http",
+          "containerPort": 9090,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "SPRING_PROFILES_ACTIVE",
+          "value": "prod"
+         },
+         {
+          "name": "JAVA_TOOL_OPTIONS",
+          "value": "-XX:MaxRAMPercentage=70 -XX:+UseG1GC"
+         },
+         {
+          "name": "DB_URL",
+          "value": "jdbc:postgresql://billing-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/billing"
+         },
+         {
+          "name": "TARIFF_CACHE_PRELOAD",
+          "value": "full"
+         },
+         {
+          "name": "SFTP_HOST",
+          "value": "sftp.partner-bank.example.com"
+         }
+        ],
+        "envFrom": [
+         {
+          "secretRef": {
+           "name": "billing-db-credentials"
+          }
+         }
+        ],
+        "resources": {
+         "requests": {
+          "cpu": "500m",
+          "memory": "2Gi"
+         },
+         "limits": {
+          "cpu": "1",
+          "memory": "2Gi"
+         }
+        },
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/healthz",
+          "port": 9090,
+          "scheme": "HTTP"
+         },
+         "initialDelaySeconds": 20,
+         "periodSeconds": 10,
+         "timeoutSeconds": 1,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/ready",
+          "port": 9090,
+          "scheme": "HTTP"
+         },
+         "initialDelaySeconds": 10,
+         "periodSeconds": 5,
+         "timeoutSeconds": 1,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        },
+        "volumeMounts": [
+         {
+          "name": "tmp",
+          "mountPath": "/tmp"
+         },
+         {
+          "name": "sftp-key",
+          "mountPath": "/etc/billing/sftp",
+          "readOnly": true
+         }
+        ]
+       }
+      ],
+      "volumes": [
+       {
+        "name": "tmp",
+        "emptyDir": {}
+       },
+       {
+        "name": "sftp-key",
+        "secret": {
+         "secretName": "billing-worker-sftp",
+         "defaultMode": 256
+        }
+       }
+      ],
+      "serviceAccountName": "billing-worker"
+     }
+    }
+   },
+   "status": {
+    "observedGeneration": 61,
+    "replicas": 4,
+    "updatedReplicas": 1,
+    "readyReplicas": 3,
+    "availableReplicas": 3,
+    "unavailableReplicas": 1,
+    "conditions": [
+     {
+      "type": "Available",
+      "status": "True",
+      "reason": "MinimumReplicasAvailable",
+      "message": "Deployment has minimum availability.",
+      "lastUpdateTime": "2026-11-02T11:20:00Z",
+      "lastTransitionTime": "2026-11-02T11:20:00Z"
+     },
+     {
+      "type": "Progressing",
+      "status": "False",
+      "reason": "ProgressDeadlineExceeded",
+      "message": "ReplicaSet \"billing-worker-7b5c9d6f4\" has timed out progressing.",
+      "lastUpdateTime": "2026-11-27T10:10:06Z",
+      "lastTransitionTime": "2026-11-27T10:10:06Z"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "ReplicaSet",
+   "metadata": {
+    "name": "billing-worker-58d6f9c7b8",
+    "namespace": "billing",
+    "uid": "499e24c6-84c1-457e-97f6-398960ae9cbc",
+    "creationTimestamp": "2026-11-02T11:18:30Z",
+    "labels": {
+     "app": "billing-worker",
+     "pod-template-hash": "58d6f9c7b8"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/revision": "21"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "billing-worker",
+      "uid": "50d18d7c-b22b-4768-80e3-f64dcf5246a6",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 3,
+    "selector": {
+     "matchLabels": {
+      "app": "billing-worker",
+      "pod-template-hash": "58d6f9c7b8"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "billing-worker",
+       "pod-template-hash": "58d6f9c7b8"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "billing-worker",
+        "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:6.4.3",
+        "ports": [
+         {
+          "name": "http",
+          "containerPort": 9090,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "SPRING_PROFILES_ACTIVE",
+          "value": "prod"
+         },
+         {
+          "name": "JAVA_TOOL_OPTIONS",
+          "value": "-XX:MaxRAMPercentage=70 -XX:+UseG1GC"
+         },
+         {
+          "name": "DB_URL",
+          "value": "jdbc:postgresql://billing-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/billing"
+         }
+        ],
+        "envFrom": [
+         {
+          "secretRef": {
+           "name": "billing-db-credentials"
+          }
+         }
+        ],
+        "resources": {
+         "requests": {
+          "cpu": "500m",
+          "memory": "2Gi"
+         },
+         "limits": {
+          "cpu": "1",
+          "memory": "2Gi"
+         }
+        },
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/healthz",
+          "port": 9090,
+          "scheme": "HTTP"
+         },
+         "initialDelaySeconds": 20,
+         "periodSeconds": 10,
+         "timeoutSeconds": 1,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/ready",
+          "port": 9090,
+          "scheme": "HTTP"
+         },
+         "initialDelaySeconds": 10,
+         "periodSeconds": 5,
+         "timeoutSeconds": 1,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        },
+        "volumeMounts": [
+         {
+          "name": "tmp",
+          "mountPath": "/tmp"
+         }
+        ]
+       }
+      ],
+      "volumes": [
+       {
+        "name": "tmp",
+        "emptyDir": {}
+       }
+      ],
+      "serviceAccountName": "billing-worker"
+     }
+    }
+   },
+   "status": {
+    "replicas": 3,
+    "readyReplicas": 3,
+    "availableReplicas": 3
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "ReplicaSet",
+   "metadata": {
+    "name": "billing-worker-7b5c9d6f4",
+    "namespace": "billing",
+    "uid": "ca366c77-433f-4418-a544-4439342eeb77",
+    "creationTimestamp": "2026-11-27T10:00:05Z",
+    "labels": {
+     "app": "billing-worker",
+     "pod-template-hash": "7b5c9d6f4"
+    },
+    "annotations": {
+     "deployment.kubernetes.io/revision": "22"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "billing-worker",
+      "uid": "50d18d7c-b22b-4768-80e3-f64dcf5246a6",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "billing-worker",
+      "pod-template-hash": "7b5c9d6f4"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "billing-worker",
+       "pod-template-hash": "7b5c9d6f4"
+      }
+     },
+     "spec": {
+      "containers": [
+       {
+        "name": "billing-worker",
+        "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:7.0.0",
+        "ports": [
+         {
+          "name": "http",
+          "containerPort": 9090,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "SPRING_PROFILES_ACTIVE",
+          "value": "prod"
+         },
+         {
+          "name": "JAVA_TOOL_OPTIONS",
+          "value": "-XX:MaxRAMPercentage=70 -XX:+UseG1GC"
+         },
+         {
+          "name": "DB_URL",
+          "value": "jdbc:postgresql://billing-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/billing"
+         },
+         {
+          "name": "TARIFF_CACHE_PRELOAD",
+          "value": "full"
+         },
+         {
+          "name": "SFTP_HOST",
+          "value": "sftp.partner-bank.example.com"
+         }
+        ],
+        "envFrom": [
+         {
+          "secretRef": {
+           "name": "billing-db-credentials"
+          }
+         }
+        ],
+        "resources": {
+         "requests": {
+          "cpu": "500m",
+          "memory": "2Gi"
+         },
+         "limits": {
+          "cpu": "1",
+          "memory": "2Gi"
+         }
+        },
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/healthz",
+          "port": 9090,
+          "scheme": "HTTP"
+         },
+         "initialDelaySeconds": 20,
+         "periodSeconds": 10,
+         "timeoutSeconds": 1,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/ready",
+          "port": 9090,
+          "scheme": "HTTP"
+         },
+         "initialDelaySeconds": 10,
+         "periodSeconds": 5,
+         "timeoutSeconds": 1,
+         "successThreshold": 1,
+         "failureThreshold": 3
+        },
+        "volumeMounts": [
+         {
+          "name": "tmp",
+          "mountPath": "/tmp"
+         },
+         {
+          "name": "sftp-key",
+          "mountPath": "/etc/billing/sftp",
+          "readOnly": true
+         }
+        ]
+       }
+      ],
+      "volumes": [
+       {
+        "name": "tmp",
+        "emptyDir": {}
+       },
+       {
+        "name": "sftp-key",
+        "secret": {
+         "secretName": "billing-worker-sftp",
+         "defaultMode": 256
+        }
+       }
+      ],
+      "serviceAccountName": "billing-worker"
+     }
+    }
+   },
+   "status": {
+    "replicas": 1,
+    "readyReplicas": 0,
+    "availableReplicas": 0
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Secret",
+   "type": "Opaque",
+   "metadata": {
+    "name": "billing-worker-sftp",
+    "namespace": "billing",
+    "uid": "e4fd298d-5d75-46f6-ba8b-646305bbb486",
+    "creationTimestamp": "2026-11-27T09:58:40Z"
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "billing-worker-58d6f9c7b8-56kcj",
+    "namespace": "billing",
+    "uid": "f1b82598-ceed-4534-8eee-22260450d503",
+    "creationTimestamp": "2026-11-02T11:18:40Z",
+    "labels": {
+     "app": "billing-worker",
+     "pod-template-hash": "58d6f9c7b8"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "billing-worker-58d6f9c7b8",
+      "uid": "499e24c6-84c1-457e-97f6-398960ae9cbc",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "billing-worker",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:6.4.3",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 9090,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_PROFILES_ACTIVE",
+        "value": "prod"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=70 -XX:+UseG1GC"
+       },
+       {
+        "name": "DB_URL",
+        "value": "jdbc:postgresql://billing-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/billing"
+       }
+      ],
+      "envFrom": [
+       {
+        "secretRef": {
+         "name": "billing-db-credentials"
+        }
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "2Gi"
+       },
+       "limits": {
+        "cpu": "1",
+        "memory": "2Gi"
+       }
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/healthz",
+        "port": 9090,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 20,
+       "periodSeconds": 10,
+       "timeoutSeconds": 1,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/ready",
+        "port": 9090,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 10,
+       "periodSeconds": 5,
+       "timeoutSeconds": 1,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "volumeMounts": [
+       {
+        "name": "tmp",
+        "mountPath": "/tmp"
+       }
+      ]
+     }
+    ],
+    "serviceAccountName": "billing-worker",
+    "serviceAccount": "billing-worker",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-21-5.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:18Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:18Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:18Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:18Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:18Z"
+     }
+    ],
+    "hostIP": "10.0.21.5",
+    "startTime": "2026-11-02T11:18:40Z",
+    "containerStatuses": [
+     {
+      "name": "billing-worker",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:6.4.3",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker@sha256:d6a46be040347df8b9f840ab6bf1e1dff474c84b128d2b55732b0228c9d62d90",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://d6a46be040347df8b9f840ab6bf1e1dff474c84b128d2b55732b0228c9d62d90",
+      "state": {
+       "running": {
+        "startedAt": "2026-11-02T11:19:10Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.21.5"
+     }
+    ],
+    "podIP": "10.0.59.141",
+    "podIPs": [
+     {
+      "ip": "10.0.59.141"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "billing-worker-58d6f9c7b8-rkqkd",
+    "namespace": "billing",
+    "uid": "a1d919bf-1d66-4b1d-95c4-0c0bb81cb472",
+    "creationTimestamp": "2026-11-02T11:18:41Z",
+    "labels": {
+     "app": "billing-worker",
+     "pod-template-hash": "58d6f9c7b8"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "billing-worker-58d6f9c7b8",
+      "uid": "499e24c6-84c1-457e-97f6-398960ae9cbc",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "billing-worker",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:6.4.3",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 9090,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_PROFILES_ACTIVE",
+        "value": "prod"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=70 -XX:+UseG1GC"
+       },
+       {
+        "name": "DB_URL",
+        "value": "jdbc:postgresql://billing-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/billing"
+       }
+      ],
+      "envFrom": [
+       {
+        "secretRef": {
+         "name": "billing-db-credentials"
+        }
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "2Gi"
+       },
+       "limits": {
+        "cpu": "1",
+        "memory": "2Gi"
+       }
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/healthz",
+        "port": 9090,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 20,
+       "periodSeconds": 10,
+       "timeoutSeconds": 1,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/ready",
+        "port": 9090,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 10,
+       "periodSeconds": 5,
+       "timeoutSeconds": 1,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "volumeMounts": [
+       {
+        "name": "tmp",
+        "mountPath": "/tmp"
+       }
+      ]
+     }
+    ],
+    "serviceAccountName": "billing-worker",
+    "serviceAccount": "billing-worker",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:19Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:19Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:19Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:19Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:19Z"
+     }
+    ],
+    "hostIP": "10.0.50.118",
+    "startTime": "2026-11-02T11:18:41Z",
+    "containerStatuses": [
+     {
+      "name": "billing-worker",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:6.4.3",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker@sha256:0ad51ac7b95b04836bc63842ece1e971b001c49f99fd3f1d3485bcecab5d0a5d",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://0ad51ac7b95b04836bc63842ece1e971b001c49f99fd3f1d3485bcecab5d0a5d",
+      "state": {
+       "running": {
+        "startedAt": "2026-11-02T11:19:11Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.50.118"
+     }
+    ],
+    "podIP": "10.0.92.39",
+    "podIPs": [
+     {
+      "ip": "10.0.92.39"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "billing-worker-58d6f9c7b8-x8dmx",
+    "namespace": "billing",
+    "uid": "f84c8522-5d14-4738-a8a5-4ecdf26be53c",
+    "creationTimestamp": "2026-11-02T11:18:42Z",
+    "labels": {
+     "app": "billing-worker",
+     "pod-template-hash": "58d6f9c7b8"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "billing-worker-58d6f9c7b8",
+      "uid": "499e24c6-84c1-457e-97f6-398960ae9cbc",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "billing-worker",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:6.4.3",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 9090,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_PROFILES_ACTIVE",
+        "value": "prod"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=70 -XX:+UseG1GC"
+       },
+       {
+        "name": "DB_URL",
+        "value": "jdbc:postgresql://billing-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/billing"
+       }
+      ],
+      "envFrom": [
+       {
+        "secretRef": {
+         "name": "billing-db-credentials"
+        }
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "2Gi"
+       },
+       "limits": {
+        "cpu": "1",
+        "memory": "2Gi"
+       }
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/healthz",
+        "port": 9090,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 20,
+       "periodSeconds": 10,
+       "timeoutSeconds": 1,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/ready",
+        "port": 9090,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 10,
+       "periodSeconds": 5,
+       "timeoutSeconds": 1,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "volumeMounts": [
+       {
+        "name": "tmp",
+        "mountPath": "/tmp"
+       }
+      ]
+     }
+    ],
+    "serviceAccountName": "billing-worker",
+    "serviceAccount": "billing-worker",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-83-44.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:110Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:110Z"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:110Z"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:110Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-02T11:110Z"
+     }
+    ],
+    "hostIP": "10.0.83.44",
+    "startTime": "2026-11-02T11:18:42Z",
+    "containerStatuses": [
+     {
+      "name": "billing-worker",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:6.4.3",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker@sha256:116bc7c355975fd4dfc618ff0cc92c03d50fe5e3f3d17e9aa786866b5dd525c2",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "containerID": "containerd://116bc7c355975fd4dfc618ff0cc92c03d50fe5e3f3d17e9aa786866b5dd525c2",
+      "state": {
+       "running": {
+        "startedAt": "2026-11-02T11:19:12Z"
+       }
+      },
+      "lastState": {}
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.83.44"
+     }
+    ],
+    "podIP": "10.0.78.61",
+    "podIPs": [
+     {
+      "ip": "10.0.78.61"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "billing-worker-7b5c9d6f4-7k7qf",
+    "namespace": "billing",
+    "uid": "4e474034-ff40-4f22-8981-05cbd5a26e34",
+    "creationTimestamp": "2026-11-27T10:00:05Z",
+    "labels": {
+     "app": "billing-worker",
+     "pod-template-hash": "7b5c9d6f4"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "billing-worker-7b5c9d6f4",
+      "uid": "ca366c77-433f-4418-a544-4439342eeb77",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "billing-worker",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:7.0.0",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 9090,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_PROFILES_ACTIVE",
+        "value": "prod"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=70 -XX:+UseG1GC"
+       },
+       {
+        "name": "DB_URL",
+        "value": "jdbc:postgresql://billing-db.c9x8y7z6w5v4.eu-west-1.rds.amazonaws.com:5432/billing"
+       },
+       {
+        "name": "TARIFF_CACHE_PRELOAD",
+        "value": "full"
+       },
+       {
+        "name": "SFTP_HOST",
+        "value": "sftp.partner-bank.example.com"
+       }
+      ],
+      "envFrom": [
+       {
+        "secretRef": {
+         "name": "billing-db-credentials"
+        }
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "2Gi"
+       },
+       "limits": {
+        "cpu": "1",
+        "memory": "2Gi"
+       }
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/healthz",
+        "port": 9090,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 20,
+       "periodSeconds": 10,
+       "timeoutSeconds": 1,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/ready",
+        "port": 9090,
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 10,
+       "periodSeconds": 5,
+       "timeoutSeconds": 1,
+       "successThreshold": 1,
+       "failureThreshold": 3
+      },
+      "volumeMounts": [
+       {
+        "name": "tmp",
+        "mountPath": "/tmp"
+       },
+       {
+        "name": "sftp-key",
+        "mountPath": "/etc/billing/sftp",
+        "readOnly": true
+       }
+      ]
+     }
+    ],
+    "serviceAccountName": "billing-worker",
+    "serviceAccount": "billing-worker",
+    "restartPolicy": "Always",
+    "terminationGracePeriodSeconds": 30,
+    "dnsPolicy": "ClusterFirst",
+    "schedulerName": "default-scheduler",
+    "securityContext": {},
+    "enableServiceLinks": true,
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "tolerations": [
+     {
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     },
+     {
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "effect": "NoExecute",
+      "tolerationSeconds": 300
+     }
+    ],
+    "nodeName": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "status": {
+    "phase": "Running",
+    "conditions": [
+     {
+      "type": "PodReadyToStartContainers",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-27T10:00:05Z"
+     },
+     {
+      "type": "Initialized",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-27T10:00:05Z"
+     },
+     {
+      "type": "Ready",
+      "status": "False",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-27T10:00:05Z",
+      "reason": "ContainersNotReady",
+      "message": "containers with unready status: [billing-worker]"
+     },
+     {
+      "type": "ContainersReady",
+      "status": "False",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-27T10:00:05Z",
+      "reason": "ContainersNotReady",
+      "message": "containers with unready status: [billing-worker]"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-11-27T10:00:05Z"
+     }
+    ],
+    "hostIP": "10.0.50.118",
+    "startTime": "2026-11-27T10:00:05Z",
+    "containerStatuses": [
+     {
+      "name": "billing-worker",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:7.0.0",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker@sha256:8312b3ccc47f81fab2041bd391fc1f037073d89ff88de3dfbdde4a3a5a33aa48",
+      "ready": false,
+      "started": false,
+      "restartCount": 5,
+      "containerID": "containerd://8312b3ccc47f81fab2041bd391fc1f037073d89ff88de3dfbdde4a3a5a33aa48",
+      "state": {
+       "waiting": {
+        "reason": "CrashLoopBackOff",
+        "message": "back-off 2m40s restarting failed container=billing-worker pod=billing-worker-7b5c9d6f4-7k7qf_billing(e8c2f6c9-4767-4f63-b2ca-1d9111041d90)"
+       }
+      },
+      "lastState": {
+       "terminated": {
+        "exitCode": 143,
+        "reason": "Error",
+        "startedAt": "2026-11-27T10:15:52Z",
+        "finishedAt": "2026-11-27T10:16:44Z",
+        "containerID": "containerd://a95659781a506d09d2df11c85e8a1996fa6013230f8687d23777e6f50b366c77"
+       }
+      }
+     }
+    ],
+    "qosClass": "Burstable",
+    "hostIPs": [
+     {
+      "ip": "10.0.50.118"
+     }
+    ],
+    "podIP": "10.0.30.93",
+    "podIPs": [
+     {
+      "ip": "10.0.30.93"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-worker-7b5c9d6f4-7k7qf.6910364792dee058",
+    "namespace": "billing",
+    "creationTimestamp": "2026-11-27T10:00:05Z",
+    "uid": "bb3b5eb0-4daa-470b-ab67-3164d8389800",
+    "resourceVersion": "18229994"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "billing",
+    "name": "billing-worker-7b5c9d6f4-7k7qf",
+    "apiVersion": "v1",
+    "uid": "4e474034-ff40-4f22-8981-05cbd5a26e34"
+   },
+   "reason": "Scheduled",
+   "message": "Successfully assigned billing/billing-worker-7b5c9d6f4-7k7qf to ip-10-0-50-118.eu-west-1.compute.internal",
+   "source": {
+    "component": "default-scheduler"
+   },
+   "firstTimestamp": "2026-11-27T10:00:05Z",
+   "lastTimestamp": "2026-11-27T10:00:05Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "default-scheduler",
+   "reportingInstance": ""
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-worker-7b5c9d6f4-7k7qf.ba1a5e4ea4a3608e",
+    "namespace": "billing",
+    "creationTimestamp": "2026-11-27T10:00:06Z",
+    "uid": "6723ecbe-3b60-4093-a1c8-ed976e26db20",
+    "resourceVersion": "57098415"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "billing",
+    "name": "billing-worker-7b5c9d6f4-7k7qf",
+    "apiVersion": "v1",
+    "uid": "4e474034-ff40-4f22-8981-05cbd5a26e34",
+    "fieldPath": "spec.containers{billing-worker}"
+   },
+   "reason": "Pulling",
+   "message": "Pulling image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:7.0.0\"",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-27T10:00:06Z",
+   "lastTimestamp": "2026-11-27T10:00:06Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-worker-7b5c9d6f4-7k7qf.99b4a196739e371c",
+    "namespace": "billing",
+    "creationTimestamp": "2026-11-27T10:00:10Z",
+    "uid": "68a5c2df-6c47-4fe6-a1d7-c4da93754266",
+    "resourceVersion": "41950604"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "billing",
+    "name": "billing-worker-7b5c9d6f4-7k7qf",
+    "apiVersion": "v1",
+    "uid": "4e474034-ff40-4f22-8981-05cbd5a26e34",
+    "fieldPath": "spec.containers{billing-worker}"
+   },
+   "reason": "Pulled",
+   "message": "Successfully pulled image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:7.0.0\" in 4.211s (4.211s including waiting). Image size: 312456789 bytes.",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-27T10:00:10Z",
+   "lastTimestamp": "2026-11-27T10:00:10Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-worker-7b5c9d6f4-7k7qf.6c4d8cbf430adbc2",
+    "namespace": "billing",
+    "creationTimestamp": "2026-11-27T10:01:03Z",
+    "uid": "2beda105-9625-4678-a48e-dd6c9207b210",
+    "resourceVersion": "75686347"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "billing",
+    "name": "billing-worker-7b5c9d6f4-7k7qf",
+    "apiVersion": "v1",
+    "uid": "4e474034-ff40-4f22-8981-05cbd5a26e34",
+    "fieldPath": "spec.containers{billing-worker}"
+   },
+   "reason": "Pulled",
+   "message": "Container image \"123456789012.dkr.ecr.eu-west-1.amazonaws.com/billing-worker:7.0.0\" already present on machine",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-27T10:01:03Z",
+   "lastTimestamp": "2026-11-27T10:15:51Z",
+   "count": 5,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-worker-7b5c9d6f4-7k7qf.2880d480de47abb1",
+    "namespace": "billing",
+    "creationTimestamp": "2026-11-27T10:00:10Z",
+    "uid": "197db7de-bde1-4baa-9ab3-5b62bd40c9b1",
+    "resourceVersion": "27912342"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "billing",
+    "name": "billing-worker-7b5c9d6f4-7k7qf",
+    "apiVersion": "v1",
+    "uid": "4e474034-ff40-4f22-8981-05cbd5a26e34",
+    "fieldPath": "spec.containers{billing-worker}"
+   },
+   "reason": "Created",
+   "message": "Created container: billing-worker",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-27T10:00:10Z",
+   "lastTimestamp": "2026-11-27T10:15:51Z",
+   "count": 6,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-worker-7b5c9d6f4-7k7qf.afc4f9748f20bade",
+    "namespace": "billing",
+    "creationTimestamp": "2026-11-27T10:00:11Z",
+    "uid": "df46bdbc-eafb-4bbd-9578-872fcf0df503",
+    "resourceVersion": "81391410"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "billing",
+    "name": "billing-worker-7b5c9d6f4-7k7qf",
+    "apiVersion": "v1",
+    "uid": "4e474034-ff40-4f22-8981-05cbd5a26e34",
+    "fieldPath": "spec.containers{billing-worker}"
+   },
+   "reason": "Started",
+   "message": "Started container billing-worker",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-27T10:00:11Z",
+   "lastTimestamp": "2026-11-27T10:15:52Z",
+   "count": 6,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-worker-7b5c9d6f4-7k7qf.7c35bb06a6b2d887",
+    "namespace": "billing",
+    "creationTimestamp": "2026-11-27T10:00:21Z",
+    "uid": "ca244aa0-5d72-40cd-b0b6-3ae02d751ff3",
+    "resourceVersion": "44930583"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "billing",
+    "name": "billing-worker-7b5c9d6f4-7k7qf",
+    "apiVersion": "v1",
+    "uid": "4e474034-ff40-4f22-8981-05cbd5a26e34",
+    "fieldPath": "spec.containers{billing-worker}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: Get \"http://10.0.30.93:9090/ready\": dial tcp 10.0.30.93:9090: connect: connection refused",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-27T10:00:21Z",
+   "lastTimestamp": "2026-11-27T10:16:41Z",
+   "count": 48,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-worker-7b5c9d6f4-7k7qf.7c6e8f40055f3db9",
+    "namespace": "billing",
+    "creationTimestamp": "2026-11-27T10:00:31Z",
+    "uid": "278bcb8b-b21d-4a27-af3e-2a20f77e7c18",
+    "resourceVersion": "30205971"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "billing",
+    "name": "billing-worker-7b5c9d6f4-7k7qf",
+    "apiVersion": "v1",
+    "uid": "4e474034-ff40-4f22-8981-05cbd5a26e34",
+    "fieldPath": "spec.containers{billing-worker}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: Get \"http://10.0.30.93:9090/healthz\": dial tcp 10.0.30.93:9090: connect: connection refused",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-27T10:00:31Z",
+   "lastTimestamp": "2026-11-27T10:16:42Z",
+   "count": 18,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-worker-7b5c9d6f4-7k7qf.b323e07d3b5ea786",
+    "namespace": "billing",
+    "creationTimestamp": "2026-11-27T10:00:51Z",
+    "uid": "6df817ca-25e2-4751-8b4f-d63fe96fe9e9",
+    "resourceVersion": "53363996"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "billing",
+    "name": "billing-worker-7b5c9d6f4-7k7qf",
+    "apiVersion": "v1",
+    "uid": "4e474034-ff40-4f22-8981-05cbd5a26e34",
+    "fieldPath": "spec.containers{billing-worker}"
+   },
+   "reason": "Killing",
+   "message": "Container billing-worker failed liveness probe, will be restarted",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-27T10:00:51Z",
+   "lastTimestamp": "2026-11-27T10:16:42Z",
+   "count": 6,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-worker-7b5c9d6f4-7k7qf.6f8b5f93855cb2e8",
+    "namespace": "billing",
+    "creationTimestamp": "2026-11-27T10:01:45Z",
+    "uid": "2aa26d2c-02b6-46b0-a2a2-0cd0e936c64c",
+    "resourceVersion": "98281825"
+   },
+   "involvedObject": {
+    "kind": "Pod",
+    "namespace": "billing",
+    "name": "billing-worker-7b5c9d6f4-7k7qf",
+    "apiVersion": "v1",
+    "uid": "4e474034-ff40-4f22-8981-05cbd5a26e34",
+    "fieldPath": "spec.containers{billing-worker}"
+   },
+   "reason": "BackOff",
+   "message": "Back-off restarting failed container billing-worker in pod billing-worker-7b5c9d6f4-7k7qf_billing(4e474034-ff40-4f22-8981-05cbd5a26e34)",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-50-118.eu-west-1.compute.internal"
+   },
+   "firstTimestamp": "2026-11-27T10:01:45Z",
+   "lastTimestamp": "2026-11-27T10:19:02Z",
+   "count": 21,
+   "type": "Warning",
+   "eventTime": null,
+   "reportingComponent": "kubelet",
+   "reportingInstance": "ip-10-0-50-118.eu-west-1.compute.internal"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "billing-worker.3711dac994957872",
+    "namespace": "billing",
+    "creationTimestamp": "2026-11-27T10:00:05Z",
+    "uid": "4c68d54d-71a8-4fcd-8471-481e8661bb8b",
+    "resourceVersion": "52778027"
+   },
+   "involvedObject": {
+    "kind": "Deployment",
+    "namespace": "billing",
+    "name": "billing-worker",
+    "apiVersion": "v1"
+   },
+   "reason": "ScalingReplicaSet",
+   "message": "Scaled up replica set billing-worker-7b5c9d6f4 from 0 to 1",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "firstTimestamp": "2026-11-27T10:00:05Z",
+   "lastTimestamp": "2026-11-27T10:00:05Z",
+   "count": 1,
+   "type": "Normal",
+   "eventTime": null,
+   "reportingComponent": "deployment-controller",
+   "reportingInstance": ""
+  }
+ ]
+}
