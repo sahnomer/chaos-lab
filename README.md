@@ -285,7 +285,7 @@ Time to symptom per variant (from the manifest comments; live numbers in the val
 ### Live regression (`scripts/live-regression.sh`)
 
 Runs every locally reproducible variant through `chaosctl run ... --reset --delete-namespace`,
-each in its own namespace (`cl-<variant>`), runs a diagnoser on each snapshot, and compares the
+each in its own numbered namespace (`cl-1`, `cl-2`, ...), runs a diagnoser on each snapshot, and compares the
 top root cause with the catalog's `expected.json`:
 
 ```bash
@@ -385,7 +385,7 @@ blame it.
 ## Testing
 
 ```bash
-cargo test --workspace     # 70 tests, no cluster or cloud needed
+cargo test --workspace     # 71 tests, no cluster or cloud needed
 ```
 
 * **chaos-catalog**: model parsing, fixture format checks, inject plans (parsing, conditions,
@@ -415,9 +415,11 @@ What is **done** vs **stubbed / not yet built**:
 - [ ] **No k3d job in CI yet.** The kube-rs adapters (`kube_ops`, `nodeprep`, `wait`,
   `snapshot::cluster`) are exercised by hand with the live regression script, and in CI only
   through traits, pure planners and dry-runs. Next: a CI job running `live-regression.sh`.
-- [ ] Snapshots contain chaosctl's own `chaos-lab.dev/scenario` / `variant` labels. A
-  diagnoser could read the answer from them; strip or rename them in `snapshot` before using
-  live captures as blind fixtures.
+- [x] Snapshots no longer name the injected scenario: chaosctl's `scenario` / `variant` labels and
+  node-preparation annotations are stripped, and the regression script numbers its namespaces.
+- [ ] The `FAULTY_*` environment variables are still visible in captured pod specs, and some of them
+  describe the fault (`FAULTY_LEAK_BYTES_PER_SEC`). Move them behind a neutral config source
+  before using live captures as blind fixtures.
 - [ ] Snapshot from **Loki** (logs of pods that were already deleted), and an **Amazon
   Managed Prometheus** `MetricsSource` (SigV4).
 - [ ] AWS evidence capture (`aws.json`, `cloudtrail.jsonl`) behind an `AwsSource` trait,
@@ -429,4 +431,4 @@ What is **done** vs **stubbed / not yet built**:
 
 ## License
 
-MIT
+[MIT](LICENSE)

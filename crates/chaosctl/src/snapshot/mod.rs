@@ -18,6 +18,9 @@ use serde_json::Value;
 
 pub use prometheus::{MetricsSource, NamedQuery, Window};
 
+use crate::manifests::{LABEL_SCENARIO, LABEL_VARIANT};
+use crate::nodeprep::ANNOTATION_PREFIX;
+
 /// Read-only view of a cluster.
 pub trait ClusterSource {
     /// Every relevant object in `namespace` (and related cluster-scoped ones), Events included,
@@ -69,6 +72,7 @@ where
         .with_context(|| format!("listing objects in namespace {}", opts.namespace))?;
     items.iter_mut().for_each(sanitize);
     items.iter_mut().for_each(redact_secret);
+    items.iter_mut().for_each(strip_answers);
 
     for target in log_targets(&items) {
         let source = format!("{}/{}/{}", opts.namespace, target.pod, target.container);
@@ -156,6 +160,31 @@ pub fn sanitize(obj: &mut Value) {
         if annotations.is_empty() {
             meta.remove("annotations");
         }
+    }
+}
+
+/// Removes chaosctl's own bookkeeping that names the injected scenario, variant or node
+/// preparation, from the object and from any pod template inside it. Without this, a diagnosis
+/// tool could read the answer off the labels.
+pub fn strip_answers(value: &mut Value) {
+    match value {
+        Value::Object(map) => {
+            for field in ["labels", "annotations"] {
+                let Some(Value::Object(entries)) = map.get_mut(field) else {
+                    continue;
+                };
+                let before = entries.len();
+                entries.retain(|k, _| {
+                    k != LABEL_SCENARIO && k != LABEL_VARIANT && !k.starts_with(ANNOTATION_PREFIX)
+                });
+                if entries.is_empty() && before > 0 {
+                    map.remove(field);
+                }
+            }
+            map.values_mut().for_each(strip_answers);
+        }
+        Value::Array(items) => items.iter_mut().for_each(strip_answers),
+        _ => {}
     }
 }
 
@@ -401,6 +430,36 @@ mod tests {
         assert_eq!(metrics.series.len(), 1);
         assert_eq!(metrics.series[0].name, "container_memory_working_set_bytes");
         assert!(snap.warnings.iter().any(|w| w.contains("returned no data")));
+    }
+
+    #[tokio::test]
+    async fn snapshots_do_not_name_the_injected_variant() {
+        let mut cluster = fake();
+        cluster.objects.push(json!({
+            "apiVersion": "apps/v1", "kind": "Deployment",
+            "metadata": {"name": "api", "labels": {
+                "app": "api", "chaos-lab.dev/scenario": "pod-oomkilled", "chaos-lab.dev/variant": "memory-leak"}},
+            "spec": {"template": {"metadata": {"labels": {
+                "app": "api", "chaos-lab.dev/scenario": "pod-oomkilled", "chaos-lab.dev/variant": "memory-leak"}}}}
+        }));
+        cluster.objects.push(json!({
+            "apiVersion": "v1", "kind": "Node",
+            "metadata": {"name": "n1", "annotations": {
+                "prep.chaos-lab.dev/cl-taint-selector-mismatch": "{\"taints\":[]}"}}
+        }));
+        let snap = collect::<_, FakeProm>(&cluster, None, &opts())
+            .await
+            .unwrap();
+        let text = serde_json::to_string(&snap.k8s).unwrap();
+        for answer in ["pod-oomkilled", "memory-leak", "taint-selector-mismatch"] {
+            assert!(!text.contains(answer), "{answer} leaked: {text}");
+        }
+        let deploy = &snap.k8s.items[3];
+        assert_eq!(deploy["metadata"]["labels"], json!({"app": "api"}));
+        assert_eq!(
+            deploy["spec"]["template"]["metadata"]["labels"],
+            json!({"app": "api"})
+        );
     }
 
     #[tokio::test]

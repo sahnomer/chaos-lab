@@ -7,7 +7,8 @@
 #   PARALLEL=4 scripts/live-regression.sh            # 4 variants at a time
 #   ONLY=pod-oomkilled/memory-leak,pods-pending scripts/live-regression.sh
 #
-# Each variant runs in its own namespace (${NS_PREFIX}<variant>) through
+# Each variant runs in its own numbered namespace (${NS_PREFIX}1, ${NS_PREFIX}2, ...), because a
+# namespace named after the variant would give the diagnoser the answer. It goes through
 # `chaosctl run ... --reset --delete-namespace`, so nothing is left behind (node prep included).
 # Variants marked `live_inject: eks-only` are skipped.
 #
@@ -123,13 +124,13 @@ diagnose() { # variant output dir
   bash -c "$cmd" >"$dir/diagnosis.json" 2>"$dir/diagnosis.stderr"
 }
 
-run_one() { # scenario variant
+run_one() { # scenario variant number
   local scenario="$1" variant="$2"
-  local ns="${NS_PREFIX}${variant}"
-  ns="${ns:0:63}"
+  local ns="${NS_PREFIX}$3"
   local dir="$OUT/$scenario/$variant"
   mkdir -p "$dir"
   echo "$scenario $ns" >>"$started_file"
+  echo "$ns" >"$dir/namespace"
   local t0=$SECONDS
   # shellcheck disable=SC2086
   "$CHAOSCTL" run "$scenario" -v "$variant" -n "$ns" --context "$CONTEXT" --speed "$SPEED" \
@@ -148,11 +149,13 @@ if [[ "$RESCORE" == 1 ]]; then
     diagnose "$OUT/$1/$2"
   done
 else
+  number=0
   for entry in "${variants[@]}"; do
     set -- $entry
+    number=$((number + 1))
     while [[ $(jobs -rp | wc -l) -ge $PARALLEL ]]; do sleep 2; done
     echo "  start $1/$2"
-    run_one "$1" "$2" &
+    run_one "$1" "$2" "$number" &
     sleep 1
   done
   wait
