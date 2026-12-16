@@ -29,7 +29,7 @@ RUN set -eux; \
 COPY Cargo.toml Cargo.lock ./
 COPY crates ./crates
 
-RUN --mount=type=cache,target=/usr/local/cargo/registry \
+RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,target=/src/target,id=faulty-app-target-${TARGETARCH} \
     set -eux; \
     target="$(cat /target)"; \
